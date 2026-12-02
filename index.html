@@ -945,7 +945,7 @@ function diaryBlock(k, notes){
     <div style="min-width:0">
       <div class="emos">${EMO.map(e => `<button class="emo${d.mood[s.k]?.includes(e.k) ? " on" : ""}" style="--c:var(--${e.k})" data-emo="${e.k}" data-slot="${s.k}" data-day="${k}" aria-pressed="${d.mood[s.k]?.includes(e.k)}"><i></i>${e.n}</button>`).join("")}</div>
       <div class="enotes" data-en="${s.k}">${enotesHtml(k, s.k)}</div>
-      ${notes ? `<textarea class="note" rows="1" data-note="${s.k}" data-day="${k}" placeholder="Una nota sul momento, se vuoi…">${esc(d.notes[s.k])}</textarea>` : ""}
+      ${notes && d.notes[s.k]?.trim() ? `<textarea class="note" rows="1" data-note="${s.k}" data-day="${k}" aria-label="Nota del momento">${esc(d.notes[s.k])}</textarea>` : ""}
     </div></div>`).join("");
 }
 const grow = t => { t.style.height = "auto"; t.style.height = t.scrollHeight + "px"; };
