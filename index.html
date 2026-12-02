@@ -180,6 +180,11 @@ nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1
 .eg{margin-top:12px;padding:10px 12px;border-left:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent);border-radius:0 4px 4px 0}
 .eg .label{display:block;margin-bottom:4px;color:var(--accent)}
 .eg p{margin:0;font-size:15.5px;line-height:1.6}
+.more{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.more .label{width:100%;margin-bottom:2px}
+.more a{font-size:14px;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;min-height:34px;display:inline-flex;align-items:center;gap:4px;background:var(--card)}
+.more a span{color:var(--accent)}
+.more small{width:100%;font-size:12px;color:var(--muted);margin-top:2px}
 /* calendario */
 .cal-head{display:flex;justify-content:space-between;align-items:center;margin:8px 0 12px}
 .cal-head b{font:600 22px var(--serif);text-transform:capitalize}
@@ -957,10 +962,11 @@ VIEWS.oggi = app => {
     <button class="card ncard" data-note-id="${dn.id}"><p>${esc(dn.text)}</p>${dn.src ? `<small>— ${esc(dn.src)}${dn.page ? `, p. ${esc(dn.page)}` : ""}</small>` : ""}</button>` : ""}`;
   const hero = () => {
     const md = moodOf(k), [t, s] = HERO[md];
-    const [q, au, ex, eg] = quoteOfDay();
+    const [q, au, ex, eg, lk = []] = quoteOfDay();
     $("#hero").innerHTML = `<div class="sage">${mascot(md, 96)}<small>${t}</small></div>
       <figure class="bubble"><blockquote>${esc(q)}</blockquote><figcaption>${esc(au)}</figcaption>
-        ${ex ? `<details class="why"><summary>Che cosa vuol dire?</summary><p>${esc(ex)}</p>${eg ? `<div class="eg"><span class="label">Per esempio</span><p>${esc(eg)}</p></div>` : ""}</details>` : ""}</figure>`;
+        ${ex ? `<details class="why"><summary>Che cosa vuol dire?</summary><p>${esc(ex)}</p>${eg ? `<div class="eg"><span class="label">Per esempio</span><p>${esc(eg)}</p></div>` : ""}
+          ${lk.length ? `<div class="more"><span class="label">Per saperne di più</span>${lk.map(i => QLINKS[i]).filter(Boolean).map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} <span aria-hidden="true">↗</span></a>`).join("")}<small>su Wikipedia · serve la connessione</small></div>` : ""}</details>` : ""}</figure>`;
   };
   hero();
   bindDiary($("#diary"), hero);
