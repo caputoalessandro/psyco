@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F4EFE6;--card:#FBF8F2;--ink:#1F1B16;--muted:#6B6157;--line:#D9D0C2;
+  --bg:#F4EFE6;--card:#FBF8F2;--ink:#1F1B16;--muted:#5C5249;--line:#D9D0C2;
   --accent:#A8322A;--deep:#1F1B16;--on-deep:#F4EFE6;
   --joy:#C08A12;--anger:#C0392B;--sad:#2B6CB0;--fear:#9B7BD9;--disgust:#3D8A47;
   --serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",Georgia,serif;
@@ -42,16 +42,26 @@ header.top h1{font:600 34px/1.15 var(--serif);margin-top:4px}
 .hero{display:flex;align-items:center;gap:14px;margin:16px 0 24px}
 .hero p{font:400 21px/1.4 var(--serif)}
 .hero small{display:block;font:15px/1.5 var(--sans);color:var(--muted);margin-top:2px}
-h2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:28px 0 10px}
+h2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:34px 0 12px}
 h2>span:first-child{font:600 21px var(--serif)}
 h2 button{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding:6px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pcard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:150px;text-align:left;width:100%}
 .pcard b{font:600 19px/1.3 var(--serif);margin-top:auto}
 .pcard .meta{font-size:15px;color:var(--muted)}
 .pcard .done{font-size:14px;color:var(--accent)}
 .pcard svg{margin-bottom:12px}
+.plist{padding:4px 18px}
+.prow{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 0;border-top:1px solid var(--line);min-height:64px}
+.prow:first-child{border-top:0}
+.pico{width:40px;display:grid;place-items:center;flex:none}
+.pico svg{width:36px;height:36px}
+.ptxt{flex:1;min-width:0}
+.ptxt b{display:block;font:600 19px/1.3 var(--serif)}
+.ptxt small{display:block;font-size:15px;color:var(--muted);margin-top:2px}
+.pst{flex:none;font-size:15px;color:var(--ink);border:1px solid var(--ink);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.prow.ok .pst{border-color:transparent;color:var(--accent);padding-right:0}
 .row{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
 .row:first-child{border-top:0;padding-top:0}
 .row:last-child{padding-bottom:0}
@@ -59,8 +69,8 @@ h2 button{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var
 .when b{font:600 17px/1.3 var(--serif)}
 .when span{font-size:13px;color:var(--muted)}
 .when.now b::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--accent);margin-left:6px;vertical-align:middle}
-.emos{display:flex;gap:6px;flex-wrap:wrap;flex:1;min-width:0}
-.emo{border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 8px;font-size:14.5px;display:flex;align-items:center;gap:6px;min-height:32px}
+.emos{display:flex;gap:8px;flex-wrap:wrap;flex:1;min-width:0}
+.emo{border:1px solid var(--line);border-radius:999px;padding:6px 13px 6px 10px;font-size:15px;display:flex;align-items:center;gap:7px;min-height:38px}
 .emo i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
 .emo.on{background:color-mix(in srgb,var(--c) 20%,var(--card));border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
 .emo.on i{box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 35%,transparent)}
@@ -163,13 +173,17 @@ nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1
 .pie b{font:600 16px var(--serif)}
 .pdet{margin-top:12px;font-size:15px;min-height:1.6em}
 .pdet span{display:inline-flex;align-items:center;gap:5px;margin-right:12px;white-space:nowrap}
-.hero:has(.bubble){align-items:flex-start;margin-top:12px}
+.hero:has(.bubble){display:block;margin-top:10px}
+.sagebar{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.sagebar svg{flex:none}
+.sagebar p{font:400 20px/1.35 var(--serif)}
+.sagebar small{display:block;font:15px/1.5 var(--sans);color:var(--muted);margin-top:2px}
 .sage{display:flex;flex-direction:column;align-items:center;gap:4px;width:96px;flex:none;text-align:center}
 .sage small{font-size:13px;line-height:1.35;color:var(--muted)}
-.bubble{position:relative;flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px 16px;margin:6px 0 0}
-.bubble::before{content:"";position:absolute;left:-7px;top:26px;width:12px;height:12px;background:var(--card);border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
-.bubble blockquote{font:400 19px/1.5 var(--serif)}
-.bubble figcaption{margin-top:8px;font-size:13px;color:var(--muted);letter-spacing:.04em}
+.bubble{position:relative;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px 20px 16px;margin:0}
+.bubble::before{content:"";position:absolute;left:28px;top:-7px;width:12px;height:12px;background:var(--card);border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
+.bubble blockquote{font:400 22px/1.5 var(--serif);text-wrap:pretty}
+.bubble figcaption{margin-top:10px;font-size:15px;color:var(--muted)}
 .bubble figcaption::before{content:"— "}
 .why{margin-top:10px;border-top:1px solid var(--line);padding-top:6px}
 .why summary{list-style:none;cursor:pointer;font-size:14px;color:var(--accent);min-height:36px;display:flex;align-items:center}
@@ -194,6 +208,11 @@ nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1
 .enote textarea:focus{border-bottom:1px solid var(--c)}
 .enote textarea::placeholder{color:var(--muted)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.help{margin:2px 0 12px}
+.help summary{list-style:none;cursor:pointer;font-size:15px;color:var(--accent);min-height:36px;display:flex;align-items:center}
+.help summary::-webkit-details-marker{display:none}
+.help summary::before{content:"?";width:20px;height:20px;border:1px solid currentColor;border-radius:50%;display:inline-grid;place-items:center;font-size:12px;margin-right:8px}
+.help p{font-size:15px;line-height:1.6;color:var(--ink);margin:4px 0 6px}
 /* calendario */
 .cal-head{display:flex;justify-content:space-between;align-items:center;margin:8px 0 12px}
 .cal-head b{font:600 22px var(--serif);text-transform:capitalize}
@@ -230,7 +249,7 @@ nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1
 .toggle.on .sw-t::after{transform:translateX(18px)}
 .stack{display:flex;flex-direction:column;gap:10px}
 .empty{color:var(--muted);font:18px/1.6 var(--serif);text-align:center;padding:24px 8px}
-.fadein{animation:fi .4s ease}
+.fadein{animation:fi .22s ease-out}
 @keyframes fi{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -244,11 +263,11 @@ nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1
 /* ============ Dati ============ */
 const KEY = "psyco.v1";
 const PALETTES = {
-  washi: { name:"Washi", desc:"Carta", "--bg":"#F4EFE6","--card":"#FBF8F2","--ink":"#1F1B16","--muted":"#6B6157","--line":"#D9D0C2","--accent":"#A8322A","--deep":"#1F1B16","--on-deep":"#F4EFE6",
+  washi: { name:"Washi", desc:"Carta", "--bg":"#F4EFE6","--card":"#FBF8F2","--ink":"#1F1B16","--muted":"#5C5249","--line":"#D9D0C2","--accent":"#A8322A","--deep":"#1F1B16","--on-deep":"#F4EFE6",
            "--joy":"#C08A12","--anger":"#C0392B","--sad":"#2B6CB0","--fear":"#9B7BD9","--disgust":"#3D8A47" },
-  sumi:  { name:"Sumi", desc:"Notte", "--bg":"#1A1815","--card":"#24211D","--ink":"#EDE6DA","--muted":"#A79D90","--line":"#3A352F","--accent":"#D9685C","--deep":"#EDE6DA","--on-deep":"#1A1815",
+  sumi:  { name:"Sumi", desc:"Notte", "--bg":"#1A1815","--card":"#24211D","--ink":"#EDE6DA","--muted":"#B5AB9E","--line":"#3A352F","--accent":"#D9685C","--deep":"#EDE6DA","--on-deep":"#1A1815",
            "--joy":"#C4922A","--anger":"#DB5248","--sad":"#336CC8","--fear":"#A888E2","--disgust":"#47A05A" },
-  wabi:  { name:"Wabi", desc:"Terra", "--bg":"#EFE9DF","--card":"#F7F2EA","--ink":"#2B2620","--muted":"#6A5F53","--line":"#D6CCBC","--accent":"#8A4A2C","--deep":"#4E5A40","--on-deep":"#F7F2EA",
+  wabi:  { name:"Wabi", desc:"Terra", "--bg":"#EFE9DF","--card":"#F7F2EA","--ink":"#2B2620","--muted":"#5B5045","--line":"#D6CCBC","--accent":"#8A4A2C","--deep":"#4E5A40","--on-deep":"#F7F2EA",
            "--joy":"#B07D10","--anger":"#B5362A","--sad":"#2867A8","--fear":"#9A7AD8","--disgust":"#3B8545" }
 };
 const EMO = [
@@ -980,7 +999,10 @@ VIEWS.oggi = app => {
     </header>
     <div class="hero" id="hero"></div>
     <h2><span>Pratica di oggi</span><span class="label">${nDone} di ${cards.length}</span></h2>
-    <div class="grid2">${cards.map(x => `<button class="card pcard" data-play="${x.id}">${x.phases ? enso(44,5) : medIcon}<b>${esc(x.name)}</b><span class="meta">${x.tech ? esc(x.tech) + " · " : ""}${exMin(x)} min</span>${doneTxt(doneOf(x.id))}</button>`).join("")}</div>
+    <div class="card plist">${cards.map(x => { const dn_ = doneOf(x.id); return `<button class="prow${dn_.length ? " ok" : ""}" data-play="${x.id}">
+      <span class="pico">${x.phases ? enso(36,4) : medIcon}</span>
+      <span class="ptxt"><b>${esc(x.name)}</b><small>${x.tech ? esc(x.tech) + " · " : ""}${exMin(x)} min</small></span>
+      <span class="pst">${dn_.length ? `✓ ${dn_[dn_.length-1].t}` : "Inizia →"}</span></button>`; }).join("")}</div>
     ${plan.length ? "" : `<p class="muted" style="font-size:14px;margin-top:8px">Proposte del giorno. <button data-tab2="pratica" style="color:var(--accent);font-size:14px">Scegli le tue pratiche →</button></p>`}
     <h2><span>Diario del mood</span><button data-tab2="diario">Calendario →</button></h2>
     <div class="card" id="diary">${diaryBlock(k, false)}</div>
@@ -989,7 +1011,7 @@ VIEWS.oggi = app => {
   const hero = () => {
     const md = moodOf(k), [t, s] = HERO[md];
     const [q, au, ex, eg, lk = []] = quoteOfDay();
-    $("#hero").innerHTML = `<div class="sage">${mascot(md, 96)}<small>${t}</small></div>
+    $("#hero").innerHTML = `<div class="sagebar">${mascot(md, 68)}<p>${t}${s ? `<small>${s}</small>` : ""}</p></div>
       <figure class="bubble"><blockquote>${esc(q)}</blockquote><figcaption>${esc(au)}</figcaption>
         ${ex ? `<details class="why"><summary>Che cosa vuol dire?</summary><p>${esc(ex)}</p>${eg ? `<div class="eg"><span class="label">Per esempio</span><p>${esc(eg)}</p></div>` : ""}
           ${lk.length ? `<div class="more"><span class="label">Per saperne di più</span>${lk.map(i => QLINKS[i]).filter(Boolean).map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}${u.includes("//en.") ? " <small>EN</small>" : ""} <span aria-hidden="true">↗</span></a>`).join("")}<small>su Wikipedia · serve la connessione</small></div>` : ""}</details>` : ""}</figure>`;
@@ -1023,7 +1045,7 @@ VIEWS.pratica = app => {
   app.innerHTML = `
     <header class="top"><div><div class="label">Ogni giorno</div><h1>Pratica</h1></div></header>
     <p class="muted" style="margin:6px 0 4px">${st ? `<span class="serif" style="color:var(--accent);font-size:20px">${st}</span> ${st === 1 ? "giorno" : "giorni di fila"} di pratica.` : "Inizia oggi: anche tre minuti contano."}</p>
-    <p class="muted" style="font-size:14px;margin:0 0 18px">Spunta <span class="pick on" style="display:inline-block;vertical-align:-5px;transform:scale(.8)"></span> le pratiche da fare ogni giorno: solo quelle compariranno in Oggi${S.plan.length ? ` (${S.plan.length} scelte)` : ""}.</p>
+    <p class="muted" style="margin:0 0 18px">Spunta <span class="pick on" style="display:inline-block;vertical-align:-6px;transform:scale(.8)"></span> le pratiche da fare ogni giorno: compariranno in Oggi${S.plan.length ? ` (${S.plan.length} scelte)` : ""}.</p>
     <div class="card secs">
       ${sec("b", "Respirazione", BREATH)}
       ${sec("m", "Meditazione", MED)}
@@ -1302,8 +1324,8 @@ function lineChart(W){
     Object.values(groups).forEach(gr => gr.forEach((k, j) => off[k][i] = (j - (gr.length - 1) / 2) * 4.5));
   });
   let g = "";
-  for (let v = 0; v <= 3; v++) g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width="1" ${v ? 'stroke-dasharray="2 4"' : ""}/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="13" fill="var(--muted)">${v}</text>`;
-  W_DATA.forEach((d, i) => g += `<text x="${X(i)}" y="${H - 16}" text-anchor="middle" font-size="13" fill="${d.k === today() ? "var(--ink)" : "var(--muted)"}" ${d.k === today() ? 'font-weight="600"' : ""}>${"LMMGVSD"[i]}</text><text x="${X(i)}" y="${H - 3}" text-anchor="middle" font-size="12" fill="var(--muted)">${d.d.getDate()}</text>`);
+  for (let v = 0; v <= 3; v++) g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width="1" ${v ? 'stroke-dasharray="2 4"' : ""}/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="14" fill="var(--muted)">${v}</text>`;
+  W_DATA.forEach((d, i) => g += `<text x="${X(i)}" y="${H - 16}" text-anchor="middle" font-size="14" fill="${d.k === today() ? "var(--ink)" : "var(--muted)"}" ${d.k === today() ? 'font-weight="600"' : ""}>${"LMMGVSD"[i]}</text><text x="${X(i)}" y="${H - 3}" text-anchor="middle" font-size="13" fill="var(--muted)">${d.d.getDate()}</text>`);
   let lines = "";
   if (last >= 0) EMO.slice().sort((a, b) => (a.k === focusEmo) - (b.k === focusEmo)).forEach(e => {
     const op = focusEmo && focusEmo !== e.k ? .12 : 1;
@@ -1368,7 +1390,7 @@ VIEWS.diario = app => {
       <button data-w="1" aria-label="Settimana successiva" ${weekOff === 0 ? "disabled style='opacity:.3'" : ""}>›</button></div>
     <div class="card">
       <p class="serif" style="font-size:19px;line-height:1.45;margin-bottom:4px">${any ? `Più presente: <span style="white-space:nowrap">${shapeIcon(top.k)} ${top.n}</span>, in ${tot[top.k]} ${tot[top.k] === 1 ? "momento" : "momenti"}.` : "Ancora nessuna emozione segnata in questa settimana."}</p>
-      <p class="muted" style="font-size:14px;margin-bottom:12px">Andamento: in quante fasce del giorno (mattina, pomeriggio, sera) l'hai provata. Quando due emozioni hanno lo stesso valore le linee scorrono affiancate. Tocca un giorno per i numeri esatti, una voce della legenda per isolarla.</p>
+      <details class="help"><summary>Come leggere il grafico</summary><p>Ogni linea è un'emozione: il valore dice in quante fasce del giorno (mattina, pomeriggio, sera) l'hai provata, da 0 a 3. Quando due emozioni hanno lo stesso valore le linee scorrono affiancate. Tocca un giorno per i numeri esatti, una voce della legenda per isolarla.</p></details>
       <div class="legend" id="legend">${EMO.map(e => `<button class="lg${focusEmo === e.k ? " on" : ""}${focusEmo && focusEmo !== e.k ? " off" : ""}" data-f="${e.k}">${shapeIcon(e.k)}${e.n}</button>`).join("")}</div>
       <div class="chart" id="chart">${lineChart(330)}<div class="tip" id="tip" hidden></div></div>
     </div>
@@ -1382,7 +1404,7 @@ VIEWS.diario = app => {
     <h2><span>Momenti della giornata</span></h2>
     <div class="card">
       <div class="pies">${SLOTS.map(sl => `<button class="pie${pieSel === sl.k ? " on" : ""}" data-pie="${sl.k}" aria-label="${sl.n}">${donut(SC[sl.k])}<b>${sl.n}</b></button>`).join("")}</div>
-      <div class="pdet" id="pdet">${pieSel ? `<b class="serif">${SLOTS.find(x => x.k === pieSel).n}:</b> ${EMO.filter(e => SC[pieSel][e.k]).map(e => `<span>${shapeIcon(e.k)}${e.n} ${SC[pieSel][e.k]}</span>`).join("") || "nessuna emozione segnata"}` : `<span class="muted" style="font-size:14px;white-space:normal">Quali emozioni provi la mattina, il pomeriggio e la sera di questa settimana. Il numero al centro è quante volte le hai segnate. Tocca una ciambella per il dettaglio.</span>`}</div>
+      <div class="pdet" id="pdet">${pieSel ? `<b class="serif">${SLOTS.find(x => x.k === pieSel).n}:</b> ${EMO.filter(e => SC[pieSel][e.k]).map(e => `<span>${shapeIcon(e.k)}${e.n} ${SC[pieSel][e.k]}</span>`).join("") || "nessuna emozione segnata"}` : `<span class="muted" style="white-space:normal;display:block">Tocca una ciambella per vedere i numeri. Al centro: quante volte hai segnato un'emozione in quel momento della giornata.</span>`}</div>
     </div>
     <h2><span>Calendario</span></h2>
     <div class="cal-head" style="margin-top:0"><button data-m="-1" aria-label="Mese precedente">‹</button>
