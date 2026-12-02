@@ -419,79 +419,69 @@ function ensoPath(size, w){
 const enso = (size, w, cls="") => `<svg class="${cls}" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true"><path d="${ensoPath(size,w)}" fill="var(--ink)" opacity=".92"/></svg>`;
 const medIcon = `<svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 32h32M10 32c0-7 5-12 12-12s12 5 12 12"/><circle cx="22" cy="11" r="3"/></svg>`;
 
-/* Mascotte: il vecchio saggio, a inchiostro. mood: calm, joy (=happy), anger, sad, fear, disgust */
+/* Mascotte Ishi: sassolino a inchiostro con codino, pizzetto e sopracciglia lunghe. mood: calm, joy (=happy), anger, sad, fear, disgust */
 function mascot(mood="calm", size=64){
   if (mood === "happy") mood = "joy";
-  // sopracciglia lunghe e cadenti: [sinistra, destra], cambiano angolo con l'umore
   const brows = {
-    calm:   ["M45 41q-9-5-17-1q-7 4-14 18", "M55 41q9-5 17-1q7 4 14 18"],
-    joy:    ["M45 39q-9-6-17-2q-7 4-14 17", "M55 39q9-6 17-2q7 4 14 17"],
-    anger:  ["M46 45q-9-7-18-4q-7 3-14 15", "M54 45q9-7 18-4q7 3 14 15"],
-    sad:    ["M45 38q-8 0-16 5q-7 5-13 20", "M55 38q8 0 16 5q7 5 13 20"],
-    fear:   ["M45 36q-9-4-17 0q-7 4-14 17", "M55 36q9-4 17 0q7 4 14 17"],
-    disgust:["M45 43q-9-4-17 0q-7 4-14 18", "M55 39q9-6 17-2q7 4 14 17"]
+    calm:   ["M44 42q-7-4-13-1q-4 2-5 6", "M56 42q7-4 13-1q4 2 5 6"],
+    joy:    ["M44 40q-7-5-13-2q-4 2-5 6", "M56 40q7-5 13-2q4 2 5 6"],
+    anger:  ["M45 46q-7-6-14-3q-4 2-5 5", "M55 46q7-6 14-3q4 2 5 5"],
+    sad:    ["M44 39q-6 1-11 4q-4 2-7 8", "M56 39q6 1 11 4q4 2 7 8"],
+    fear:   ["M44 38q-7-4-13-1q-4 2-5 6", "M56 38q7-4 13-1q4 2 5 6"],
+    disgust:["M44 44q-7-3-13 0q-4 2-5 5", "M56 40q7-5 13-2q4 2 5 6"]
   }[mood] || [];
   const eyes = {
-    calm:'<path d="M35 50q4 2.5 8 0M57 50q4 2.5 8 0"/>',
-    joy:'<path d="M34 51q5-5 10 0M56 51q5-5 10 0"/>',
-    anger:'<circle cx="39" cy="50" r="2.2" fill="var(--ink)"/><circle cx="61" cy="50" r="2.2" fill="var(--ink)"/>',
-    sad:'<circle cx="39" cy="51" r="2.2" fill="var(--ink)"/><circle cx="61" cy="51" r="2.2" fill="var(--ink)"/>',
-    fear:'<circle cx="39" cy="50" r="3.4"/><circle cx="61" cy="50" r="3.4"/>',
-    disgust:'<path d="M34 50h9M57 50h9"/>'
+    calm:'<path d="M34 51q4 3 8 0M58 51q4 3 8 0"/>',
+    joy:'<path d="M33 52q5-6 10 0M57 52q5-6 10 0"/>',
+    anger:'<circle cx="38" cy="52" r="2.6" fill="var(--ink)"/><circle cx="62" cy="52" r="2.6" fill="var(--ink)"/>',
+    sad:'<circle cx="38" cy="53" r="2.6" fill="var(--ink)"/><circle cx="62" cy="53" r="2.6" fill="var(--ink)"/>',
+    fear:'<circle cx="38" cy="52" r="4"/><circle cx="62" cy="52" r="4"/>',
+    disgust:'<path d="M33 52h9M58 52h9"/>'
   }[mood] || "";
-  const mouth = { calm:"M46 66q4 2 8 0", joy:"M44 65q6 6 12 0z", anger:"M45 68q5-3 10 0", sad:"M45 68.5q5-4 10 0",
-    fear:"M48 67a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0-4.8 0", disgust:"M44 67q3-2.5 6 0t6 0" }[mood] || "M46 66q4 2 8 0";
-  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" fill="none" stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Il saggio">
-    <path d="M50 14c-3-6 1-11 6-10c-1 3 0 6 3 7" stroke-width="2.4"/>
-    <ellipse cx="50" cy="13.5" rx="7.5" ry="4.2" fill="var(--ink)" stroke="none"/>
-    <path d="M44.5 15.5h11" stroke="var(--card)" stroke-width="1.2"/>
-    <path d="M21 50c0-21 13-33 29-33s29 12 29 33c0 18-12 30-29 30s-29-12-29-30z" fill="var(--card)" stroke-width="3"/>
-    <path d="M21.5 46q-5 1-4 8q1 5 5 5M78.5 46q5 1 4 8q-1 5-5 5" stroke-width="2.2" fill="var(--card)"/>
-    <path d="M23 44q-1-8 4-12M77 44q1-8-4-12" stroke-width="1.6" opacity=".55"/>
-    <path d="M40 27q10-3 20 0M42 32q8-2 16 0" stroke-width="1.3" opacity=".35"/>
-    <ellipse cx="31" cy="59" rx="4.5" ry="2.6" fill="var(--accent)" stroke="none" opacity=".2"/>
-    <ellipse cx="69" cy="59" rx="4.5" ry="2.6" fill="var(--accent)" stroke="none" opacity=".2"/>
-    <g stroke-width="2.6">${brows.map(d => `<path d="${d}"/>`).join("")}</g>
-    <g stroke-width="2.4">${eyes}</g>
-    <path d="M49 52q-2 5 1 7" stroke-width="1.8"/>
-    <path d="${mouth}" stroke-width="2.2"${mood === "joy" ? ' fill="var(--ink)"' : ""}/>
-    <path d="M50 61q-6-1-10 3q-3 3-6 8M50 61q6-1 10 3q3 3 6 8" stroke-width="2"/>
-    <path d="M46.5 76q1 11 3.5 21q2.5-10 3.5-21" fill="var(--ink)" stroke-width="1.4"/>
+  const mouth = { calm:"M46 63q4 3 8 0", joy:"M44 61q6 8 12 0z", anger:"M45 66q5-4 10 0", sad:"M45 67q5-5 10 0",
+    fear:"M47 65a3 3 0 1 0 6 0a3 3 0 1 0-6 0", disgust:"M44 65q3-3 6 0t6 0" }[mood] || "M46 63q4 3 8 0";
+  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" fill="none" stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Ishi">
+    <path d="M51 21c-2-6 2-11 8-10c-2 2-2 5 0 7" stroke-width="2.4"/>
+    <ellipse cx="51" cy="20.5" rx="7" ry="4.6" fill="var(--ink)" stroke="none"/>
+    <path d="M18 64c-4-20 10-40 34-42 22-2 34 14 32 34-1 18-14 26-34 26-17 0-29-5-32-18z" fill="var(--card)" stroke-width="3.2"/>
+    <path d="M24 70c4 7 14 10 26 10" stroke-width="1.4" opacity=".45"/>
+    <ellipse cx="30" cy="61" rx="5" ry="3" fill="var(--accent)" stroke="none" opacity=".22"/>
+    <ellipse cx="70" cy="61" rx="5" ry="3" fill="var(--accent)" stroke="none" opacity=".22"/>
+    <g stroke-width="3">${brows.map(d => `<path d="${d}"/>`).join("")}</g>
+    <g stroke-width="2.6">${eyes}</g>
+    <path d="${mouth}" stroke-width="2.4"${mood === "joy" ? ' fill="var(--ink)"' : ""}/>
+    <path d="M45.5 78.5q1.5 8 5 15q3-7 4.5-15" fill="var(--ink)" stroke-width="1.6"/>
   </svg>`;
 }
 
-/* Aforismi del saggio: uno al giorno */
+/* Frasi di psicoanalisi e psicologia del profondo: una al giorno.
+   "da un'idea di" = concetto dell'autore riassunto, non citazione letterale */
 const QUOTES = [
-  ["Chi guarda fuori sogna, chi guarda dentro si sveglia.", "Carl Gustav Jung"],
-  ["Il curioso paradosso è che quando accetto me stesso così come sono, allora posso cambiare.", "Carl Rogers"],
-  ["Quando non siamo più in grado di cambiare una situazione, siamo chiamati a cambiare noi stessi.", "Viktor Frankl"],
-  ["Chi ha un perché per vivere può sopportare quasi ogni come.", "Friedrich Nietzsche, citato da Viktor Frankl"],
   ["Dove era l'Es, là deve diventare l'Io.", "Sigmund Freud"],
-  ["La voce dell'intelletto è sommessa, ma non si dà pace finché non ha ottenuto ascolto.", "Sigmund Freud"],
+  ["L'Io non è padrone in casa propria.", "Sigmund Freud"],
   ["L'interpretazione dei sogni è la via regia verso la conoscenza dell'inconscio.", "Sigmund Freud"],
+  ["La voce dell'intelletto è sommessa, ma non si dà pace finché non ha ottenuto ascolto.", "Sigmund Freud"],
+  ["Il paziente non ricorda ciò che ha dimenticato e rimosso: lo mette in atto. Lo ripete, senza sapere che lo sta ripetendo.", "Sigmund Freud, Ricordare, ripetere e rielaborare"],
   ["Amare e lavorare.", "Sigmund Freud, secondo Erik Erikson"],
-  ["Non sono le cose in sé a turbarci, ma i giudizi che diamo delle cose.", "Epitteto"],
-  ["Soffriamo più spesso nell'immaginazione che nella realtà.", "Seneca"],
-  ["Non puoi fermare le onde, ma puoi imparare a fare surf.", "Jon Kabat-Zinn"],
-  ["Ovunque tu vada, là sei.", "Jon Kabat-Zinn"],
-  ["La vita buona è un processo, non uno stato dell'essere. È una direzione, non una destinazione.", "Carl Rogers"],
+  ["Chi guarda fuori sogna, chi guarda dentro si sveglia.", "Carl Gustav Jung"],
+  ["Conoscere la propria oscurità è il metodo migliore per affrontare l'oscurità degli altri.", "Carl Gustav Jung"],
   ["L'incontro tra due persone è come il contatto tra due sostanze chimiche: se c'è una reazione, entrambe ne vengono trasformate.", "Carl Gustav Jung"],
-  ["Lascia che tutto ti accada: la bellezza e il terrore. Continua ad andare. Nessun sentimento è definitivo.", "Rainer Maria Rilke"],
-  ["Abbi pazienza verso tutto ciò che è irrisolto nel tuo cuore, e cerca di amare le domande stesse.", "Rainer Maria Rilke"],
-  ["Nella mente del principiante ci sono molte possibilità, in quella dell'esperto poche.", "Shunryu Suzuki"],
   ["È una gioia essere nascosti, ma un disastro non essere trovati.", "Donald Winnicott"],
-  ["Il cuore ha le sue ragioni, che la ragione non conosce.", "Blaise Pascal"],
-  ["Sono arrivato, sono a casa.", "Thich Nhat Hanh"],
-  ["I sentimenti vanno e vengono come nuvole in un cielo ventoso. Il respiro consapevole è la mia àncora.", "Thich Nhat Hanh"],
+  ["Il crollo che temiamo è un crollo che è già avvenuto.", "Donald Winnicott, La paura del crollo"],
+  ["È nel giocare, e forse soltanto nel giocare, che il bambino e l'adulto sono liberi di essere creativi.", "Donald Winnicott, Gioco e realtà"],
+  ["Non serve essere perfetti: basta essere sufficientemente buoni.", "da un'idea di Donald Winnicott"],
+  ["Un neonato da solo non esiste: esiste sempre un neonato insieme a qualcuno che se ne prende cura.", "da un'idea di Donald Winnicott"],
+  ["Senza memoria e senza desiderio.", "Wilfred Bion, sull'atteggiamento dell'analista in seduta"],
+  ["Un pensiero ha bisogno di una mente che lo pensi.", "da un'idea di Wilfred Bion"],
+  ["L'inconscio è strutturato come un linguaggio.", "Jacques Lacan"],
+  ["Il desiderio dell'uomo è il desiderio dell'Altro.", "Jacques Lacan"],
+  ["Ciò che non può essere comunicato alla madre non può essere comunicato a sé stessi.", "John Bowlby"],
+  ["C'è un conosciuto non pensato: qualcosa che sappiamo da sempre, ma non abbiamo ancora potuto pensare.", "da un'idea di Christopher Bollas"],
   ["Il compito principale dell'uomo nella vita è dare alla luce sé stesso.", "Erich Fromm"],
-  ["La vita stessa resta un terapeuta molto efficace.", "Karen Horney"],
-  ["Se l'unico strumento che hai è un martello, tenderai a trattare ogni cosa come un chiodo.", "Abraham Maslow"],
+  ["Fortunatamente l'analisi non è l'unico modo per risolvere i conflitti interiori: la vita stessa resta un terapeuta molto efficace.", "Karen Horney"],
   ["Ciò che conta non è con cosa si nasce, ma l'uso che si fa di ciò che si è ricevuto.", "Alfred Adler"],
-  ["Cadi sette volte, rialzati otto.", "Proverbio giapponese"],
-  ["Ichi-go ichi-e: ogni incontro accade una volta sola.", "Detto della cerimonia del tè"],
-  ["Conosci te stesso.", "Tempio di Apollo a Delfi"],
-  ["Il vaso rotto e riparato con l'oro è più prezioso di prima.", "Kintsugi, arte giapponese"],
-  ["Quando hai fame mangia, quando sei stanco dormi.", "Detto zen"]
+  ["Quando non siamo più in grado di cambiare una situazione, siamo chiamati a cambiare noi stessi.", "Viktor Frankl"],
+  ["Il curioso paradosso è che quando accetto me stesso così come sono, allora posso cambiare.", "Carl Rogers"]
 ];
 const dayN = () => Math.floor(fromKey(today()).getTime() / 864e5);
 const quoteOfDay = () => QUOTES[((dayN() % QUOTES.length) + QUOTES.length) % QUOTES.length];
@@ -616,7 +606,7 @@ VIEWS.oggi = app => {
   const hero = () => {
     const md = moodOf(k), [t, s] = HERO[md];
     const [q, au] = quoteOfDay();
-    $("#hero").innerHTML = `<div class="sage">${mascot(md, 84)}<small>${t}</small></div>
+    $("#hero").innerHTML = `<div class="sage">${mascot(md, 96)}<small>${t}</small></div>
       <figure class="bubble"><blockquote>${esc(q)}</blockquote><figcaption>${esc(au)}</figcaption></figure>`;
   };
   hero();

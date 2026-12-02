@@ -1,10 +1,10 @@
 # PSYCO 心
 
 Una piccola app personale per accompagnare la terapia: respirazione e meditazione ogni giorno, un diario delle emozioni, quesiti su cui riflettere e note da un libro.
-Stile *carta e inchiostro*, minimal giapponese, con un vecchio saggio giapponese che ogni giorno ti regala un aforisma e cambia espressione con il tuo umore.
+Stile *carta e inchiostro*, minimal giapponese, con Ishi, un sassolino a inchiostro con codino, pizzetto e sopracciglia lunghe: ogni giorno ti dice una frase della psicoanalisi e cambia espressione con il tuo umore.
 
 ## Cosa c'è
-- **Oggi**: l’aforisma del giorno, le pratiche che hai scelto, il diario di mattina, pomeriggio e sera e una nota da ricordare.
+- **Oggi**: la frase del giorno, le pratiche che hai scelto, il diario di mattina, pomeriggio e sera e una nota da ricordare.
 - **Pratica**
   - Respirazione: 4·7·8, respiro quadrato, coerenza cardiaca, sospiro calmante. Un cerchio a pennello (ensō) che si espande e si contrae.
   - Meditazioni guidate, ognuna con una tecnica diversa: respiro consapevole (mindfulness), contare i respiri (zen, susokukan), body scan (MBSR), rilassamento muscolare (Jacobson), gentilezza amorevole (metta), RAIN, pensieri come nuvole (ACT), 5·4·3·2·1 (grounding), il luogo sicuro (visualizzazione), camminata (zen, kinhin), silenzio (shikantaza).
