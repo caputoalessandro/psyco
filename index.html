@@ -186,6 +186,14 @@ nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1
 .more a span{color:var(--accent)}
 .more a small{font-size:10px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:0 3px}
 .more small{width:100%;font-size:12px;color:var(--muted);margin-top:2px}
+.enotes{display:flex;flex-direction:column;gap:6px}
+.enotes:not(:empty){margin-top:8px}
+.enote{display:flex;align-items:flex-start;gap:8px}
+.enote>i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none;margin-top:12px}
+.enote textarea{flex:1;min-width:0;border:0;border-bottom:1px dashed var(--line);background:transparent;padding:5px 0;font:15px/1.5 var(--sans);color:var(--ink);resize:none;outline:none}
+.enote textarea:focus{border-bottom:1px solid var(--c)}
+.enote textarea::placeholder{color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 /* calendario */
 .cal-head{display:flex;justify-content:space-between;align-items:center;margin:8px 0 12px}
 .cal-head b{font:600 22px var(--serif);text-transform:capitalize}
@@ -396,7 +404,7 @@ const mmss = s => `${Math.floor(s/60)}:${pad(Math.floor(s%60))}`;
 function getDay(k, create){
   let d = S.days[k];
   if (!d && create) d = S.days[k] = { mood:{m:[],p:[],s:[]}, notes:{m:"",p:"",s:""}, done:[] };
-  if (d){ d.mood ||= {m:[],p:[],s:[]}; d.notes ||= {m:"",p:"",s:""}; d.done ||= []; }
+  if (d){ d.mood ||= {m:[],p:[],s:[]}; d.notes ||= {m:"",p:"",s:""}; d.enotes ||= {m:{},p:{},s:{}}; d.done ||= []; }
   return d;
 }
 const exById = id => BREATH.find(x => x.id === id) || MED.find(x => x.id === id) || (S.custom || []).find(x => x.id === id);
@@ -901,6 +909,15 @@ function backBar(label, right=""){ return `<div class="back"><button data-back a
 document.addEventListener("click", e => { if (e.target.closest("[data-back]")) back(); });
 
 /* ============ Diario: blocco riutilizzabile ============ */
+const ENOTE_Q = { joy:"che cosa l'ha fatta nascere?", anger:"che cosa l'ha accesa?", sad:"che cosa l'ha portata?", fear:"di che cosa avevi paura?", disgust:"che cosa ti ha dato fastidio?" };
+function enotesHtml(k, slot){
+  const d = getDay(k); if (!d) return "";
+  return d.mood[slot].filter(e => EMO.some(x => x.k === e)).map(e => {
+    const n = EMO.find(x => x.k === e).n;
+    return `<label class="enote" style="--c:var(--${e})"><i aria-hidden="true"></i><span class="sr">${n}</span>
+      <textarea rows="1" data-enote="${e}" data-slot="${slot}" data-day="${k}" placeholder="${n}: ${ENOTE_Q[e]}">${esc(d.enotes[slot]?.[e] || "")}</textarea></label>`;
+  }).join("");
+}
 function diaryBlock(k, notes){
   const d = getDay(k) || { mood:{m:[],p:[],s:[]}, notes:{m:"",p:"",s:""} };
   const now = k === today() ? slotNow() : null;
@@ -908,9 +925,11 @@ function diaryBlock(k, notes){
     <div class="when${now === s.k ? " now" : ""}"><b>${s.n}</b><span>${s.h}</span></div>
     <div style="min-width:0">
       <div class="emos">${EMO.map(e => `<button class="emo${d.mood[s.k]?.includes(e.k) ? " on" : ""}" style="--c:var(--${e.k})" data-emo="${e.k}" data-slot="${s.k}" data-day="${k}" aria-pressed="${d.mood[s.k]?.includes(e.k)}"><i></i>${e.n}</button>`).join("")}</div>
-      ${notes ? `<textarea class="note" rows="1" data-note="${s.k}" data-day="${k}" placeholder="Una nota, se vuoi…">${esc(d.notes[s.k])}</textarea>` : ""}
+      <div class="enotes" data-en="${s.k}">${enotesHtml(k, s.k)}</div>
+      ${notes ? `<textarea class="note" rows="1" data-note="${s.k}" data-day="${k}" placeholder="Una nota sul momento, se vuoi…">${esc(d.notes[s.k])}</textarea>` : ""}
     </div></div>`).join("");
 }
+const grow = t => { t.style.height = "auto"; t.style.height = t.scrollHeight + "px"; };
 function bindDiary(root, onChange){
   root.addEventListener("click", e => {
     const b = e.target.closest("[data-emo]"); if (!b) return;
@@ -919,14 +938,18 @@ function bindDiary(root, onChange){
     if (i >= 0) a.splice(i, 1); else a.push(b.dataset.emo);
     save();
     b.classList.toggle("on", i < 0); b.setAttribute("aria-pressed", i < 0);
+    const box = b.closest(".row").querySelector(`[data-en="${b.dataset.slot}"]`);
+    if (box){ box.innerHTML = enotesHtml(b.dataset.day, b.dataset.slot); box.querySelectorAll("textarea").forEach(grow); }
     onChange && onChange();
   });
   root.addEventListener("input", e => {
-    const t = e.target.closest("[data-note]"); if (!t) return;
-    getDay(t.dataset.day, true).notes[t.dataset.note] = t.value; save();
-    t.style.height = "auto"; t.style.height = t.scrollHeight + "px";
+    const t = e.target.closest("[data-note],[data-enote]"); if (!t) return;
+    const d = getDay(t.dataset.day, true);
+    if (t.dataset.note) d.notes[t.dataset.note] = t.value;
+    else { d.enotes[t.dataset.slot] ||= {}; if (t.value.trim()) d.enotes[t.dataset.slot][t.dataset.enote] = t.value; else delete d.enotes[t.dataset.slot][t.dataset.enote]; }
+    save(); grow(t);
   });
-  root.querySelectorAll("[data-note]").forEach(t => { t.style.height = "auto"; t.style.height = t.scrollHeight + "px"; });
+  root.querySelectorAll("textarea").forEach(grow);
 }
 
 /* ============ Oggi ============ */
