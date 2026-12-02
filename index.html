@@ -171,6 +171,12 @@ nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1
 .bubble blockquote{font:400 19px/1.5 var(--serif)}
 .bubble figcaption{margin-top:8px;font-size:13px;color:var(--muted);letter-spacing:.04em}
 .bubble figcaption::before{content:"— "}
+.why{margin-top:10px;border-top:1px solid var(--line);padding-top:6px}
+.why summary{list-style:none;cursor:pointer;font-size:14px;color:var(--accent);min-height:36px;display:flex;align-items:center}
+.why summary::-webkit-details-marker{display:none}
+.why summary::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:-3px 0 0 8px;transition:transform .2s}
+.why[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.why p{font-size:16px;line-height:1.6;color:var(--ink);margin-top:2px}
 /* calendario */
 .cal-head{display:flex;justify-content:space-between;align-items:center;margin:8px 0 12px}
 .cal-head b{font:600 22px var(--serif);text-transform:capitalize}
@@ -457,31 +463,31 @@ function mascot(mood="calm", size=64){
 /* Frasi di psicoanalisi e psicologia del profondo: una al giorno.
    "da un'idea di" = concetto dell'autore riassunto, non citazione letterale */
 const QUOTES = [
-  ["Dove era l'Es, là deve diventare l'Io.", "Sigmund Freud"],
-  ["L'Io non è padrone in casa propria.", "Sigmund Freud"],
-  ["L'interpretazione dei sogni è la via regia verso la conoscenza dell'inconscio.", "Sigmund Freud"],
-  ["La voce dell'intelletto è sommessa, ma non si dà pace finché non ha ottenuto ascolto.", "Sigmund Freud"],
-  ["Il paziente non ricorda ciò che ha dimenticato e rimosso: lo mette in atto. Lo ripete, senza sapere che lo sta ripetendo.", "Sigmund Freud, Ricordare, ripetere e rielaborare"],
-  ["Amare e lavorare.", "Sigmund Freud, secondo Erik Erikson"],
-  ["Chi guarda fuori sogna, chi guarda dentro si sveglia.", "Carl Gustav Jung"],
-  ["Conoscere la propria oscurità è il metodo migliore per affrontare l'oscurità degli altri.", "Carl Gustav Jung"],
-  ["L'incontro tra due persone è come il contatto tra due sostanze chimiche: se c'è una reazione, entrambe ne vengono trasformate.", "Carl Gustav Jung"],
-  ["È una gioia essere nascosti, ma un disastro non essere trovati.", "Donald Winnicott"],
-  ["Il crollo che temiamo è un crollo che è già avvenuto.", "Donald Winnicott, La paura del crollo"],
-  ["È nel giocare, e forse soltanto nel giocare, che il bambino e l'adulto sono liberi di essere creativi.", "Donald Winnicott, Gioco e realtà"],
-  ["Non serve essere perfetti: basta essere sufficientemente buoni.", "da un'idea di Donald Winnicott"],
-  ["Un neonato da solo non esiste: esiste sempre un neonato insieme a qualcuno che se ne prende cura.", "da un'idea di Donald Winnicott"],
-  ["Senza memoria e senza desiderio.", "Wilfred Bion, sull'atteggiamento dell'analista in seduta"],
-  ["Un pensiero ha bisogno di una mente che lo pensi.", "da un'idea di Wilfred Bion"],
-  ["L'inconscio è strutturato come un linguaggio.", "Jacques Lacan"],
-  ["Il desiderio dell'uomo è il desiderio dell'Altro.", "Jacques Lacan"],
-  ["Ciò che non può essere comunicato alla madre non può essere comunicato a sé stessi.", "John Bowlby"],
-  ["C'è un conosciuto non pensato: qualcosa che sappiamo da sempre, ma non abbiamo ancora potuto pensare.", "da un'idea di Christopher Bollas"],
-  ["Il compito principale dell'uomo nella vita è dare alla luce sé stesso.", "Erich Fromm"],
-  ["Fortunatamente l'analisi non è l'unico modo per risolvere i conflitti interiori: la vita stessa resta un terapeuta molto efficace.", "Karen Horney"],
-  ["Ciò che conta non è con cosa si nasce, ma l'uso che si fa di ciò che si è ricevuto.", "Alfred Adler"],
-  ["Quando non siamo più in grado di cambiare una situazione, siamo chiamati a cambiare noi stessi.", "Viktor Frankl"],
-  ["Il curioso paradosso è che quando accetto me stesso così come sono, allora posso cambiare.", "Carl Rogers"]
+  ["Dove era l'Es, là deve diventare l'Io.", "Sigmund Freud", "La terapia serve a portare alla coscienza le spinte e i desideri che ci muovono senza che ce ne accorgiamo, così da poterli scegliere invece di subirli."],
+  ["L'Io non è padrone in casa propria.", "Sigmund Freud", "Gran parte di ciò che sentiamo e facciamo nasce da forze inconsce. Non è una colpa: è il motivo per cui vale la pena esplorarsi con curiosità."],
+  ["L'interpretazione dei sogni è la via regia verso la conoscenza dell'inconscio.", "Sigmund Freud", "Nei sogni l'inconscio parla per immagini. Annotarli e parlarne in terapia può rivelare desideri e paure che di giorno restano nascosti."],
+  ["La voce dell'intelletto è sommessa, ma non si dà pace finché non ha ottenuto ascolto.", "Sigmund Freud", "La parte riflessiva di noi parla piano, sovrastata dalle emozioni, ma è tenace. Con il tempo, se la ascoltiamo, riesce a farsi strada."],
+  ["Il paziente non ricorda ciò che ha dimenticato e rimosso: lo mette in atto. Lo ripete, senza sapere che lo sta ripetendo.", "Sigmund Freud, Ricordare, ripetere e rielaborare", "Ciò che non abbiamo elaborato tende a ripresentarsi nei comportamenti e nelle relazioni. Riconoscere la ripetizione è il primo passo per uscirne."],
+  ["Amare e lavorare.", "Sigmund Freud, secondo Erik Erikson", "Per Freud la salute psichica è poter amare e poter lavorare: stare in relazione con gli altri e fare qualcosa che abbia senso."],
+  ["Chi guarda fuori sogna, chi guarda dentro si sveglia.", "Carl Gustav Jung", "Cercare le risposte solo nel mondo esterno ci tiene in un'illusione. Guardarsi dentro può fare paura, ma è lì che ci si sveglia davvero."],
+  ["Conoscere la propria oscurità è il metodo migliore per affrontare l'oscurità degli altri.", "Carl Gustav Jung", "Accettare le nostre parti difficili, quelle che Jung chiamava Ombra, ci rende meno giudicanti e più capaci di capire gli altri."],
+  ["L'incontro tra due persone è come il contatto tra due sostanze chimiche: se c'è una reazione, entrambe ne vengono trasformate.", "Carl Gustav Jung", "Ogni relazione vera, compresa quella con la terapeuta, cambia entrambi. Non si esce mai uguali da un incontro autentico."],
+  ["È una gioia essere nascosti, ma un disastro non essere trovati.", "Donald Winnicott", "Abbiamo bisogno di una parte privata e protetta, ma anche di essere visti e riconosciuti da qualcuno. Entrambe le cose sono vitali."],
+  ["Il crollo che temiamo è un crollo che è già avvenuto.", "Donald Winnicott, La paura del crollo", "Certe paure del futuro sono l'eco di un dolore già vissuto, spesso da piccoli, quando non c'erano le parole per sentirlo. Riconoscerlo lo rende più affrontabile."],
+  ["È nel giocare, e forse soltanto nel giocare, che il bambino e l'adulto sono liberi di essere creativi.", "Donald Winnicott, Gioco e realtà", "Il gioco, la creatività e la leggerezza non sono un lusso: sono lo spazio in cui possiamo essere noi stessi senza difese."],
+  ["Non serve essere perfetti: basta essere sufficientemente buoni.", "da un'idea di Donald Winnicott", "Winnicott parlava di una madre «sufficientemente buona». Vale anche per noi con noi stessi: non serve la perfezione, basta una cura abbastanza buona."],
+  ["Un neonato da solo non esiste: esiste sempre un neonato insieme a qualcuno che se ne prende cura.", "da un'idea di Donald Winnicott", "Nessuno si forma da solo: siamo fatti delle relazioni in cui siamo cresciuti. Capire quei legami aiuta a capire chi siamo."],
+  ["Senza memoria e senza desiderio.", "Wilfred Bion, sull'atteggiamento dell'analista in seduta", "Bion invitava l'analista ad ascoltare senza aspettative. Possiamo provarci anche noi: stare con ciò che sentiamo adesso, senza volerlo già cambiare."],
+  ["Un pensiero ha bisogno di una mente che lo pensi.", "da un'idea di Wilfred Bion", "Le emozioni troppo intense diventano pensabili solo se qualcuno ci aiuta a contenerle. È una delle funzioni della terapia."],
+  ["L'inconscio è strutturato come un linguaggio.", "Jacques Lacan", "L'inconscio si manifesta attraverso le parole: lapsus, giochi di parole, frasi che ritornano. Fare attenzione a come diciamo le cose rivela molto."],
+  ["Il desiderio dell'uomo è il desiderio dell'Altro.", "Jacques Lacan", "Spesso desideriamo ciò che pensiamo gli altri desiderino per noi, o il loro riconoscimento. Chiedersi «questo lo voglio davvero io?» è un passo di libertà."],
+  ["Ciò che non può essere comunicato alla madre non può essere comunicato a sé stessi.", "John Bowlby", "Le emozioni che da bambini non abbiamo potuto condividere con chi ci accudiva rischiano di restare inaccessibili anche a noi. In terapia possono trovare parola."],
+  ["C'è un conosciuto non pensato: qualcosa che sappiamo da sempre, ma non abbiamo ancora potuto pensare.", "da un'idea di Christopher Bollas", "Portiamo dentro esperienze vissute prima di avere le parole per pensarle. Si sentono nel corpo e negli stati d'animo, e la terapia le aiuta a emergere."],
+  ["Il compito principale dell'uomo nella vita è dare alla luce sé stesso.", "Erich Fromm", "Non nasciamo già finiti: diventare davvero noi stessi è un lavoro che dura tutta la vita."],
+  ["Fortunatamente l'analisi non è l'unico modo per risolvere i conflitti interiori: la vita stessa resta un terapeuta molto efficace.", "Karen Horney", "La crescita non avviene solo in seduta: anche le relazioni, le scelte e le esperienze di ogni giorno ci aiutano a guarire."],
+  ["Ciò che conta non è con cosa si nasce, ma l'uso che si fa di ciò che si è ricevuto.", "Alfred Adler", "Non possiamo scegliere la storia da cui veniamo, ma possiamo scegliere che cosa farne."],
+  ["Quando non siamo più in grado di cambiare una situazione, siamo chiamati a cambiare noi stessi.", "Viktor Frankl", "Quando una situazione non si può cambiare, resta la libertà di scegliere come attraversarla. Lì si trova il senso."],
+  ["Il curioso paradosso è che quando accetto me stesso così come sono, allora posso cambiare.", "Carl Rogers", "Il cambiamento non nasce dal combattere contro di sé, ma dall'accettarsi. Solo da lì si trova la spinta per crescere."],
 ];
 const dayN = () => Math.floor(fromKey(today()).getTime() / 864e5);
 const quoteOfDay = () => QUOTES[((dayN() % QUOTES.length) + QUOTES.length) % QUOTES.length];
@@ -605,9 +611,10 @@ VIEWS.oggi = app => {
     <button class="card ncard" data-note-id="${dn.id}"><p>${esc(dn.text)}</p>${dn.src ? `<small>— ${esc(dn.src)}${dn.page ? `, p. ${esc(dn.page)}` : ""}</small>` : ""}</button>` : ""}`;
   const hero = () => {
     const md = moodOf(k), [t, s] = HERO[md];
-    const [q, au] = quoteOfDay();
+    const [q, au, ex] = quoteOfDay();
     $("#hero").innerHTML = `<div class="sage">${mascot(md, 96)}<small>${t}</small></div>
-      <figure class="bubble"><blockquote>${esc(q)}</blockquote><figcaption>${esc(au)}</figcaption></figure>`;
+      <figure class="bubble"><blockquote>${esc(q)}</blockquote><figcaption>${esc(au)}</figcaption>
+        ${ex ? `<details class="why"><summary>Che cosa vuol dire?</summary><p>${esc(ex)}</p></details>` : ""}</figure>`;
   };
   hero();
   bindDiary($("#diary"), hero);
