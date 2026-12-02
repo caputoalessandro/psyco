@@ -25,51 +25,51 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-html,body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+html,body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 body{overflow-x:hidden}
 button,textarea,input{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;-webkit-tap-highlight-color:transparent}
 #app{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 20px) calc(env(safe-area-inset-right) + 20px) calc(env(safe-area-inset-bottom) + 100px) calc(env(safe-area-inset-left) + 20px)}
 body.nonav #app{padding-bottom:calc(env(safe-area-inset-bottom) + 32px)}
-.label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.label{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .serif{font-family:var(--serif)}
 .muted{color:var(--muted)}
 header.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
-header.top h1{font:600 32px/1.15 var(--serif);margin-top:4px}
-.hanko{width:42px;height:42px;flex:none;background:var(--accent);color:#FBF3EC;display:grid;place-items:center;font:600 22px var(--serif);border-radius:3px;transform:rotate(-3deg)}
+header.top h1{font:600 34px/1.15 var(--serif);margin-top:4px}
+.hanko{width:42px;height:42px;flex:none;background:var(--accent);color:#FBF3EC;display:grid;place-items:center;font:600 24px var(--serif);border-radius:3px;transform:rotate(-3deg)}
 .back{display:flex;justify-content:space-between;align-items:center;min-height:44px;margin:-8px 0 8px}
-.back button{display:flex;align-items:center;gap:6px;padding:8px 8px 8px 0;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.back button{display:flex;align-items:center;gap:6px;padding:8px 8px 8px 0;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .hero{display:flex;align-items:center;gap:14px;margin:16px 0 24px}
-.hero p{font:400 19px/1.4 var(--serif)}
-.hero small{display:block;font:13px/1.5 var(--sans);color:var(--muted);margin-top:2px}
+.hero p{font:400 21px/1.4 var(--serif)}
+.hero small{display:block;font:15px/1.5 var(--sans);color:var(--muted);margin-top:2px}
 h2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:28px 0 10px}
-h2>span:first-child{font:600 19px var(--serif)}
-h2 button{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding:6px 0}
+h2>span:first-child{font:600 21px var(--serif)}
+h2 button{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding:6px 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pcard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:150px;text-align:left;width:100%}
-.pcard b{font:600 17px/1.3 var(--serif);margin-top:auto}
-.pcard .meta{font-size:13px;color:var(--muted)}
-.pcard .done{font-size:12px;color:var(--accent)}
+.pcard b{font:600 19px/1.3 var(--serif);margin-top:auto}
+.pcard .meta{font-size:15px;color:var(--muted)}
+.pcard .done{font-size:14px;color:var(--accent)}
 .pcard svg{margin-bottom:12px}
 .row{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
 .row:first-child{border-top:0;padding-top:0}
 .row:last-child{padding-bottom:0}
 .when{display:flex;align-items:baseline;gap:8px}
-.when b{font:600 15px/1.3 var(--serif)}
-.when span{font-size:11px;color:var(--muted)}
+.when b{font:600 17px/1.3 var(--serif)}
+.when span{font-size:13px;color:var(--muted)}
 .when.now b::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--accent);margin-left:6px;vertical-align:middle}
 .emos{display:flex;gap:6px;flex-wrap:wrap;flex:1;min-width:0}
-.emo{border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 8px;font-size:12.5px;display:flex;align-items:center;gap:6px;min-height:32px}
+.emo{border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 8px;font-size:14.5px;display:flex;align-items:center;gap:6px;min-height:32px}
 .emo i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
 .emo.on{background:color-mix(in srgb,var(--c) 20%,var(--card));border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
 .emo.on i{box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 35%,transparent)}
-.note{width:100%;margin-top:8px;border:0;border-bottom:1px solid var(--line);background:transparent;padding:6px 0;font:14px/1.5 var(--sans);resize:none;outline:none}
+.note{width:100%;margin-top:8px;border:0;border-bottom:1px solid var(--line);background:transparent;padding:6px 0;font:16px/1.5 var(--sans);resize:none;outline:none}
 .note:focus{border-color:var(--ink)}
 .q{padding:22px 18px;display:block;width:100%;text-align:left}
-.num{font:400 13px var(--serif);color:var(--accent);letter-spacing:.1em}
-.q p{font:400 21px/1.45 var(--serif);margin:10px 0 16px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--deep);color:var(--on-deep);border:1px solid var(--deep);border-radius:999px;padding:10px 20px;font-weight:500;font-size:14px;min-height:44px}
+.num{font:400 15px var(--serif);color:var(--accent);letter-spacing:.1em}
+.q p{font:400 23px/1.45 var(--serif);margin:10px 0 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--deep);color:var(--on-deep);border:1px solid var(--deep);border-radius:999px;padding:10px 20px;font-weight:500;font-size:16px;min-height:44px}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
 .btn.quiet{background:transparent;color:var(--muted);border-color:transparent}
 .btn.wide{width:100%}
@@ -77,99 +77,136 @@ h2 button{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var
 .item{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line);width:100%;text-align:left}
 .item:first-child{border-top:0}
 .item .t{flex:1;min-width:0}
-.item b{display:block;font:600 16px/1.35 var(--serif)}
-.item small{display:block;font-size:13px;color:var(--muted)}
-.item .chk{font-size:12px;color:var(--accent)}
+.item b{display:block;font:600 18px/1.35 var(--serif)}
+.item small{display:block;font-size:15px;color:var(--muted)}
+.item .chk{font-size:14px;color:var(--accent)}
 .arrow{color:var(--muted)}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px calc(env(safe-area-inset-right) + 4px) calc(env(safe-area-inset-bottom) + 8px) calc(env(safe-area-inset-left) + 4px)}
 body.nonav nav.tabs{display:none}
-nav.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--muted);position:relative;flex:1;min-width:0;padding:4px 0}
+nav.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;color:var(--muted);position:relative;flex:1;min-width:0;padding:4px 0}
 nav.tabs button.on{color:var(--ink)}
 nav.tabs button.on::after{content:"";position:absolute;bottom:-5px;width:4px;height:4px;border-radius:50%;background:var(--accent)}
 nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 /* player */
 .player{display:flex;flex-direction:column;align-items:center;text-align:center;min-height:calc(100vh - 120px);min-height:calc(100dvh - 120px)}
-.player h1{font:600 26px/1.2 var(--serif)}
-.player .sub{color:var(--muted);font-size:14px;margin-top:4px;max-width:30em}
+.player h1{font:600 28px/1.2 var(--serif)}
+.player .sub{color:var(--muted);font-size:16px;margin-top:4px;max-width:30em}
 .stage{position:relative;width:min(280px,72vw);aspect-ratio:1;margin:36px 0 22px;display:grid;place-items:center}
 .stage svg.ens{position:absolute;inset:0;width:100%;height:100%;transform:scale(.72);transition-property:transform;transition-timing-function:ease-in-out}
 .stage.slow svg.ens{animation:slow 12s ease-in-out infinite}
 @keyframes slow{0%,100%{transform:scale(.8)}50%{transform:scale(.95)}}
-.phase{font:400 28px/1.2 var(--serif);position:relative}
-.count{font:400 15px var(--serif);color:var(--muted);margin-top:4px;position:relative;min-height:1.5em}
-.timer{font:400 40px/1 var(--serif);position:relative;font-variant-numeric:tabular-nums}
+.phase{font:400 30px/1.2 var(--serif);position:relative}
+.count{font:400 17px var(--serif);color:var(--muted);margin-top:4px;position:relative;min-height:1.5em}
+.timer{font:400 44px/1 var(--serif);position:relative;font-variant-numeric:tabular-nums}
 .steps{display:flex;gap:20px;justify-content:center;margin:4px 0 24px;flex-wrap:wrap}
-.steps div{font-size:12px;color:var(--muted);min-width:44px}
-.steps b{display:block;font:400 22px var(--serif);color:var(--ink)}
+.steps div{font-size:14px;color:var(--muted);min-width:44px}
+.steps b{display:block;font:400 24px var(--serif);color:var(--ink)}
 .steps .cur b{color:var(--accent)}
-.guide{font:400 18px/1.55 var(--serif);min-height:5.2em;max-width:22em;margin:0 0 20px;transition:opacity .6s}
+.guide{font:400 20px/1.55 var(--serif);min-height:5.2em;max-width:22em;margin:0 0 20px;transition:opacity .6s}
 .stepper{display:flex;align-items:center;gap:16px;margin:4px 0 22px}
-.stepper button{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;font-size:20px;line-height:1}
-.stepper span{font:400 18px var(--serif);min-width:7em}
+.stepper button{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;font-size:22px;line-height:1}
+.stepper span{font:400 20px var(--serif);min-width:7em}
 .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:auto;padding-top:10px}
 /* grafici */
 .legend{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.lg{display:flex;align-items:center;gap:6px;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;min-height:32px}
+.lg{display:flex;align-items:center;gap:6px;font-size:14px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;min-height:32px}
 .lg.on{border-color:var(--ink)}
 .lg.off,.smr.off,.tr.off{opacity:.4}
 .chart{position:relative;touch-action:pan-y}
 .chart rect[data-i]{cursor:pointer}
-.tip{position:absolute;top:0;z-index:2;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:10px 12px;min-width:150px;box-shadow:0 6px 18px rgba(0,0,0,.08);font-size:13px}
+.tip{position:absolute;top:0;z-index:2;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:10px 12px;min-width:150px;box-shadow:0 6px 18px rgba(0,0,0,.08);font-size:15px}
 .tip .tr{display:flex;align-items:center;gap:6px;padding:1px 0}
 .tip .tr span{flex:1}
-.tip .tr b{font:400 14px var(--serif)}
-.tipgo{margin-top:6px;font-size:12px;color:var(--accent);padding:6px 0 0}
+.tip .tr b{font:400 16px var(--serif)}
+.tipgo{margin-top:6px;font-size:14px;color:var(--accent);padding:6px 0 0}
 .sm{display:flex;flex-direction:column;gap:12px}
 .smr{display:grid;grid-template-columns:92px 1fr 24px;align-items:end;gap:10px}
-.smn{display:flex;align-items:center;gap:6px;font-size:13px;padding-bottom:2px}
+.smn{display:flex;align-items:center;gap:6px;font-size:15px;padding-bottom:2px}
 .smb{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;height:34px;align-items:end;border-bottom:1px solid var(--line)}
 .smb i{display:block;background:var(--c);border-radius:3px 3px 0 0;min-height:0}
 .smb i.z{height:2px!important;background:var(--line);border-radius:1px}
 .smb i.f{background:transparent}
-.smt{font:400 16px var(--serif);text-align:right}
+.smt{font:400 18px var(--serif);text-align:right}
 .smx .smb{height:auto;border:0}
-.smx b{font-size:11px;font-weight:400;color:var(--muted);text-align:center}
+.smx b{font-size:13px;font-weight:400;color:var(--muted);text-align:center}
 .ncard{display:block;width:100%;text-align:left}
-.ncard p{font:400 17px/1.55 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere}
-.ncard small{display:block;margin-top:8px;font-size:12px;color:var(--muted)}
-.ncard .pin{display:block;font-size:11px;color:var(--accent);margin-bottom:4px;letter-spacing:.05em}
+.ncard p{font:400 19px/1.55 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere}
+.ncard small{display:block;margin-top:8px;font-size:14px;color:var(--muted)}
+.ncard .pin{display:block;font-size:13px;color:var(--accent);margin-bottom:4px;letter-spacing:.05em}
 .clamp{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+/* sezioni pratica */
+.secs{padding:4px 16px}
+.sec{border-top:1px solid var(--line)}
+.sec:first-child{border-top:0}
+.sec summary{list-style:none;display:flex;align-items:center;gap:10px;padding:16px 0;cursor:pointer;min-height:56px}
+.sec summary::-webkit-details-marker{display:none}
+.sec summary .serif{font-size:20px;font-weight:600;flex:1}
+.chev{width:10px;height:10px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);transition:transform .2s;margin:0 4px 4px}
+.sec[open] .chev{transform:rotate(-135deg);margin-bottom:-4px}
+.sec .list{padding-bottom:8px}
+.item .t{background:none;border:0;padding:0}
+.edit{font-size:14px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.item .arrow{padding:8px 4px 8px 12px;font-size:18px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);border-radius:999px;overflow:hidden}
+.seg button{padding:10px;font-size:16px;min-height:44px}
+.seg button.on{background:var(--deep);color:var(--on-deep)}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0}
+.srow>span{font-size:16px}
+.pick{width:28px;height:28px;flex:none;border:1.5px solid var(--muted);border-radius:50%;position:relative}
+.pick.on{background:var(--deep);border-color:var(--deep)}
+.pick.on::after{content:"";position:absolute;left:9px;top:5px;width:6px;height:11px;border-right:2px solid var(--on-deep);border-bottom:2px solid var(--on-deep);transform:rotate(45deg)}
+/* torte */
+.pies{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.pie{display:flex;flex-direction:column;align-items:center;gap:4px;border-radius:4px;padding:6px 0}
+.pie.on{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.pie svg{width:100%;max-width:110px;height:auto}
+.pie b{font:600 16px var(--serif)}
+.pdet{margin-top:12px;font-size:15px;min-height:1.6em}
+.pdet span{display:inline-flex;align-items:center;gap:5px;margin-right:12px;white-space:nowrap}
+.hero:has(.bubble){align-items:flex-start;margin-top:12px}
+.sage{display:flex;flex-direction:column;align-items:center;gap:4px;width:96px;flex:none;text-align:center}
+.sage small{font-size:13px;line-height:1.35;color:var(--muted)}
+.bubble{position:relative;flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px 16px;margin:6px 0 0}
+.bubble::before{content:"";position:absolute;left:-7px;top:26px;width:12px;height:12px;background:var(--card);border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+.bubble blockquote{font:400 19px/1.5 var(--serif)}
+.bubble figcaption{margin-top:8px;font-size:13px;color:var(--muted);letter-spacing:.04em}
+.bubble figcaption::before{content:"— "}
 /* calendario */
 .cal-head{display:flex;justify-content:space-between;align-items:center;margin:8px 0 12px}
-.cal-head b{font:600 20px var(--serif);text-transform:capitalize}
-.cal-head button{width:44px;height:44px;font-size:20px;color:var(--muted)}
+.cal-head b{font:600 22px var(--serif);text-transform:capitalize}
+.cal-head button{width:44px;height:44px;font-size:22px;color:var(--muted)}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
-.cal .dow{font-size:11px;color:var(--muted);padding-bottom:4px}
-.day{aspect-ratio:1/1.15;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:6px;gap:4px;font:400 14px var(--serif);min-width:0}
+.cal .dow{font-size:13px;color:var(--muted);padding-bottom:4px}
+.day{aspect-ratio:1/1.15;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:6px;gap:4px;font:400 16px var(--serif);min-width:0}
 .day.has{background:var(--card);border:1px solid var(--line)}
 .day.today{outline:1.5px solid var(--ink);outline-offset:-1px}
 .day.future{color:var(--muted);opacity:.5}
 .dots{display:flex;gap:2px;flex-wrap:wrap;justify-content:center;max-width:30px}
 .dots i{width:6px;height:6px;border-radius:50%;background:var(--c)}
-.pr{font-size:9px;color:var(--accent);line-height:1}
+.pr{font-size:11px;color:var(--accent);line-height:1}
 /* quesiti */
-.answer{width:100%;min-height:180px;border:1px solid var(--line);border-radius:4px;background:var(--card);padding:14px;font:17px/1.6 var(--serif);resize:vertical;outline:none}
+.answer{width:100%;min-height:180px;border:1px solid var(--line);border-radius:4px;background:var(--card);padding:14px;font:19px/1.6 var(--serif);resize:vertical;outline:none}
 .answer:focus{border-color:var(--ink)}
-.qtitle{font:400 25px/1.4 var(--serif);margin:10px 0 22px}
+.qtitle{font:400 27px/1.4 var(--serif);margin:10px 0 22px}
 .past{padding:14px 0;border-top:1px solid var(--line)}
 .past .label{margin-bottom:4px}
-.past p{font:16px/1.6 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere}
-.saved{font-size:12px;color:var(--muted);min-height:1.5em;margin-top:6px}
-.input{width:100%;border:1px solid var(--line);border-radius:4px;background:var(--card);padding:12px;font:17px/1.5 var(--serif);outline:none;resize:vertical}
+.past p{font:18px/1.6 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere}
+.saved{font-size:14px;color:var(--muted);min-height:1.5em;margin-top:6px}
+.input{width:100%;border:1px solid var(--line);border-radius:4px;background:var(--card);padding:12px;font:19px/1.5 var(--serif);outline:none;resize:vertical}
 /* impostazioni */
 .pal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .pal button{border:1px solid var(--line);border-radius:4px;padding:10px;text-align:left;background:var(--card)}
 .pal button.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .pal .sw{display:flex;gap:4px;margin-bottom:8px}
 .pal .sw i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
-.pal b{font:600 14px var(--serif)}
+.pal b{font:600 16px var(--serif)}
 .toggle{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;padding:4px 0}
 .sw-t{width:46px;height:28px;border-radius:999px;background:var(--line);position:relative;flex:none;transition:background .2s}
 .sw-t::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--card);transition:transform .2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
 .toggle.on .sw-t{background:var(--deep)}
 .toggle.on .sw-t::after{transform:translateX(18px)}
 .stack{display:flex;flex-direction:column;gap:10px}
-.empty{color:var(--muted);font:16px/1.6 var(--serif);text-align:center;padding:24px 8px}
+.empty{color:var(--muted);font:18px/1.6 var(--serif);text-align:center;padding:24px 8px}
 .fadein{animation:fi .4s ease}
 @keyframes fi{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -306,7 +343,10 @@ const MED = [
     [0,"Solo sedere. Niente da ottenere, niente da fare."] ] }
 ];
 const SEED_Q = [
-  "Come sarebbe la mia vita se fosse in linea con i miei valori?",
+  "Come sarebbe la mia vita se fosse in linea con i miei valori?"
+];
+// quesiti di esempio della v1, tolti se non hanno risposte
+const OLD_SEED = [
   "Quali sono le tre cose che per me contano davvero?",
   "Che cosa sto evitando, e cosa mi costa evitarlo?",
   "Quale piccolo passo posso fare questa settimana verso ciò che conta per me?",
@@ -318,11 +358,14 @@ const SEED_Q = [
 
 const uid = () => Math.random().toString(36).slice(2, 10);
 function fresh(){
-  return { v:1, palette:"washi", sound:true, days:{}, lastBreath:"b478", notes:[],
+  return { v:1, palette:"washi", sound:true, days:{}, lastBreath:"b478", notes:[], plan:[], custom:[],
     questions: SEED_Q.map(t => ({ id:uid(), text:t, answers:[] })) };
 }
 let S;
 try { S = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch(e) { S = fresh(); }
+S.questions = S.questions.filter(q => !(OLD_SEED.includes(q.text) && !q.answers.length));
+S.custom ||= [];
+S.plan ||= [];
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
 
 /* ============ Utilità ============ */
@@ -341,8 +384,8 @@ function getDay(k, create){
   if (d){ d.mood ||= {m:[],p:[],s:[]}; d.notes ||= {m:"",p:"",s:""}; d.done ||= []; }
   return d;
 }
-const exById = id => BREATH.find(x => x.id === id) || MED.find(x => x.id === id);
-const isBreath = id => BREATH.some(x => x.id === id);
+const exById = id => BREATH.find(x => x.id === id) || MED.find(x => x.id === id) || (S.custom || []).find(x => x.id === id);
+const isBreath = id => !!exById(id)?.phases;
 function doneToday(kind){
   const d = getDay(today());
   return d ? d.done.filter(x => kind === "b" ? isBreath(x.id) : !isBreath(x.id)) : [];
@@ -376,29 +419,84 @@ function ensoPath(size, w){
 const enso = (size, w, cls="") => `<svg class="${cls}" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true"><path d="${ensoPath(size,w)}" fill="var(--ink)" opacity=".92"/></svg>`;
 const medIcon = `<svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 32h32M10 32c0-7 5-12 12-12s12 5 12 12"/><circle cx="22" cy="11" r="3"/></svg>`;
 
-/* Mascotte Ishi: sassolino a inchiostro. mood: calm, joy (=happy), anger, sad, fear, disgust */
+/* Mascotte: il vecchio saggio, a inchiostro. mood: calm, joy (=happy), anger, sad, fear, disgust */
 function mascot(mood="calm", size=64){
   if (mood === "happy") mood = "joy";
+  // sopracciglia lunghe e cadenti: [sinistra, destra], cambiano angolo con l'umore
+  const brows = {
+    calm:   ["M45 41q-9-5-17-1q-7 4-14 18", "M55 41q9-5 17-1q7 4 14 18"],
+    joy:    ["M45 39q-9-6-17-2q-7 4-14 17", "M55 39q9-6 17-2q7 4 14 17"],
+    anger:  ["M46 45q-9-7-18-4q-7 3-14 15", "M54 45q9-7 18-4q7 3 14 15"],
+    sad:    ["M45 38q-8 0-16 5q-7 5-13 20", "M55 38q8 0 16 5q7 5 13 20"],
+    fear:   ["M45 36q-9-4-17 0q-7 4-14 17", "M55 36q9-4 17 0q7 4 14 17"],
+    disgust:["M45 43q-9-4-17 0q-7 4-14 18", "M55 39q9-6 17-2q7 4 14 17"]
+  }[mood] || [];
   const eyes = {
-    calm:'<path d="M34 50q4 3 8 0M58 50q4 3 8 0"/>',
-    joy:'<path d="M33 51q5-6 10 0M57 51q5-6 10 0"/>',
-    anger:'<path d="M32 44l10 4M68 44l-10 4"/><circle cx="38" cy="52" r="2.4" fill="var(--ink)"/><circle cx="62" cy="52" r="2.4" fill="var(--ink)"/>',
-    sad:'<path d="M33 46l9-3M67 46l-9-3"/><circle cx="38" cy="53" r="2.4" fill="var(--ink)"/><circle cx="62" cy="53" r="2.4" fill="var(--ink)"/>',
-    fear:'<circle cx="38" cy="51" r="4"/><circle cx="62" cy="51" r="4"/>',
-    disgust:'<path d="M33 51h9M58 51h9"/>'
+    calm:'<path d="M35 50q4 2.5 8 0M57 50q4 2.5 8 0"/>',
+    joy:'<path d="M34 51q5-5 10 0M56 51q5-5 10 0"/>',
+    anger:'<circle cx="39" cy="50" r="2.2" fill="var(--ink)"/><circle cx="61" cy="50" r="2.2" fill="var(--ink)"/>',
+    sad:'<circle cx="39" cy="51" r="2.2" fill="var(--ink)"/><circle cx="61" cy="51" r="2.2" fill="var(--ink)"/>',
+    fear:'<circle cx="39" cy="50" r="3.4"/><circle cx="61" cy="50" r="3.4"/>',
+    disgust:'<path d="M34 50h9M57 50h9"/>'
   }[mood] || "";
-  const mouth = { calm:"M46 62q4 3 8 0", joy:"M44 60q6 8 12 0z", anger:"M45 65q5-4 10 0", sad:"M45 66q5-5 10 0",
-    fear:"M47 64a3 3 0 1 0 6 0a3 3 0 1 0-6 0", disgust:"M44 64q3-3 6 0t6 0" }[mood] || "M46 62q4 3 8 0";
-  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" fill="none" stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Ishi">
-    <path d="M18 64c-4-20 10-40 34-42 22-2 34 14 32 34-1 18-14 26-34 26-17 0-29-5-32-18z" fill="var(--card)" stroke-width="3.2"/>
-    <path d="M24 70c4 7 14 10 26 10" stroke-width="1.4" opacity=".5"/>
-    <ellipse cx="30" cy="60" rx="5" ry="3" fill="var(--accent)" stroke="none" opacity=".22"/>
-    <ellipse cx="70" cy="60" rx="5" ry="3" fill="var(--accent)" stroke="none" opacity=".22"/>
-    <g stroke-width="2.6">${eyes}</g><path d="${mouth}" stroke-width="2.4"${mood === "joy" ? ' fill="var(--ink)"' : ""}/>
+  const mouth = { calm:"M46 66q4 2 8 0", joy:"M44 65q6 6 12 0z", anger:"M45 68q5-3 10 0", sad:"M45 68.5q5-4 10 0",
+    fear:"M48 67a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0-4.8 0", disgust:"M44 67q3-2.5 6 0t6 0" }[mood] || "M46 66q4 2 8 0";
+  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" fill="none" stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Il saggio">
+    <path d="M50 14c-3-6 1-11 6-10c-1 3 0 6 3 7" stroke-width="2.4"/>
+    <ellipse cx="50" cy="13.5" rx="7.5" ry="4.2" fill="var(--ink)" stroke="none"/>
+    <path d="M44.5 15.5h11" stroke="var(--card)" stroke-width="1.2"/>
+    <path d="M21 50c0-21 13-33 29-33s29 12 29 33c0 18-12 30-29 30s-29-12-29-30z" fill="var(--card)" stroke-width="3"/>
+    <path d="M21.5 46q-5 1-4 8q1 5 5 5M78.5 46q5 1 4 8q-1 5-5 5" stroke-width="2.2" fill="var(--card)"/>
+    <path d="M23 44q-1-8 4-12M77 44q1-8-4-12" stroke-width="1.6" opacity=".55"/>
+    <path d="M40 27q10-3 20 0M42 32q8-2 16 0" stroke-width="1.3" opacity=".35"/>
+    <ellipse cx="31" cy="59" rx="4.5" ry="2.6" fill="var(--accent)" stroke="none" opacity=".2"/>
+    <ellipse cx="69" cy="59" rx="4.5" ry="2.6" fill="var(--accent)" stroke="none" opacity=".2"/>
+    <g stroke-width="2.6">${brows.map(d => `<path d="${d}"/>`).join("")}</g>
+    <g stroke-width="2.4">${eyes}</g>
+    <path d="M49 52q-2 5 1 7" stroke-width="1.8"/>
+    <path d="${mouth}" stroke-width="2.2"${mood === "joy" ? ' fill="var(--ink)"' : ""}/>
+    <path d="M50 61q-6-1-10 3q-3 3-6 8M50 61q6-1 10 3q3 3 6 8" stroke-width="2"/>
+    <path d="M46.5 76q1 11 3.5 21q2.5-10 3.5-21" fill="var(--ink)" stroke-width="1.4"/>
   </svg>`;
 }
+
+/* Aforismi del saggio: uno al giorno */
+const QUOTES = [
+  ["Chi guarda fuori sogna, chi guarda dentro si sveglia.", "Carl Gustav Jung"],
+  ["Il curioso paradosso è che quando accetto me stesso così come sono, allora posso cambiare.", "Carl Rogers"],
+  ["Quando non siamo più in grado di cambiare una situazione, siamo chiamati a cambiare noi stessi.", "Viktor Frankl"],
+  ["Chi ha un perché per vivere può sopportare quasi ogni come.", "Friedrich Nietzsche, citato da Viktor Frankl"],
+  ["Dove era l'Es, là deve diventare l'Io.", "Sigmund Freud"],
+  ["La voce dell'intelletto è sommessa, ma non si dà pace finché non ha ottenuto ascolto.", "Sigmund Freud"],
+  ["L'interpretazione dei sogni è la via regia verso la conoscenza dell'inconscio.", "Sigmund Freud"],
+  ["Amare e lavorare.", "Sigmund Freud, secondo Erik Erikson"],
+  ["Non sono le cose in sé a turbarci, ma i giudizi che diamo delle cose.", "Epitteto"],
+  ["Soffriamo più spesso nell'immaginazione che nella realtà.", "Seneca"],
+  ["Non puoi fermare le onde, ma puoi imparare a fare surf.", "Jon Kabat-Zinn"],
+  ["Ovunque tu vada, là sei.", "Jon Kabat-Zinn"],
+  ["La vita buona è un processo, non uno stato dell'essere. È una direzione, non una destinazione.", "Carl Rogers"],
+  ["L'incontro tra due persone è come il contatto tra due sostanze chimiche: se c'è una reazione, entrambe ne vengono trasformate.", "Carl Gustav Jung"],
+  ["Lascia che tutto ti accada: la bellezza e il terrore. Continua ad andare. Nessun sentimento è definitivo.", "Rainer Maria Rilke"],
+  ["Abbi pazienza verso tutto ciò che è irrisolto nel tuo cuore, e cerca di amare le domande stesse.", "Rainer Maria Rilke"],
+  ["Nella mente del principiante ci sono molte possibilità, in quella dell'esperto poche.", "Shunryu Suzuki"],
+  ["È una gioia essere nascosti, ma un disastro non essere trovati.", "Donald Winnicott"],
+  ["Il cuore ha le sue ragioni, che la ragione non conosce.", "Blaise Pascal"],
+  ["Sono arrivato, sono a casa.", "Thich Nhat Hanh"],
+  ["I sentimenti vanno e vengono come nuvole in un cielo ventoso. Il respiro consapevole è la mia àncora.", "Thich Nhat Hanh"],
+  ["Il compito principale dell'uomo nella vita è dare alla luce sé stesso.", "Erich Fromm"],
+  ["La vita stessa resta un terapeuta molto efficace.", "Karen Horney"],
+  ["Se l'unico strumento che hai è un martello, tenderai a trattare ogni cosa come un chiodo.", "Abraham Maslow"],
+  ["Ciò che conta non è con cosa si nasce, ma l'uso che si fa di ciò che si è ricevuto.", "Alfred Adler"],
+  ["Cadi sette volte, rialzati otto.", "Proverbio giapponese"],
+  ["Ichi-go ichi-e: ogni incontro accade una volta sola.", "Detto della cerimonia del tè"],
+  ["Conosci te stesso.", "Tempio di Apollo a Delfi"],
+  ["Il vaso rotto e riparato con l'oro è più prezioso di prima.", "Kintsugi, arte giapponese"],
+  ["Quando hai fame mangia, quando sei stanco dormi.", "Detto zen"]
+];
+const dayN = () => Math.floor(fromKey(today()).getTime() / 864e5);
+const quoteOfDay = () => QUOTES[((dayN() % QUOTES.length) + QUOTES.length) % QUOTES.length];
 const HERO = {
-  calm:["Respira. Sei qui.", "Come ti senti in questo momento?"],
+  calm:["Respira. Sei qui.", ""],
   joy:["Che bello sentirti così.", "Goditi questo momento."],
   anger:["La rabbia passa. Respiriamo?", "Un respiro 4·7·8 può aiutare."],
   sad:["Va bene sentirsi così.", "Sii gentile con te, oggi."],
@@ -494,9 +592,12 @@ function dailyMed(){
   return pool[((n % pool.length) + pool.length) % pool.length];
 }
 VIEWS.oggi = app => {
-  const k = today(), b = doneToday("b"), m = doneToday("m");
-  const br = exById(S.lastBreath) || BREATH[0], md = dailyMed();
-  const dq = dailyQuestion(), dn = dailyNote();
+  const k = today(), dd = getDay(k);
+  const plan = S.plan.map(exById).filter(Boolean);
+  const cards = plan.length ? plan : [exById(S.lastBreath) || BREATH[0], dailyMed()];
+  const doneOf = id => (dd?.done || []).filter(x => x.id === id);
+  const nDone = cards.filter(x => doneOf(x.id).length).length;
+  const dn = dailyNote();
   const doneTxt = list => list.length ? `<span class="done">● fatto alle ${list[list.length-1].t}</span>` : `<span class="meta">da fare</span>`;
   const mood = moodOf(k);
   app.innerHTML = `
@@ -505,32 +606,25 @@ VIEWS.oggi = app => {
       <button class="hanko" data-go="impostazioni" aria-label="Impostazioni">心</button>
     </header>
     <div class="hero" id="hero"></div>
-    <h2><span>Pratica di oggi</span><span class="label">${(b.length ? 1 : 0) + (m.length ? 1 : 0)} di 2</span></h2>
-    <div class="grid2">
-      <button class="card pcard" data-play="${br.id}">${enso(44,5)}<b>${esc(br.name)}</b><span class="meta">${Math.round(cycleSecs(br) * br.cycles / 60)} min</span>${doneTxt(b)}</button>
-      <button class="card pcard" data-play="${md.id}">${medIcon}<b>${esc(md.name)}</b><span class="meta">${esc(md.tech)} · ${md.min} min</span>${doneTxt(m)}</button>
-    </div>
+    <h2><span>Pratica di oggi</span><span class="label">${nDone} di ${cards.length}</span></h2>
+    <div class="grid2">${cards.map(x => `<button class="card pcard" data-play="${x.id}">${x.phases ? enso(44,5) : medIcon}<b>${esc(x.name)}</b><span class="meta">${x.tech ? esc(x.tech) + " · " : ""}${exMin(x)} min</span>${doneTxt(doneOf(x.id))}</button>`).join("")}</div>
+    ${plan.length ? "" : `<p class="muted" style="font-size:14px;margin-top:8px">Proposte del giorno. <button data-tab2="pratica" style="color:var(--accent);font-size:14px">Scegli le tue pratiche →</button></p>`}
     <h2><span>Diario del mood</span><button data-tab2="diario">Calendario →</button></h2>
     <div class="card" id="diary">${diaryBlock(k, false)}</div>
-    <h2><span>Quesito</span><button data-tab2="quesiti">Tutti →</button></h2>
-    ${dq ? `<button class="card q" data-q="${dq.q.id}">
-      <div class="num">${pad(dq.i + 1)} / ${pad(S.questions.length)}</div>
-      <p>${esc(dq.q.text)}</p>
-      <span class="btn ghost">${dq.q.answers.some(a => a.date === k) ? "Rileggi la risposta" : "Scrivi la risposta"}</span></button>`
-      : `<div class="card empty">Nessun quesito. Aggiungine uno dalla sezione Quesiti.</div>`}
     ${dn ? `<h2><span>Da ricordare</span><button data-tab2="note">Note →</button></h2>
     <button class="card ncard" data-note-id="${dn.id}"><p>${esc(dn.text)}</p>${dn.src ? `<small>— ${esc(dn.src)}${dn.page ? `, p. ${esc(dn.page)}` : ""}</small>` : ""}</button>` : ""}`;
   const hero = () => {
     const md = moodOf(k), [t, s] = HERO[md];
-    $("#hero").innerHTML = `${mascot(md, 72)}<p>${t}<small>${s}</small></p>`;
+    const [q, au] = quoteOfDay();
+    $("#hero").innerHTML = `<div class="sage">${mascot(md, 84)}<small>${t}</small></div>
+      <figure class="bubble"><blockquote>${esc(q)}</blockquote><figcaption>${esc(au)}</figcaption></figure>`;
   };
   hero();
   bindDiary($("#diary"), hero);
   app.addEventListener("click", e => {
-    const t = e.target.closest("[data-play],[data-q],[data-go],[data-tab2],[data-note-id]"); if (!t) return;
+    const t = e.target.closest("[data-play],[data-go],[data-tab2],[data-note-id]"); if (!t) return;
     if (t.dataset.noteId) screen("nota", { id:t.dataset.noteId });
     else if (t.dataset.play) screen("player", { id:t.dataset.play });
-    else if (t.dataset.q) screen("quesito", { id:t.dataset.q });
     else if (t.dataset.go) screen(t.dataset.go);
     else tab(t.dataset.tab2);
   });
@@ -538,20 +632,108 @@ VIEWS.oggi = app => {
 
 /* ============ Pratica ============ */
 const cycleSecs = ex => ex.phases.reduce((a, p) => a + p[1], 0);
+const openSecs = new Set();
+const exMin = ex => ex.phases ? Math.max(1, Math.round(cycleSecs(ex) * ex.cycles / 60)) : ex.min;
 VIEWS.pratica = app => {
   const st = streak(), d = getDay(today());
   const did = id => d?.done.some(x => x.id === id);
-  const item = (ex, meta) => `<button class="item" data-play="${ex.id}">
-      <div class="t"><b>${esc(ex.name)}</b><small>${ex.tech ? `<span style="color:var(--accent)">${esc(ex.tech)}</span> · ` : ""}${esc(ex.desc)} · ${meta}</small></div>
-      ${did(ex.id) ? `<span class="chk">● oggi</span>` : `<span class="arrow">→</span>`}</button>`;
+  const item = ex => `<div class="item">
+      <button class="pick${S.plan.includes(ex.id) ? " on" : ""}" data-pick="${ex.id}" role="checkbox" aria-checked="${S.plan.includes(ex.id)}" aria-label="Mostra ${esc(ex.name)} in Oggi"></button>
+      <button class="t" data-play="${ex.id}" style="text-align:left"><b>${esc(ex.name)}</b><small>${ex.tech ? `<span style="color:var(--accent)">${esc(ex.tech)}</span> · ` : ""}${exMin(ex)} min${did(ex.id) ? ` · <span style="color:var(--accent)">● fatta oggi</span>` : ""}</small></button>
+      ${ex.custom ? `<button class="edit" data-edit="${ex.id}" aria-label="Modifica ${esc(ex.name)}">Modifica</button>` : `<button class="arrow" data-play="${ex.id}" aria-label="Inizia">→</button>`}</div>`;
+  const sec = (k, title, list, empty) => `<details class="sec" data-sec="${k}" ${openSecs.has(k) ? "open" : ""}>
+      <summary><span class="serif">${title}</span><span class="label">${list.length}</span><span class="chev" aria-hidden="true"></span></summary>
+      <div class="list">${list.length ? list.map(item).join("") : `<p class="muted" style="padding:6px 0 10px">${empty}</p>`}</div></details>`;
+  const mine = S.custom;
   app.innerHTML = `
     <header class="top"><div><div class="label">Ogni giorno</div><h1>Pratica</h1></div></header>
-    <p class="muted" style="margin:6px 0 0">${st ? `<span class="serif" style="color:var(--accent);font-size:18px">${st}</span> ${st === 1 ? "giorno" : "giorni di fila"} di pratica.` : "Inizia oggi: anche tre minuti contano."}</p>
-    <h2><span>Respirazione</span></h2>
-    <div class="card list">${BREATH.map(b => item(b, `${Math.round(cycleSecs(b) * b.cycles / 60)} min`)).join("")}</div>
-    <h2><span>Meditazione</span></h2>
-    <div class="card list">${MED.map(m => item(m, `${m.min} min`)).join("")}</div>`;
-  app.addEventListener("click", e => { const t = e.target.closest("[data-play]"); if (t) screen("player", { id:t.dataset.play }); });
+    <p class="muted" style="margin:6px 0 4px">${st ? `<span class="serif" style="color:var(--accent);font-size:20px">${st}</span> ${st === 1 ? "giorno" : "giorni di fila"} di pratica.` : "Inizia oggi: anche tre minuti contano."}</p>
+    <p class="muted" style="font-size:14px;margin:0 0 18px">Spunta <span class="pick on" style="display:inline-block;vertical-align:-5px;transform:scale(.8)"></span> le pratiche da fare ogni giorno: solo quelle compariranno in Oggi${S.plan.length ? ` (${S.plan.length} scelte)` : ""}.</p>
+    <div class="card secs">
+      ${sec("b", "Respirazione", BREATH)}
+      ${sec("m", "Meditazione", MED)}
+      ${sec("c", "Le mie pratiche", mine, "Ancora nessuna. Crea una respirazione con i tuoi tempi o una meditazione con la tua guida.")}
+    </div>
+    <button class="btn ghost wide" data-new style="margin-top:14px">+ Crea una pratica</button>`;
+  app.querySelectorAll("details.sec").forEach(el => el.addEventListener("toggle", () => el.open ? openSecs.add(el.dataset.sec) : openSecs.delete(el.dataset.sec)));
+  app.addEventListener("click", e => {
+    const t = e.target.closest("[data-play],[data-edit],[data-new],[data-pick]"); if (!t) return;
+    if (t.dataset.pick){
+      const i = S.plan.indexOf(t.dataset.pick);
+      if (i >= 0) S.plan.splice(i, 1); else S.plan.push(t.dataset.pick);
+      save(); const sy = scrollY; render(); scrollTo(0, sy);
+    }
+    else if (t.dataset.play) screen("player", { id:t.dataset.play });
+    else if (t.dataset.edit) screen("crea", { id:t.dataset.edit });
+    else screen("crea", {});
+  });
+};
+
+/* ============ Crea / modifica una pratica ============ */
+VIEWS.crea = (app, { id }) => {
+  const ex = id ? S.custom.find(x => x.id === id) : null;
+  if (id && !ex){ app.innerHTML = backBar("Pratica") + `<p class="empty">Questa pratica non esiste più.</p>`; return; }
+  let kind = ex ? (ex.phases ? "b" : "m") : "b";
+  // tempi del respiro: inspira, trattieni pieno, espira, trattieni vuoto
+  const t = ex?.t || [4, 4, 6, 0];
+  let cycles = ex?.cycles || 6, mins = ex?.min || 10;
+  const val = { name:ex?.name || "", desc:ex?.desc || "", guide:ex ? (ex.steps || []).map(s => s[1]).join("\n") : "" };
+  const draw = () => {
+    const total = (t[0] + t[1] + t[2] + t[3]) * cycles;
+    app.innerHTML = `${backBar("Pratica")}
+      <header class="top"><div><div class="label">${ex ? "Modifica" : "Nuova"}</div><h1>${ex ? esc(ex.name) : "Crea una pratica"}</h1></div></header>
+      <div class="stack" style="margin-top:14px">
+        ${ex ? "" : `<div class="seg"><button data-k="b" class="${kind === "b" ? "on" : ""}">Respirazione</button><button data-k="m" class="${kind === "m" ? "on" : ""}">Meditazione</button></div>`}
+        <input class="input" id="cname" placeholder="${kind === "b" ? "Nome, es. Respiro della sera" : "Nome, es. Ritorno al corpo"}" value="${esc(val.name)}">
+        <input class="input" id="cdesc" placeholder="Breve descrizione (facoltativa)" value="${esc(val.desc)}">
+      </div>
+      ${kind === "b" ? `
+        <h2><span>Tempi</span><span class="label">secondi</span></h2>
+        <div class="card">
+          ${[["Inspira",0,1],["Trattieni a polmoni pieni",1,0],["Espira",2,1],["Trattieni a polmoni vuoti",3,0]].map(([n, i, mn]) => `<div class="srow"><span>${n}</span>
+            <div class="stepper" style="margin:0"><button data-t="${i}" data-d="-1" data-mn="${mn}" aria-label="Meno">−</button><span style="min-width:2.2em">${t[i]}</span><button data-t="${i}" data-d="1" aria-label="Più">+</button></div></div>`).join("")}
+          <div class="srow"><span>Cicli</span>
+            <div class="stepper" style="margin:0"><button data-c="-1" aria-label="Meno">−</button><span style="min-width:2.2em">${cycles}</span><button data-c="1" aria-label="Più">+</button></div></div>
+          <p class="muted" style="margin-top:10px">Durata: <span class="serif" style="color:var(--ink)">${mmss(total)}</span></p>
+        </div>` : `
+        <h2><span>Durata</span></h2>
+        <div class="card srow" style="border:1px solid var(--line)"><span>Minuti</span>
+          <div class="stepper" style="margin:0"><button data-mm="-1" aria-label="Meno">−</button><span style="min-width:2.2em">${mins}</span><button data-mm="1" aria-label="Più">+</button></div></div>
+        <h2><span>Guida</span></h2>
+        <textarea class="input" id="cguide" rows="7" placeholder="Una frase per riga. Le frasi compaiono una dopo l'altra, distribuite nella durata.&#10;Lascia vuoto per un timer in silenzio.">${esc(val.guide)}</textarea>`}
+      <div class="stack" style="margin-top:20px">
+        <button class="btn" id="csave">Salva</button>
+        ${ex ? `<button class="btn quiet" id="cdel">Elimina pratica</button>` : ""}
+      </div>`;
+  };
+  const keep = () => { val.name = $("#cname").value; val.desc = $("#cdesc").value; if ($("#cguide")) val.guide = $("#cguide").value; };
+  draw();
+  app.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.k){ keep(); kind = b.dataset.k; draw(); }
+    else if (b.dataset.t){ keep(); const i = +b.dataset.t; t[i] = Math.min(20, Math.max(i === 0 || i === 2 ? 1 : 0, t[i] + +b.dataset.d)); draw(); }
+    else if (b.dataset.c){ keep(); cycles = Math.min(60, Math.max(1, cycles + +b.dataset.c)); draw(); }
+    else if (b.dataset.mm){ keep(); const st = (+b.dataset.mm > 0 ? mins >= 10 : mins > 10) ? 5 : 1; mins = Math.min(90, Math.max(1, mins + +b.dataset.mm * st)); draw(); }
+    else if (b.id === "csave"){
+      keep();
+      const name = val.name.trim(); if (!name) return $("#cname").focus();
+      const base = { id:ex?.id || "c-" + uid(), custom:true, name, desc:val.desc.trim() || (kind === "b" ? "Il mio respiro" : "La mia meditazione"), tech:"La mia" };
+      let obj;
+      if (kind === "b"){
+        const phases = [["Inspira",t[0],1,""],["Trattieni",t[1],1,"a polmoni pieni"],["Espira",t[2],0,""],["Trattieni",t[3],0,"a polmoni vuoti"]].filter(p => p[1] > 0);
+        obj = { ...base, t:t.slice(), phases, cycles, min:1, max:60 };
+      } else {
+        const lines = val.guide.split("\n").map(x => x.trim()).filter(Boolean);
+        const steps = (lines.length ? lines : ["Siediti. Solo tu e il respiro."]).map((x, i, a) => [i / a.length, x]);
+        obj = { ...base, min:mins, steps };
+      }
+      if (ex) Object.assign(ex, obj); else { S.custom.push(obj); S.plan.push(obj.id); }
+      openSecs.add("c"); save(); back();
+    }
+    else if (b.id === "cdel"){
+      if (confirm(`Eliminare "${ex.name}"?`)){ S.custom.splice(S.custom.indexOf(ex), 1); S.plan = S.plan.filter(x => x !== ex.id); if (S.lastBreath === ex.id) S.lastBreath = "b478"; save(); back(); }
+    }
+  });
 };
 
 /* ============ Suono ============ */
@@ -633,7 +815,7 @@ VIEWS.player = (app, { id }) => {
     left = secs;
     center.innerHTML = `<div class="phase">${name}</div><div class="count">${left}</div>`;
     below.innerHTML = `<div class="steps">${ex.phases.map((p, i) => `<div class="${i === ph ? "cur" : ""}"><b>${p[1]}</b>${p[0].toLowerCase()}</div>`).join("")}</div>
-      <div class="label" style="margin-bottom:4px">Ciclo ${cyc + 1} di ${amount}</div><div class="muted" style="font-size:13px;min-height:1.6em">${esc(hint)}</div>`;
+      <div class="label" style="margin-bottom:4px">Ciclo ${cyc + 1} di ${amount}</div><div class="muted" style="font-size:15px;min-height:1.6em">${esc(hint)}</div>`;
     requestAnimationFrame(() => setScale(target, secs));
     navigator.vibrate?.(20);
   }
@@ -699,7 +881,7 @@ VIEWS.player = (app, { id }) => {
   $("#pl").addEventListener("click", e => {
     const a = e.target.closest("[data-a]")?.dataset.a; if (!a) return;
     if (a === "-" || a === "+"){
-      const step = breath ? 1 : 5, lo = breath ? ex.min : 5, hi = breath ? ex.max : 60;
+      const step = breath ? 1 : ((a === "+" ? amount >= 10 : amount > 10) ? 5 : 1), lo = breath ? ex.min : 1, hi = breath ? ex.max : 90;
       amount = Math.min(hi, Math.max(lo, amount + (a === "+" ? step : -step))); setup();
     }
     else if (a === "start") start();
@@ -737,19 +919,47 @@ function lineChart(W){
   const H = 200, L = 26, R = 12, T = 14, B = 34, pw = W - L - R, ph = H - T - B;
   const X = i => L + i * pw / 6, Y = v => T + ph * (1 - v / 3);
   const last = W_DATA.findLastIndex(d => !d.fut);
+  // linee sovrapposte: dove più emozioni hanno lo stesso valore le affianco di qualche pixel
+  const off = {}; EMO.forEach(e => off[e.k] = []);
+  W_DATA.forEach((d, i) => {
+    const groups = {};
+    EMO.forEach(e => (groups[d.v[e.k]] ||= []).push(e.k));
+    Object.values(groups).forEach(gr => gr.forEach((k, j) => off[k][i] = (j - (gr.length - 1) / 2) * 4.5));
+  });
   let g = "";
-  for (let v = 0; v <= 3; v++) g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width="1" ${v ? 'stroke-dasharray="2 4"' : ""}/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${v}</text>`;
-  W_DATA.forEach((d, i) => g += `<text x="${X(i)}" y="${H - 16}" text-anchor="middle" font-size="11" fill="${d.k === today() ? "var(--ink)" : "var(--muted)"}" ${d.k === today() ? 'font-weight="600"' : ""}>${"LMMGVSD"[i]}</text><text x="${X(i)}" y="${H - 3}" text-anchor="middle" font-size="10" fill="var(--muted)">${d.d.getDate()}</text>`);
+  for (let v = 0; v <= 3; v++) g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width="1" ${v ? 'stroke-dasharray="2 4"' : ""}/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="13" fill="var(--muted)">${v}</text>`;
+  W_DATA.forEach((d, i) => g += `<text x="${X(i)}" y="${H - 16}" text-anchor="middle" font-size="13" fill="${d.k === today() ? "var(--ink)" : "var(--muted)"}" ${d.k === today() ? 'font-weight="600"' : ""}>${"LMMGVSD"[i]}</text><text x="${X(i)}" y="${H - 3}" text-anchor="middle" font-size="12" fill="var(--muted)">${d.d.getDate()}</text>`);
   let lines = "";
   if (last >= 0) EMO.slice().sort((a, b) => (a.k === focusEmo) - (b.k === focusEmo)).forEach(e => {
     const op = focusEmo && focusEmo !== e.k ? .12 : 1;
-    const pts = W_DATA.slice(0, last + 1).map((d, i) => [X(i), Y(d.v[e.k])]);
+    const pts = W_DATA.slice(0, last + 1).map((d, i) => [X(i), +(Y(d.v[e.k]) + (focusEmo ? 0 : off[e.k][i])).toFixed(1)]);
     lines += `<g opacity="${op}" data-series="${e.k}"><path d="M${pts.map(p => p.join(" ")).join("L")}" fill="none" stroke="var(--${e.k})" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
       ${pts.map((p, i) => W_DATA[i].v[e.k] ? shape(e.k, p[0], p[1]) : "").join("")}</g>`;
   });
   const hits = W_DATA.map((d, i) => d.fut ? "" : `<rect x="${X(i) - pw / 12}" y="${T - 10}" width="${pw / 6}" height="${ph + 20}" fill="transparent" data-i="${i}"/>`).join("");
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;overflow:visible" role="img" aria-label="Andamento delle emozioni nella settimana">
     ${g}<line id="xh" x1="0" x2="0" y1="${T - 6}" y2="${T + ph}" stroke="var(--muted)" stroke-width="1" opacity="0"/>${lines}${hits}</svg>`;
+}
+let pieSel = null;
+function donut(counts, size=110){
+  const tot = EMO.reduce((a, e) => a + counts[e.k], 0), c = size / 2, R = size / 2 - 4, r = R * .58;
+  if (!tot) return `<svg viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${c}" cy="${c}" r="${(R + r) / 2}" fill="none" stroke="var(--line)" stroke-width="${R - r}"/><text x="${c}" y="${c + 5}" text-anchor="middle" font-size="14" fill="var(--muted)">—</text></svg>`;
+  let a0 = -Math.PI / 2, paths = "";
+  const pt = (rad, a) => `${(c + Math.cos(a) * rad).toFixed(2)} ${(c + Math.sin(a) * rad).toFixed(2)}`;
+  EMO.forEach(e => {
+    const v = counts[e.k]; if (!v) return;
+    const a1 = a0 + v / tot * Math.PI * 2;
+    if (v === tot) paths += `<circle cx="${c}" cy="${c}" r="${(R + r) / 2}" fill="none" stroke="var(--${e.k})" stroke-width="${R - r}"/>`;
+    else { const big = a1 - a0 > Math.PI ? 1 : 0;
+      paths += `<path d="M${pt(R, a0)}A${R} ${R} 0 ${big} 1 ${pt(R, a1)}L${pt(r, a1)}A${r} ${r} 0 ${big} 0 ${pt(r, a0)}Z" fill="var(--${e.k})" stroke="var(--card)" stroke-width="2" stroke-linejoin="round"/>`; }
+    a0 = a1;
+  });
+  return `<svg viewBox="0 0 ${size} ${size}" aria-hidden="true">${paths}<text x="${c}" y="${c + 7}" text-anchor="middle" font-size="20" font-family="var(--serif)" fill="var(--ink)">${tot}</text></svg>`;
+}
+function slotCounts(){
+  const out = {};
+  SLOTS.forEach(sl => { out[sl.k] = Object.fromEntries(EMO.map(e => [e.k, 0])); W_DATA.forEach(d => { const day = getDay(d.k); if (day) day.mood[sl.k].forEach(e => { if (e in out[sl.k]) out[sl.k][e]++; }); }); });
+  return out;
 }
 let W_DATA = [];
 VIEWS.diario = app => {
@@ -760,6 +970,7 @@ VIEWS.diario = app => {
   const tk = today();
   W_DATA = weekData(weekOff);
   const tot = Object.fromEntries(EMO.map(e => [e.k, W_DATA.reduce((a, d) => a + d.v[e.k], 0)]));
+  const SC = slotCounts();
   const top = EMO.slice().sort((a, b) => tot[b.k] - tot[a.k])[0];
   const any = Object.values(tot).some(Boolean);
   const pr = W_DATA.filter(d => d.done).length;
@@ -778,11 +989,11 @@ VIEWS.diario = app => {
   app.innerHTML = `
     <header class="top"><div><div class="label">Le tue emozioni</div><h1>Diario</h1></div></header>
     <div class="cal-head"><button data-w="-1" aria-label="Settimana precedente">‹</button>
-      <div style="text-align:center"><b style="font-size:18px">${weekOff === 0 ? "Questa settimana" : weekOff === -1 ? "Settimana scorsa" : "Settimana"}</b><div class="label" style="letter-spacing:.08em">${wl}</div></div>
+      <div style="text-align:center"><b style="font-size:20px">${weekOff === 0 ? "Questa settimana" : weekOff === -1 ? "Settimana scorsa" : "Settimana"}</b><div class="label" style="letter-spacing:.08em">${wl}</div></div>
       <button data-w="1" aria-label="Settimana successiva" ${weekOff === 0 ? "disabled style='opacity:.3'" : ""}>›</button></div>
     <div class="card">
-      <p class="serif" style="font-size:17px;line-height:1.45;margin-bottom:4px">${any ? `Più presente: <span style="white-space:nowrap">${shapeIcon(top.k)} ${top.n}</span>, in ${tot[top.k]} ${tot[top.k] === 1 ? "momento" : "momenti"}.` : "Ancora nessuna emozione segnata in questa settimana."}</p>
-      <p class="muted" style="font-size:12px;margin-bottom:12px">Andamento: in quante fasce del giorno (mattina, pomeriggio, sera) l'hai provata. Tocca un giorno per i dettagli, una voce della legenda per isolarla.</p>
+      <p class="serif" style="font-size:19px;line-height:1.45;margin-bottom:4px">${any ? `Più presente: <span style="white-space:nowrap">${shapeIcon(top.k)} ${top.n}</span>, in ${tot[top.k]} ${tot[top.k] === 1 ? "momento" : "momenti"}.` : "Ancora nessuna emozione segnata in questa settimana."}</p>
+      <p class="muted" style="font-size:14px;margin-bottom:12px">Andamento: in quante fasce del giorno (mattina, pomeriggio, sera) l'hai provata. Quando due emozioni hanno lo stesso valore le linee scorrono affiancate. Tocca un giorno per i numeri esatti, una voce della legenda per isolarla.</p>
       <div class="legend" id="legend">${EMO.map(e => `<button class="lg${focusEmo === e.k ? " on" : ""}${focusEmo && focusEmo !== e.k ? " off" : ""}" data-f="${e.k}">${shapeIcon(e.k)}${e.n}</button>`).join("")}</div>
       <div class="chart" id="chart">${lineChart(330)}<div class="tip" id="tip" hidden></div></div>
     </div>
@@ -793,12 +1004,17 @@ VIEWS.diario = app => {
         <span class="smt">${tot[e.k]}</span></div>`).join("")}
       <div class="smr smx"><span class="smn"></span><span class="smb">${W_DATA.map((d, i) => `<b>${"LMMGVSD"[i]}</b>`).join("")}</span><span class="smt"></span></div>
     </div>
+    <h2><span>Momenti della giornata</span></h2>
+    <div class="card">
+      <div class="pies">${SLOTS.map(sl => `<button class="pie${pieSel === sl.k ? " on" : ""}" data-pie="${sl.k}" aria-label="${sl.n}">${donut(SC[sl.k])}<b>${sl.n}</b></button>`).join("")}</div>
+      <div class="pdet" id="pdet">${pieSel ? `<b class="serif">${SLOTS.find(x => x.k === pieSel).n}:</b> ${EMO.filter(e => SC[pieSel][e.k]).map(e => `<span>${shapeIcon(e.k)}${e.n} ${SC[pieSel][e.k]}</span>`).join("") || "nessuna emozione segnata"}` : `<span class="muted" style="font-size:14px;white-space:normal">Quali emozioni provi la mattina, il pomeriggio e la sera di questa settimana. Il numero al centro è quante volte le hai segnate. Tocca una ciambella per il dettaglio.</span>`}</div>
+    </div>
     <h2><span>Calendario</span></h2>
     <div class="cal-head" style="margin-top:0"><button data-m="-1" aria-label="Mese precedente">‹</button>
       <b>${calMonth.toLocaleDateString("it-IT", { month:"long", year:"numeric" })}</b>
       <button data-m="1" aria-label="Mese successivo" ${y === now.getFullYear() && m === now.getMonth() ? "disabled style='opacity:.3'" : ""}>›</button></div>
     <div class="cal">${cells}</div>
-    <p class="muted" style="font-size:12px;margin-top:10px">Tocca un giorno per vederlo o modificarlo. <span style="color:var(--accent)">●</span> = pratica fatta.</p>`;
+    <p class="muted" style="font-size:14px;margin-top:10px">Tocca un giorno per vederlo o modificarlo. <span style="color:var(--accent)">●</span> = pratica fatta.</p>`;
 
   // tooltip con linea verticale
   const chart = $("#chart"), tip = $("#tip"), xh = $("#xh", chart), svg = $("svg", chart);
@@ -824,8 +1040,9 @@ VIEWS.diario = app => {
   });
 
   app.addEventListener("click", e => {
-    const t = e.target.closest("[data-m],[data-day],[data-w],[data-f]"); if (!t) return;
-    if (t.dataset.m){ calMonth = new Date(y, m + Number(t.dataset.m), 1); render(); }
+    const t = e.target.closest("[data-m],[data-day],[data-w],[data-f],[data-pie]"); if (!t) return;
+    if (t.dataset.pie){ pieSel = pieSel === t.dataset.pie ? null : t.dataset.pie; const sy = scrollY; render(); scrollTo(0, sy); }
+    else if (t.dataset.m){ calMonth = new Date(y, m + Number(t.dataset.m), 1); render(); }
     else if (t.dataset.w){ weekOff = Math.min(0, weekOff + Number(t.dataset.w)); render(); }
     else if (t.dataset.f){ focusEmo = focusEmo === t.dataset.f ? null : t.dataset.f; const sy = scrollY; render(); scrollTo(0, sy); }
     else screen("giorno", { k:t.dataset.day });
@@ -913,7 +1130,7 @@ VIEWS.note = app => {
     <header class="top"><div><div class="label">Consigli da ricordare</div><h1>Note</h1></div></header>
     <div class="stack" style="margin-top:14px">
       <button class="btn wide" data-new>+ Nuova nota</button>
-      ${S.notes.length > 3 ? `<input class="input" id="nsearch" type="search" placeholder="Cerca nelle note…" value="${esc(noteSearch)}" style="font-family:var(--sans);font-size:15px">` : ""}
+      ${S.notes.length > 3 ? `<input class="input" id="nsearch" type="search" placeholder="Cerca nelle note…" value="${esc(noteSearch)}" style="font-family:var(--sans);font-size:17px">` : ""}
     </div>
     ${srcs.length ? `<div class="legend" style="margin-top:14px"><button class="lg${!noteFilter ? " on" : ""}" data-src="">Tutte</button>${srcs.map(x => `<button class="lg${noteFilter === x ? " on" : ""}" data-src="${esc(x)}">${esc(x)}</button>`).join("")}</div>` : ""}
     <div id="nlist" class="stack" style="margin-top:14px"></div>`;
@@ -945,8 +1162,8 @@ VIEWS.nota = (app, { id }) => {
     <div class="stack" style="margin-top:14px">
       <textarea class="input" id="ntext" rows="6" placeholder="Il consiglio, una frase, un'idea da ricordare…">${esc(n?.text || "")}</textarea>
       <div style="display:grid;grid-template-columns:1fr 84px;gap:10px">
-        <input class="input" id="nsrc" list="srcs" placeholder="Libro o fonte" value="${esc(n ? n.src : (noteFilter || last?.src || ""))}" style="font-size:15px">
-        <input class="input" id="npage" inputmode="numeric" placeholder="Pag." value="${esc(n?.page || "")}" style="font-size:15px">
+        <input class="input" id="nsrc" list="srcs" placeholder="Libro o fonte" value="${esc(n ? n.src : (noteFilter || last?.src || ""))}" style="font-size:17px">
+        <input class="input" id="npage" inputmode="numeric" placeholder="Pag." value="${esc(n?.page || "")}" style="font-size:17px">
       </div>
       <datalist id="srcs">${srcs.map(x => `<option value="${esc(x)}">`).join("")}</datalist>
       <button class="toggle${n?.pin ? " on" : ""}" id="npin"><span><b class="serif">In evidenza</b><br><small class="muted">Compare per prima e nella home</small></span><span class="sw-t"></span></button>
@@ -978,17 +1195,17 @@ VIEWS.impostazioni = app => {
     <h2><span>Palette</span></h2>
     <div class="pal">${Object.entries(PALETTES).map(([k, p]) => `<button data-pal="${k}" class="${S.palette === k ? "on" : ""}" style="background:${p["--card"]};color:${p["--ink"]};border-color:${S.palette === k ? p["--ink"] : p["--line"]}">
       <div class="sw"><i style="background:${p["--bg"]}"></i><i style="background:${p["--ink"]}"></i><i style="background:${p["--accent"]}"></i></div>
-      <b>${p.name}</b><div style="font-size:12px;color:${p["--muted"]}">${p.desc}</div></button>`).join("")}</div>
+      <b>${p.name}</b><div style="font-size:14px;color:${p["--muted"]}">${p.desc}</div></button>`).join("")}</div>
     <h2><span>Pratica</span></h2>
     <div class="card"><button class="toggle${S.sound ? " on" : ""}" id="snd"><span><b class="serif">Campana</b><br><small class="muted">Suona all'inizio e alla fine</small></span><span class="sw-t"></span></button></div>
     <h2><span>I tuoi dati</span></h2>
     <div class="card stack">
-      <p class="muted" style="font-size:13px">Tutto resta solo su questo telefono: niente account, niente server. Fai un backup ogni tanto.</p>
+      <p class="muted" style="font-size:15px">Tutto resta solo su questo telefono: niente account, niente server. Fai un backup ogni tanto.</p>
       <button class="btn" id="exp">Esporta backup</button>
       <label class="btn ghost" style="cursor:pointer">Importa backup<input type="file" id="imp" accept="application/json,.json" hidden></label>
       <button class="btn quiet" id="wipe">Cancella tutti i dati</button>
     </div>
-    <p class="muted" style="font-size:12px;text-align:center;margin-top:28px">PSYCO · uno strumento di supporto, non sostituisce la terapia.</p>`;
+    <p class="muted" style="font-size:14px;text-align:center;margin-top:28px">PSYCO · uno strumento di supporto, non sostituisce la terapia.</p>`;
   app.addEventListener("click", e => {
     const p = e.target.closest("[data-pal]");
     if (p){ S.palette = p.dataset.pal; save(); applyPalette(); render(); }
