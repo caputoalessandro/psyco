@@ -1011,7 +1011,7 @@ VIEWS.oggi = app => {
   const hero = () => {
     const md = moodOf(k), [t, s] = HERO[md];
     const [q, au, ex, eg, lk = []] = quoteOfDay();
-    $("#hero").innerHTML = `<div class="sagebar">${mascot(md, 68)}<p>${t}${s ? `<small>${s}</small>` : ""}</p></div>
+    $("#hero").innerHTML = `<div class="sagebar">${mascot(md, 68)}<p>Pillola del giorno</p></div>
       <figure class="bubble"><blockquote>${esc(q)}</blockquote><figcaption>${esc(au)}</figcaption>
         ${ex ? `<details class="why"><summary>Che cosa vuol dire?</summary><p>${esc(ex)}</p>${eg ? `<div class="eg"><span class="label">Per esempio</span><p>${esc(eg)}</p></div>` : ""}
           ${lk.length ? `<div class="more"><span class="label">Per saperne di più</span>${lk.map(i => QLINKS[i]).filter(Boolean).map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}${u.includes("//en.") ? " <small>EN</small>" : ""} <span aria-hidden="true">↗</span></a>`).join("")}<small>su Wikipedia · serve la connessione</small></div>` : ""}</details>` : ""}</figure>`;
