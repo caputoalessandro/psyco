@@ -235,13 +235,21 @@ nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1
 .gitem{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;padding:2px 4px 2px 12px;font-size:15px}
 .gshow{font:400 20px/1.5 var(--serif);text-align:center;margin-top:10px}
 .gshow small{display:block;font:14px/1.5 var(--sans);color:var(--muted);margin-top:6px}
-.night summary{list-style:none;cursor:pointer;padding:10px 0;display:flex;flex-direction:column}
-.night summary::-webkit-details-marker{display:none}
-.night summary small{color:var(--muted);font-size:14px}
-.night{border-top:1px solid var(--line)}
-.night:first-child{border-top:0}
-.night p{font-size:15px;margin:4px 0}
-.night p small{color:var(--muted)}
+.nightlog summary{list-style:none;cursor:pointer;padding:10px 0;display:flex;flex-direction:column}
+.nightlog summary::-webkit-details-marker{display:none}
+.nightlog summary small{color:var(--muted);font-size:14px}
+.nightlog{border-top:1px solid var(--line)}
+.nightlog:first-child{border-top:0}
+.nightlog p{font-size:15px;margin:4px 0}
+.nightlog p small{color:var(--muted)}
+body.night .label{color:var(--muted)}
+body.night h2>span:first-child{color:var(--accent)}
+body.night .card{border-color:var(--line)}
+body.night .afftext{color:#FFF6E2}
+body.night .good span{color:var(--accent)}
+body.night .input,body.night .worry input,body.night .good input{color:var(--ink)}
+body.night .input::placeholder,body.night input::placeholder,body.night textarea::placeholder{color:#8F9AB8}
+body.night nav.tabs{background:var(--bg)}
 /* calendario */
 .cal-head{display:flex;justify-content:space-between;align-items:center;margin:8px 0 12px}
 .cal-head b{font:600 22px var(--serif);text-transform:capitalize}
@@ -917,6 +925,7 @@ let stack = [{ n:"oggi" }];
 const TABS = [
   ["oggi","Oggi",'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="1.5"/>'],
   ["pratica","Pratica",'<path d="M4 10c3-3 5 3 8 0s5-3 8 0M4 15c3-3 5 3 8 0s5-3 8 0"/>'],
+  ["sonno","Sonno",'<path d="M16.5 17.2A7.6 7.6 0 0 1 9.8 4.5a7.6 7.6 0 1 0 9.4 10.5 7.6 7.6 0 0 1-2.7 2.2z"/><path d="M18 4v3M16.5 5.5h3"/>'],
   ["diario","Diario",'<path d="M6 3h10l3 3v15H6z"/><path d="M9 9h7M9 13h7M9 17h4"/>'],
   ["quesiti","Quesiti",'<path d="M9.2 9a2.9 2.9 0 1 1 4 2.7c-.7.3-1.2.9-1.2 1.7V14"/><circle cx="12" cy="17.4" r=".5"/><circle cx="12" cy="12" r="9"/>'],
   ["note","Note",'<path d="M5 4.5C7.5 3.5 10 3.8 12 5.5v14c-2-1.7-4.5-2-7-1z"/><path d="M19 4.5c-2.5-1-5-.7-7 1v14c2-1.7 4.5-2 7-1z"/>']
@@ -1060,7 +1069,7 @@ VIEWS.oggi = app => {
     const t = e.target.closest("[data-play],[data-go],[data-tab2],[data-note-id]"); if (!t) return;
     if (t.dataset.noteId) screen("nota", { id:t.dataset.noteId });
     else if (t.dataset.play) screen("player", { id:t.dataset.play });
-    else if (t.dataset.go) screen(t.dataset.go);
+    else if (t.dataset.go) t.dataset.go === "sonno" ? tab("sonno") : screen(t.dataset.go);
     else tab(t.dataset.tab2);
   });
 };
@@ -1095,7 +1104,7 @@ VIEWS.pratica = app => {
   app.querySelectorAll("details.sec").forEach(el => el.addEventListener("toggle", () => el.open ? openSecs.add(el.dataset.sec) : openSecs.delete(el.dataset.sec)));
   app.addEventListener("click", e => {
     const t = e.target.closest("[data-play],[data-edit],[data-new],[data-pick],[data-go]"); if (!t) return;
-    if (t.dataset.go) return screen(t.dataset.go);
+    if (t.dataset.go) return tab(t.dataset.go);
     if (t.dataset.pick){
       const i = S.plan.indexOf(t.dataset.pick);
       if (i >= 0) S.plan.splice(i, 1); else S.plan.push(t.dataset.pick);
@@ -1554,6 +1563,8 @@ VIEWS.quesito = (app, { id }) => {
 };
 
 /* ============ Prima di dormire ============ */
+const NIGHT = { "--bg":"#111A2E","--card":"#18233D","--ink":"#F3ECDD","--muted":"#B9C2D9","--line":"#2C3A5E","--accent":"#E6BC64","--deep":"#E6BC64","--on-deep":"#111A2E",
+  "--joy":"#E6BC64","--anger":"#E0675C","--sad":"#6FA0E6","--fear":"#B39AF0","--disgust":"#6CC08A" };
 const AFFS = [
   "Ho fatto quello che potevo, oggi.",
   "Non devo risolvere tutto stanotte.",
@@ -1580,15 +1591,17 @@ const nightHasData = n => n && (n.worries.some(w => w.t) || n.good.some(Boolean)
 let affI = null;
 VIEWS.sonno = app => {
   // atmosfera notturna: palette Sumi solo in questa schermata
-  Object.entries(PALETTES.sumi).forEach(([k, v]) => k.startsWith("--") && document.documentElement.style.setProperty(k, v));
-  $('meta[name="theme-color"]').setAttribute("content", PALETTES.sumi["--bg"]);
-  cleanup = () => applyPalette();
+  Object.entries(NIGHT).forEach(([k, v]) => document.documentElement.style.setProperty(k, v));
+  $('meta[name="theme-color"]').setAttribute("content", NIGHT["--bg"]);
+  document.documentElement.style.colorScheme = "dark";
+  document.body.classList.add("night");
+  cleanup = () => { document.body.classList.remove("night"); applyPalette(); };
   const k = nightKey(), n = getNight(k) || { worries:[], good:["","",""] };
   const all = [...AFFS, ...S.affs];
   if (affI === null) affI = dayOfYear() % all.length;
   affI = ((affI % all.length) + all.length) % all.length;
   const past = Object.keys(S.nights).filter(x => x !== k && nightHasData(S.nights[x])).sort().reverse().slice(0, 14);
-  app.innerHTML = `${backBar("Oggi")}
+  app.innerHTML = `${stack.length > 2 ? backBar("Indietro") : ""}
     <header class="top"><div><div class="label">Stanotte · ${fmtDate(k, { weekday:"long", day:"numeric", month:"long" })}</div><h1>Prima di dormire</h1></div></header>
     <div class="sagebar" style="margin-top:12px">${mascot("calm", 64)}<p>Lascia qui ciò che pesa.<small>Lo ritroverai domani, se ti servirà.</small></p></div>
 
@@ -1634,7 +1647,7 @@ VIEWS.sonno = app => {
     </div>
 
     ${past.length ? `<h2><span>Notti passate</span></h2><div class="card">${past.map(x => { const p = S.nights[x];
-      return `<details class="night"><summary><b class="serif">${fmtDate(x, { weekday:"short", day:"numeric", month:"long" })}</b><small>${p.worries.filter(w => w.t).length} preoccupazioni · ${p.good.filter(Boolean).length} cose belle</small></summary>
+      return `<details class="nightlog"><summary><b class="serif">${fmtDate(x, { weekday:"short", day:"numeric", month:"long" })}</b><small>${p.worries.filter(w => w.t).length} preoccupazioni · ${p.good.filter(Boolean).length} cose belle</small></summary>
         ${p.worries.filter(w => w.t).map(w => `<p>· ${esc(w.t)}${w.step ? `<br><small>Domani: ${esc(w.step)}</small>` : ""}</p>`).join("")}
         ${p.good.filter(Boolean).map(g => `<p>✦ ${esc(g)}</p>`).join("")}</details>`; }).join("")}</div>` : ""}
     <p class="muted" style="text-align:center;font-size:14px;margin-top:28px">Buonanotte.</p>`;
