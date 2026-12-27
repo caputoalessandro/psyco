@@ -212,7 +212,7 @@ check(await p.evaluate(() => /mi è utile/.test(document.body.textContent)), 'no
 await p.click('[data-tab="sonno"]'); await p.waitForTimeout(200);
 check(await p.isVisible('#tabs'), 'Sonno è nella barra in basso');
 await noHScroll('Prima di dormire');
-check(await p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim().toUpperCase() === '#3A4C78'), 'Prima di dormire: tema blu crepuscolo');
+check(await p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim().toUpperCase() === '#E4ECF7'), 'Prima di dormire: tema Alba');
 await p.fill('#wnew', 'La riunione di domani con il capo'); await p.click('#wbtn');
 await p.fill('[data-wstep="0"]', 'Preparare due punti da dire');
 const a1 = await p.textContent('.afftext'); await p.click('[data-aff="1"]');
