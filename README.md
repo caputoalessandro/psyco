@@ -6,7 +6,7 @@ Una piccola app personale per accompagnare la terapia: respirazione e meditazion
 Stile *carta e inchiostro*, minimal giapponese, con Ishi, un sassolino a inchiostro con codino, pizzetto e sopracciglia lunghe: ogni giorno ti dice una frase della psicoanalisi e cambia espressione con il tuo umore.
 
 ## Cosa c'è
-- **Tre lingue**: italiano, inglese e olandese (Belgio), comprese guide, pillole e link. Al primo avvio usa la lingua del telefono; si cambia dalle impostazioni.
+- **Tre lingue**: italiano, inglese e olandese (Belgio), comprese guide, pillole e link. Al primo avvio è in inglese; la lingua si sceglie lì o dalle impostazioni.
 - **Su misura**: al primo avvio ognuno sceglie le proprie emozioni (da 1 a 8, da una libreria di 28 più quelle personali) e le pratiche da fare ogni giorno.
 - **Oggi**: la frase del giorno (366, una per ogni giorno dell’anno, con spiegazione ed esempio pratico), le pratiche che hai scelto, il diario di mattina, pomeriggio e sera e una nota da ricordare.
 - **Pratica**

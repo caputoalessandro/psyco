@@ -26,7 +26,8 @@ const scan = async (p, name) => {
 
 const giro = async (locale, code, saluto) => {
   const p = await open(locale), L = `[${code}]`;
-  check((await p.textContent('.onbh')).includes(saluto), `${L} primo avvio nella lingua del telefono`);
+  check((await p.textContent('.onbh')).includes('Welcome') && await p.evaluate(() => S.lang === 'en'), `${L} primo avvio in inglese (telefono ${locale})`);
+  await p.click(`[data-lang="${code}"]`); check((await p.textContent('.onbh')).includes(saluto), `${L} lingua scelta al primo avvio`);
   await scan(p, `${L} benvenuto`); await p.waitForTimeout(300); await p.screenshot({ path: `${shots}/l-${code}-0.png` });
   await p.click('[data-step="1"]'); await scan(p, `${L} emozioni`);
   await p.click('[data-pickemo="disgust"]'); await p.click('[data-pickemo="anxiety"]'); await p.click('[data-pickemo="gratitude"]');
@@ -83,7 +84,7 @@ const vecchi = async () => {       // dati salvati prima di questa versione
   await p.context().close();
 };
 const limiti = async () => {
-  const p = await open('it-IT'); let msg = 0; p.on('dialog', d => { msg++; d.accept(); });
+  const p = await open('it-IT'); check(await p.evaluate(() => S.lang === 'en'), 'telefono in italiano: primo avvio in inglese'); let msg = 0; p.on('dialog', d => { msg++; d.accept(); });
   await p.click('[data-step="1"]');
   for (const k of ['surprise', 'calmness', 'love', 'hope']) await p.click(`[data-pickemo="${k}"]`);
   check((await p.evaluate(() => S.emo.length)) === 8 && msg === 1, 'al massimo 8 emozioni');

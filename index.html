@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -448,10 +448,7 @@ const MED = [
 /* ============ Lingue ============ */
 /* Il testo italiano è la chiave: T("Oggi") → "Today" / "Vandaag". I testi scritti da chi usa l'app non si traducono. */
 const LANGS = { it:["Italiano","it-IT","LMMGVSD"], en:["English","en-GB","MTWTFSS"], nl:["Nederlands (België)","nl-BE","MDWDVZZ"] };
-function detectLang(){
-  for (const l of navigator.languages || [navigator.language || ""]){ const c = String(l).slice(0, 2).toLowerCase(); if (LANGS[c]) return c; }
-  return "en";
-}
+const DEFAULT_LANG = "en";                 // lingua del primo avvio; si cambia lì o dalle impostazioni
 const T = (s, ...a) => { const r = S.lang === "it" ? s : I18N[s]?.[S.lang === "en" ? 0 : 1] ?? s; return a.length ? r.replace(/\{(\d)\}/g, (_, i) => a[i]) : r; };
 const LOC = () => LANGS[S.lang][1], WD = () => LANGS[S.lang][2];
 
@@ -1061,7 +1058,7 @@ const OLD_SEED = [
 
 const uid = () => Math.random().toString(36).slice(2, 10);
 function fresh(lang){
-  return { v:1, lang:lang || detectLang(), onb:false, palette:"washi", sound:true, days:{}, lastBreath:"b478", notes:[], plan:[], custom:[], nights:{}, affs:[], goodList:[],
+  return { v:1, lang:lang || DEFAULT_LANG, onb:false, palette:"washi", sound:true, days:{}, lastBreath:"b478", notes:[], plan:[], custom:[], nights:{}, affs:[], goodList:[],
     emo: EMO_DEFAULT.map((k, s) => ({ k, s })), emoCustom:[],
     questions: SEED_Q.map(t => ({ id:uid(), text:t, answers:[] })) };
 }
@@ -1069,7 +1066,7 @@ function fresh(lang){
 function adopt(raw, lang){
   const s = Object.assign(fresh(lang), raw);
   if (!raw.lang) s.lang = lang;
-  if (!LANGS[s.lang]) s.lang = detectLang();
+  if (!LANGS[s.lang]) s.lang = DEFAULT_LANG;
   s.onb = true;                             // chi ha già dei dati non rifà la configurazione iniziale
   for (const k of ["notes","plan","custom","affs","goodList","questions","emoCustom"]) if (!Array.isArray(s[k])) s[k] = [];
   s.nights ||= {}; s.days ||= {};
