@@ -1,8 +1,7 @@
 {
   "name": "PSYCO",
   "short_name": "PSYCO",
-  "description": "Respiro, meditazione, diario del mood e quesiti di riflessione.",
-  "lang": "it",
+  "description": "Breathing, meditation, mood diary and reflection. In English, Italian and Dutch.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
