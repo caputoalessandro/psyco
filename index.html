@@ -37,6 +37,8 @@ body.nonav #app{padding-bottom:calc(env(safe-area-inset-bottom) + 32px)}
 header.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
 header.top h1{font:600 34px/1.15 var(--serif);margin-top:4px}
 .hanko{width:42px;height:42px;flex:none;background:var(--accent);color:#FBF3EC;display:grid;place-items:center;font:600 24px var(--serif);border-radius:3px;transform:rotate(-3deg)}
+.gear{display:flex;flex-direction:column;align-items:center;gap:3px;flex:none;min-width:48px;min-height:48px;font-size:13px;color:var(--muted);margin-top:2px}
+.gear svg{color:var(--ink)}
 .back{display:flex;justify-content:space-between;align-items:center;min-height:44px;margin:-8px 0 8px}
 .back button{display:flex;align-items:center;gap:6px;padding:8px 8px 8px 0;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .hero{display:flex;align-items:center;gap:14px;margin:16px 0 24px}
@@ -2284,6 +2286,7 @@ const QLINKS = {
 const dayN = () => Math.floor(fromKey(today()).getTime() / 864e5);
 const dayOfYear = (d = new Date()) => Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(d.getFullYear(), 0, 1)) / 864e5);
 const quoteOfDay = () => { const i = dayOfYear() % QREF.length; return [...QUOTES[S.lang][i], QREF[i].map(n => QLINKS[S.lang][n])]; };
+const gearIcon = `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 5.3L10.4 2.5L13.6 2.5L13.9 5.3L15.5 5.9L17.5 4.2L19.8 6.5L18.1 8.5L18.7 10.1L21.5 10.4L21.5 13.6L18.7 13.9L18.1 15.5L19.8 17.5L17.5 19.8L15.5 18.1L13.9 18.7L13.6 21.5L10.4 21.5L10.1 18.7L8.5 18.1L6.5 19.8L4.2 17.5L5.9 15.5L5.3 13.9L2.5 13.6L2.5 10.4L5.3 10.1L5.9 8.5L4.2 6.5L6.5 4.2L8.5 5.9Z"/><circle cx="12" cy="12" r="3"/></svg>`;
 const bodyIcon = `<svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="9" r="3"/><path d="M8 17l9 3 8-3 10-6M20 19l1 10-8 9M21 29l9 3 2 7"/></svg>`;
 const penIcon = `<svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 34l2-8 17-17 6 6-17 17zM25 13l6 6M10 38h24"/></svg>`;
 const habitIcon = `<svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 37V20M22 26c-9 0-12-5-12-12 8 0 12 4 12 12zM22 22c0-7 4-11 12-11 0 7-4 11-12 11z"/></svg>`;
@@ -2403,7 +2406,7 @@ VIEWS.oggi = app => {
   app.innerHTML = `
     <header class="top">
       <div><div class="label">${fmtDate(k, { weekday:"long" })}</div><h1>${fmtDate(k, { day:"numeric", month:"long" })}</h1></div>
-      <button class="hanko" data-go="impostazioni" aria-label="${T("Impostazioni")}">心</button>
+      <button class="gear" data-go="impostazioni">${gearIcon}<span>${T("Impostazioni")}</span></button>
     </header>
     <div class="hero" id="hero"></div>
     <h2><span>${T("Pratica di oggi")}</span><span class="label">${T("{0} di {1}", nDone, cards.length)}</span></h2>

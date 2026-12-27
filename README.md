@@ -19,7 +19,7 @@ Stile *carta e inchiostro*, minimal giapponese, con Ishi, un sassolino a inchios
 - **Diario**: per ogni fascia del giorno segni le emozioni che hai scelto, con una nota per ciascuna. Grafico settimanale dell'andamento (linee) e barre per ogni emozione, più il calendario del mese.
 - **Quesiti**: domande da porti, con una risposta per ogni giorno e lo storico delle risposte. Si possono aggiungere, modificare ed eliminare.
 - **Note**: consigli dal libro che stai leggendo, con libro e pagina, ricerca, filtro per libro e note in evidenza.
-- **Impostazioni** (tocca il sigillo rosso 心): palette Washi, Sumi (notte) e Wabi (terra), campana, backup ed esportazione.
+- **Impostazioni** (l'ingranaggio in alto a destra): palette Washi, Sumi (notte) e Wabi (terra), campana, backup ed esportazione.
 
 ## Dati
 Tutto resta sul telefono (`localStorage`, chiave `psyco.v1`): niente account, niente server. Fai ogni tanto un backup dalle impostazioni.

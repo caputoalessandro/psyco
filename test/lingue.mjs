@@ -72,7 +72,7 @@ const vecchi = async () => {       // dati salvati prima di questa versione
   check(await p.locator('#diary [data-emo="disgust"].on').count() === 1 && await p.inputValue('[data-enote="disgust"]') === 'il traffico', 'emozione tolta dalla lista: il giorno già segnato resta con la sua nota');
   await p.click('[data-tab="diario"]'); check(/Non più in lista: Disgusto 1/.test(await p.innerText('#app')), 'grafici: emozione tolta riportata a parte');
   await p.click('[data-tab="oggi"]'); await p.click('[data-go="impostazioni"]'); await p.click('[data-lang="nl"]'); check(/Instellingen/.test(await p.innerText('h1')) && (await S(p)).lang === 'nl', 'cambio lingua dalle impostazioni');
-  await p.reload(); check(await p.evaluate(() => document.documentElement.lang === 'nl-BE' && !!document.querySelector('.hanko')), 'lingua ricordata dopo ricarica');
+  await p.reload(); check(await p.evaluate(() => document.documentElement.lang === 'nl-BE' && !!document.querySelector('.gear')), 'lingua ricordata dopo ricarica');
   p.on('dialog', d => d.accept());
   await p.click('[data-go="impostazioni"]');
   await p.setInputFiles('#imp', { name: 'b.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ days: {}, plan: ['m-rain'], questions: [] })) }); await p.waitForTimeout(200);

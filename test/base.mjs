@@ -35,7 +35,7 @@ const noHScroll = async name => {
   check(true, `${name}: nessuno scroll orizzontale 360/390/430`);
   await p.setViewportSize({ width: 390, height: 844 });
 };
-const atHome = () => p.evaluate(() => !!document.querySelector('.hanko[data-go]'));
+const atHome = () => p.evaluate(() => !!document.querySelector('.gear[data-go]'));
 
 // dati di esempio per la settimana (per i grafici)
 await p.evaluate(() => {
@@ -233,7 +233,7 @@ check(await p.evaluate(() => getComputedStyle(document.documentElement).getPrope
 check(await p.evaluate(() => !!document.querySelector('.sleepcard[data-go="sonno"]')), 'Oggi mostra Prima di dormire');
 
 // impostazioni e palette
-await p.click('.hanko[data-go]');
+await p.click('.gear[data-go]');
 await noHScroll('Impostazioni');
 await p.screenshot({ path: `${shots}/10-impostazioni.png`, fullPage: true });
 const lum = h => { const c = [1,3,5].map(i => parseInt(h.slice(i, i+2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126*c[0] + .7152*c[1] + .0722*c[2]; };
@@ -252,7 +252,7 @@ for (const k of Object.keys(PAL)) {
   await p.click('[data-tab="diario"]'); await p.waitForTimeout(150);
   await p.screenshot({ path: `${shots}/12-diario-${k}.png` });
   await p.evaluate(() => history.back()); await p.waitForTimeout(150);
-  await p.click('.hanko[data-go]');
+  await p.click('.gear[data-go]');
 }
 await p.click('[data-pal="washi"]');
 
