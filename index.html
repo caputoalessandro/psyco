@@ -942,7 +942,7 @@ const I18N = {
   "Campana": ["Bell", "Bel"],
   "Suona all'inizio e alla fine": ["Rings at the start and at the end", "Klinkt bij het begin en op het einde"],
   "I tuoi dati": ["Your data", "Je gegevens"],
-  "Tutto resta solo su questo telefono: niente account, niente server. Fai un backup ogni tanto.": ["Everything stays on this phone only: no account, no server. Make a backup now and then.", "Alles blijft alleen op deze telefoon: geen account, geen server. Maak af en toe een back-up."],
+  "Ciò che scrivi resta solo su questo telefono: niente account. Fai un backup ogni tanto. L'app conta le visite in forma anonima, senza cookie.": ["What you write stays on this phone only: no account. Make a backup now and then. The app counts visits anonymously, without cookies.", "Wat je schrijft blijft alleen op deze telefoon: geen account. Maak af en toe een back-up. De app telt bezoeken anoniem, zonder cookies."],
   "Esporta backup": ["Export backup", "Back-up exporteren"],
   "Importa backup": ["Import backup", "Back-up importeren"],
   "Cancella tutti i dati": ["Erase all data", "Alle gegevens wissen"],
@@ -3183,7 +3183,7 @@ VIEWS.benvenuto = app => {
   if (onbStep === 0) app.innerHTML = `<div class="onbm">${mascot("joy", 110)}</div>
     ${head(step, T("Benvenuto in PSYCO"), T("Uno spazio piccolo e tranquillo per accompagnare il lavoro su di te. Bastano tre passi, e potrai cambiare tutto dalle impostazioni."))}
     <h2><span>${T("Lingua")}</span></h2>${langSeg()}
-    <p class="muted" style="font-size:15px;margin-top:18px">${T("Tutto resta solo su questo telefono: niente account, niente server. Fai un backup ogni tanto.")} ${T("Hai già un backup? Lo importi dalle impostazioni.")}</p>${nav()}`;
+    <p class="muted" style="font-size:15px;margin-top:18px">${T("Ciò che scrivi resta solo su questo telefono: niente account. Fai un backup ogni tanto. L'app conta le visite in forma anonima, senza cookie.")} ${T("Hai già un backup? Lo importi dalle impostazioni.")}</p>${nav()}`;
   else if (onbStep === 1){
     app.innerHTML = `${head(step, T("Le tue emozioni"), T("Scegli le emozioni che vuoi ritrovare ogni giorno, da 1 a 8. Con poche il diario resta veloce da compilare."))}<div class="card picker" id="ep"></div>${nav()}`;
     emoPicker($("#ep"));
@@ -3224,7 +3224,7 @@ VIEWS.impostazioni = app => {
     <div class="card"><button class="toggle${S.sound ? " on" : ""}" id="snd"><span><b class="serif">${T("Campana")}</b><br><small class="muted">${T("Suona all'inizio e alla fine")}</small></span><span class="sw-t"></span></button></div>
     <h2><span>${T("I tuoi dati")}</span></h2>
     <div class="card stack">
-      <p class="muted" style="font-size:15px">${T("Tutto resta solo su questo telefono: niente account, niente server. Fai un backup ogni tanto.")}</p>
+      <p class="muted" style="font-size:15px">${T("Ciò che scrivi resta solo su questo telefono: niente account. Fai un backup ogni tanto. L'app conta le visite in forma anonima, senza cookie.")}</p>
       <button class="btn" id="exp">${T("Esporta backup")}</button>
       <label class="btn ghost" style="cursor:pointer">${T("Importa backup")}<input type="file" id="imp" accept="application/json,.json" hidden></label>
       <button class="btn quiet" id="wipe">${T("Cancella tutti i dati")}</button>
@@ -3267,5 +3267,7 @@ history.replaceState({ d:0 }, "");
 render();
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
+<script data-goatcounter="https://brodev-ale.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

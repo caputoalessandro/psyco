@@ -19,7 +19,9 @@ const b = await chromium.launch();
 const ctx = await b.newContext({ locale: 'it-IT', viewport: { width: 390, height: 844 } });
 const p = await ctx.newPage(); p.setDefaultTimeout(5000);
 const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && !/fonts\.g/.test(m.text()) && errs.push(m.text()));
+let gc = 0; await ctx.route(/gc\.zgo\.at/, r => { gc++; r.fulfill({ contentType: 'text/javascript', body: '' }); });   // niente visite finte nelle statistiche
 await p.goto(URL0); await p.waitForLoadState('networkidle');
+check(gc === 1 && await p.evaluate(() => document.querySelector('script[data-goatcounter]').dataset.goatcounter === 'https://brodev-ale.goatcounter.com/count'), 'contatore visite caricato una volta');
 
 // file PWA
 for (const f of ['manifest.webmanifest', 'sw.js', 'icon-32.png', 'icon-180.png', 'icon-192.png', 'icon-512.png', '.nojekyll']) check(fs.existsSync(path.join(dir, f)), `esiste ${f}`);

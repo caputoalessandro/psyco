@@ -10,7 +10,7 @@ const b = await chromium.launch(), errs = [];
 const open = async (locale, saved) => {
   const c = await b.newContext({ locale, viewport: { width: 360, height: 780 } }); const p = await c.newPage(); p.setDefaultTimeout(5000);
   p.on('pageerror', e => errs.push(locale + ': ' + e.message));
-  await p.route(/fonts\./, r => r.abort());
+  await p.route(/fonts\./, r => r.abort()); await p.route(/gc\.zgo\.at/, r => r.abort());
   if (saved) await p.addInitScript(s => { if (!localStorage.getItem('psyco.v1')) localStorage.setItem('psyco.v1', s); }, JSON.stringify(saved));
   await p.goto(URL0); return p;
 };

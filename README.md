@@ -1,6 +1,6 @@
 # PSYCO 心
 
-*A small personal app to go along with therapy: breathing, meditation, mood diary, reflection questions and a bedtime page. Available in English, Italian and Dutch (Belgium). Installable, works offline, all data stays on the device.*
+*A small personal app to go along with therapy: breathing, meditation, mood diary, reflection questions and a bedtime page. Available in English, Italian and Dutch (Belgium). Installable, works offline, everything you write stays on the device.*
 
 Una piccola app personale per accompagnare la terapia: respirazione e meditazione ogni giorno, un diario delle emozioni, quesiti su cui riflettere e note da un libro.
 Stile *carta e inchiostro*, minimal giapponese, con Ishi, un sassolino a inchiostro con codino, pizzetto e sopracciglia lunghe: ogni giorno ti dice una frase della psicoanalisi e cambia espressione con il tuo umore.
@@ -22,7 +22,9 @@ Stile *carta e inchiostro*, minimal giapponese, con Ishi, un sassolino a inchios
 - **Impostazioni** (l'ingranaggio in alto a destra): palette Washi, Sumi (notte) e Wabi (terra), campana, backup ed esportazione.
 
 ## Dati
-Tutto resta sul telefono (`localStorage`, chiave `psyco.v1`): niente account, niente server. Fai ogni tanto un backup dalle impostazioni.
+Tutto resta sul telefono (`localStorage`, chiave `psyco.v1`): niente account. Fai ogni tanto un backup dalle impostazioni.
+
+Le visite sono contate con [GoatCounter](https://www.goatcounter.com), senza cookie; ciò che si scrive nell'app non viene inviato.
 
 ## Installazione
 È una PWA statica: `index.html`, `sw.js`, `manifest.webmanifest` e le icone. Pubblicala con GitHub Pages e aggiungila alla schermata Home: funziona anche offline.
