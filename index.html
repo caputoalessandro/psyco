@@ -329,6 +329,21 @@ body.night nav.tabs{background:var(--bg)}
 .dnow{margin:14px 0 24px}
 .dnow>b{display:block;font-size:24px;line-height:1.3;margin-top:2px}
 .dnow>p{font-size:16px;margin:4px 0 14px}
+.inst summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:44px}
+.inst summary::-webkit-details-marker{display:none}
+.inst summary>span:first-child{flex:1}
+.inst summary b{font-size:19px}
+.inst summary small{display:block;font-size:15px;color:var(--muted)}
+.inst[open] .chev{transform:rotate(-135deg);margin-bottom:-4px}
+.inst h3{font:600 18px var(--serif);margin:16px 0 4px}
+.inst ol{padding-left:22px;font-size:16px}
+.inst li{margin:6px 0;padding-left:4px}
+.inst p{font-size:15px;margin-top:8px}
+.priv{display:flex;gap:14px}
+.priv svg{flex:none;margin-top:2px}
+.priv b{font-size:19px}
+.priv p{font-size:16px;margin:2px 0 8px}
+.priv small{display:block;font-size:14px;color:var(--muted)}
 .fb b{font-size:19px}
 .fb p{font-size:16px;margin:2px 0 12px}
 .fb a{text-decoration:none}
@@ -511,6 +526,21 @@ const T = (s, ...a) => { const r = S.lang === "it" ? s : I18N[s]?.[S.lang === "e
 const LOC = () => LANGS[S.lang][1], WD = () => LANGS[S.lang][2];
 
 const I18N = {
+  "Installa PSYCO sul telefono": ["Install PSYCO on your phone", "Installeer PSYCO op je telefoon"],
+  "Gratis, in tre passi. Funziona anche senza rete.": ["Free, in three steps. Works offline too.", "Gratis, in drie stappen. Werkt ook offline."],
+  "Apri questa pagina con Chrome.": ["Open this page in Chrome.", "Open deze pagina in Chrome."],
+  "Tocca il menu con i tre puntini, in alto a destra.": ["Tap the three-dot menu, top right.", "Tik op het menu met de drie puntjes, rechtsboven."],
+  "Scegli «Installa app» o «Aggiungi a schermata Home».": ["Choose “Install app” or “Add to Home screen”.", "Kies “App installeren” of “Toevoegen aan startscherm”."],
+  "Apri questa pagina con Safari.": ["Open this page in Safari.", "Open deze pagina in Safari."],
+  "Prima tocca il tasto Condividi": ["First tap the Share button", "Tik eerst op de deelknop"],
+  "(il quadrato con la freccia in su). Se non lo vedi, è nel menu con i tre puntini.": ["(the square with an arrow pointing up). If you don't see it, it is in the three-dot menu.", "(het vierkant met de pijl omhoog). Zie je die niet, dan staat hij in het menu met de drie puntjes."],
+  "Scorri e scegli «Aggiungi alla schermata Home», poi «Aggiungi».": ["Scroll and choose “Add to Home Screen”, then “Add”.", "Scrol en kies “Zet op beginscherm”, daarna “Voeg toe”."],
+  "Su iPhone l'app installata parte vuota: se hai già scritto qualcosa in Safari, esporta prima un backup dalle impostazioni e importalo nell'app.": ["On iPhone the installed app starts empty: if you have already written something in Safari, first export a backup from the settings and import it into the app.", "Op iPhone start de geïnstalleerde app leeg: heb je al iets geschreven in Safari, exporteer dan eerst een back-up via de instellingen en importeer die in de app."],
+  "Nascondi questo consiglio": ["Hide this tip", "Verberg deze tip"],
+  "Installazione": ["Installation", "Installatie"],
+  "Quello che scrivi resta tuo": ["What you write stays yours", "Wat je schrijft blijft van jou"],
+  "Diario, note e risposte restano solo nel tuo browser, su questo dispositivo: non vengono inviati né salvati altrove, e nessun altro li riceve.": ["Your diary, notes and answers stay only in your browser, on this device: they are not sent or saved anywhere else, and nobody else receives them.", "Je dagboek, notities en antwoorden blijven alleen in je browser, op dit toestel: ze worden nergens anders naartoe gestuurd of bewaard, en niemand anders krijgt ze."],
+  "Se cancelli i dati del browser li perdi: fai un backup ogni tanto, dalle impostazioni. L'app conta solo le visite, in forma anonima.": ["If you clear your browser data you lose them: make a backup now and then, from the settings. The app only counts visits, anonymously.", "Wis je je browsergegevens, dan ben je ze kwijt: maak af en toe een back-up via de instellingen. De app telt alleen bezoeken, anoniem."],
   "Modifica le emozioni": ["Edit your emotions", "Emoties wijzigen"],
   "Modifica o elimina": ["Edit or delete", "Wijzigen of verwijderen"],
   "Modifica o elimina le emozioni": ["Edit or delete emotions", "Emoties wijzigen of verwijderen"],
@@ -2506,6 +2536,20 @@ const MAIL = "brodevapp@gmail.com";
 const feedbackCard = () => `<div class="card fb"><b class="serif">${T("Aiutami a migliorare PSYCO")}</b><p>${T("Un'idea, un errore, qualcosa che ti manca? Ogni messaggio è utile.")}</p>
   <a class="btn wide" href="mailto:${MAIL}?subject=${encodeURIComponent("PSYCO - Feedback")}">${T("Scrivi un feedback")}</a><small>${MAIL}</small></div>`;
 
+/* ============ Installazione e privacy ============ */
+const installed = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const shareIcon = `<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M9 11V1.5M6 4.5l3-3 3 3M6 7H3.5v9.5h11V7H12"/></svg>`;
+function installCard(hide){
+  const android = `<h3>Android</h3><ol><li>${T("Apri questa pagina con Chrome.")}</li><li>${T("Tocca il menu con i tre puntini, in alto a destra.")} <b aria-hidden="true">⋮</b></li><li>${T("Scegli «Installa app» o «Aggiungi a schermata Home».")}</li></ol>`;
+  const ios = `<h3>iPhone</h3><ol><li>${T("Apri questa pagina con Safari.")}</li><li><strong>${T("Prima tocca il tasto Condividi")} ${shareIcon}</strong> ${T("(il quadrato con la freccia in su). Se non lo vedi, è nel menu con i tre puntini.")}</li><li>${T("Scorri e scegli «Aggiungi alla schermata Home», poi «Aggiungi».")}</li></ol>
+    <p class="muted">${T("Su iPhone l'app installata parte vuota: se hai già scritto qualcosa in Safari, esporta prima un backup dalle impostazioni e importalo nell'app.")}</p>`;
+  return `<details class="card inst"><summary><span><b class="serif">${T("Installa PSYCO sul telefono")}</b><small>${T("Gratis, in tre passi. Funziona anche senza rete.")}</small></span><span class="chev" aria-hidden="true"></span></summary>
+    ${isIOS() ? ios + android : android + ios}${hide ? `<button class="wall" data-hideinst>${T("Nascondi questo consiglio")}</button>` : ""}</details>`;
+}
+const privacyCard = () => `<div class="card priv"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2"/></svg>
+  <div><b class="serif">${T("Quello che scrivi resta tuo")}</b><p>${T("Diario, note e risposte restano solo nel tuo browser, su questo dispositivo: non vengono inviati né salvati altrove, e nessun altro li riceve.")}</p><small>${T("Se cancelli i dati del browser li perdi: fai un backup ogni tanto, dalle impostazioni. L'app conta solo le visite, in forma anonima.")}</small></div></div>`;
+
 /* ============ Oggi ============ */
 function dailyMed(){
   const n = Math.floor(fromKey(today()).getTime() / 864e5);
@@ -2531,6 +2575,7 @@ VIEWS.oggi = app => {
       <button class="gear" data-go="impostazioni">${gearIcon}<span>${T("Impostazioni")}</span></button>
     </header>
     <div class="hero" id="hero"></div>
+    ${installed() || S.hideInst ? "" : installCard(true)}
     <h2><span>${T("Pratica di oggi")}</span><span class="label">${T("{0} di {1}", nDone, cards.length)}</span></h2>
     <div class="card plist">${cards.map(x => { const dn_ = doneOf(x.id); return `<button class="prow${dn_.length ? " ok" : ""}" ${x.habit ? `data-habit="${x.id}" aria-pressed="${!!dn_.length}"` : `data-play="${x.id}"`}>
       <span class="pico">${exIcon(x)}</span>
@@ -2544,7 +2589,7 @@ VIEWS.oggi = app => {
     ${dn ? `<h2><span>${T("Da ricordare")}</span><button data-tab2="note">${T("Note →")}</button></h2>
     <button class="card ncard" data-note-id="${dn.id}"><p>${esc(dn.text)}</p>${dn.src ? `<small>— ${esc(dn.src)}${dn.page ? `, p. ${esc(dn.page)}` : ""}</small>` : ""}</button>` : ""}
     ${evening ? "" : sleepCard}
-    <div style="margin-top:34px">${feedbackCard()}</div>`;
+    <div class="stack" style="margin-top:34px">${privacyCard()}${feedbackCard()}</div>`;
   const hero = () => {
     const md = moodOf(k), [q, au, ex, eg, lk] = quoteOfDay();
     $("#hero").innerHTML = `<div class="sagebar">${mascot(md, 68)}<p>${T("Pillola del giorno")}<small>${T("N. {0} di {1}", dayOfYear() + 1, dayOfYear(new Date(new Date().getFullYear(), 11, 31)) + 1)}</small></p></div>
@@ -2555,6 +2600,7 @@ VIEWS.oggi = app => {
   hero();
   bindDiary($("#diary"), hero);
   app.addEventListener("click", e => {
+    if (e.target.closest("[data-hideinst]")){ S.hideInst = true; save(); return app.querySelector(".inst").remove(); }
     const t = e.target.closest("[data-play],[data-go],[data-tab2],[data-note-id],[data-habit]"); if (!t) return;
     if (t.dataset.habit){ toggleHabit(t.dataset.habit); const sy = scrollY; render(); return scrollTo(0, sy); }
     if (t.dataset.noteId) screen("nota", { id:t.dataset.noteId });
@@ -3457,6 +3503,7 @@ VIEWS.impostazioni = app => {
       <label class="btn ghost" style="cursor:pointer">${T("Importa backup")}<input type="file" id="imp" accept="application/json,.json" hidden></label>
       <button class="btn quiet" id="wipe">${T("Cancella tutti i dati")}</button>
     </div>
+    ${installed() ? "" : `<h2><span>${T("Installazione")}</span></h2>${installCard()}`}
     <h2><span>${T("Feedback")}</span></h2>${feedbackCard()}
     <p class="muted" style="font-size:14px;text-align:center;margin-top:28px">${T("PSYCO · uno strumento di supporto, non sostituisce la terapia.")}</p>`;
   app.addEventListener("click", e => {

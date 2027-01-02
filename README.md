@@ -28,6 +28,8 @@ Tutto resta sul telefono (`localStorage`, chiave `psyco.v1`): niente account. Fa
 
 Le visite sono contate con [GoatCounter](https://www.goatcounter.com), senza cookie; ciò che si scrive nell'app non viene inviato.
 
+Nell'app, Oggi spiega come installarla (il consiglio si può nascondere e non compare nell'app installata) e dove restano i dati.
+
 ## Feedback
 Idee, errori, cose che mancano: [brodevapp@gmail.com](mailto:brodevapp@gmail.com?subject=PSYCO%20-%20Feedback). Il pulsante è anche nell'app, in Oggi e nelle Impostazioni.
 

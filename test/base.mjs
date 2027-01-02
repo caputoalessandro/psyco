@@ -143,6 +143,13 @@ check(await pom() === 'sad,sad/lonely,fear/anxious/worried|{"sad/lonely":"la riu
 await p.click('[data-d="-1"]'); check(await p.locator('.mslot').count() === 3 && await p.evaluate(() => !document.querySelector('[data-d="1"]').disabled), 'modifica: giorno precedente');
 await p.click('.wbar [data-back]'); await p.waitForTimeout(200); check(await atHome(), 'modifica → Oggi');
 
+// installazione e privacy
+await p.evaluate(() => scrollTo(0, 0)); await p.click('.inst summary'); check(/Condividi/.test(await p.innerText('.inst')) && /solo nel tuo browser/.test(await p.innerText('.priv')), 'Oggi: installazione e privacy');
+await noHScroll('Installazione aperta'); await p.screenshot({ path: `${shots}/23-installa.png`, fullPage: true });
+await p.click('[data-hideinst]'); await p.reload(); check(await p.locator('.inst').count() === 0, 'consiglio nascosto: resta nascosto');
+await p.click('[data-go="impostazioni"]'); check(await p.locator('.inst').count() === 1, 'istruzioni sempre nelle Impostazioni'); await p.goBack();
+{ const c = await b.newContext({ userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)', viewport: { width: 390, height: 844 } }); await c.route(/gc\.zgo\.at/, r => r.abort()); const q = await c.newPage(); await q.goto(URL0); await q.evaluate(() => { S.onb = true; render(); }); check(await q.locator('.inst h3').first().textContent() === 'iPhone', 'su iPhone le istruzioni per iPhone sono le prime'); await c.close(); }
+
 // diario dalla home persiste
 const before = await p.$$eval('#diary .emo.on', x => x.length);
 await p.click('#diary .row:nth-child(3) [data-emo="anger"]');
