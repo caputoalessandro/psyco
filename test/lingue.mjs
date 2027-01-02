@@ -47,7 +47,7 @@ const giro = async (locale, code, saluto) => {
     await p.locator('#wp .prow').first().click(); await scan(p, `${L} ruota → ${f}, parola`); await p.goBack();
   }
   await p.click('[data-done]'); await p.waitForTimeout(150);
-  await p.click('#app > [data-edit-day]'); await scan(p, `${L} modifica`); await p.locator('[data-del]').first().click(); await scan(p, `${L} modifica, eliminata`); await p.click('[data-undo]'); await p.locator('[data-chg]').first().click(); await scan(p, `${L} cambia`); await p.goBack(); await p.goBack();
+  await p.click('#app > [data-track]'); await scan(p, `${L} emozioni del diario`); await p.locator('[data-del]').first().click(); await scan(p, `${L} emozioni del diario, eliminata`); await p.click('[data-undo]'); await p.locator('[data-chg]').first().click(); await scan(p, `${L} cambia`); await p.click('.prow[data-w="fear"]'); await p.click('.prow[data-w="fear/anxious"]'); await scan(p, `${L} cambia, parola`); await p.goBack(); await p.goBack(); await p.goBack();
   for (const t of ['pratica', 'sonno', 'diario', 'quesiti', 'note']) {
     await p.click(`[data-tab="${t}"]`); if (t === 'pratica') for (const d of await p.locator('details.sec summary').all()) await d.click();
     await scan(p, `${L} ${t}`); if (t === 'diario' || t === 'pratica') await p.screenshot({ path: `${shots}/l-${code}-${t}.png`, fullPage: true });

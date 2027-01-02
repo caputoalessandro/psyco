@@ -19,7 +19,7 @@
 :root{
   --bg:#F4EFE6;--card:#FBF8F2;--ink:#1F1B16;--muted:#5C5249;--line:#D9D0C2;
   --accent:#A8322A;--deep:#1F1B16;--on-deep:#F4EFE6;
-  --e0:#3D8751;--e1:#2044AC;--e2:#3FA4CD;--e3:#954F86;--e4:#D64506;--e5:#BF9A23;
+  --e0:#3D8751;--e1:#2044AC;--e2:#3FA4CD;--e3:#954F86;--e4:#D64506;--e5:#BF9A23;--e6:#AA5BF8;--e7:#794018;
   --serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",Georgia,serif;
   --sans:"Zen Kaku Gothic New",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
@@ -229,6 +229,9 @@ nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1
 .affnav{display:flex;justify-content:space-between;align-items:center;margin:8px 0 4px}
 .affnav>button[data-aff]{width:48px;height:48px;border:1px solid var(--line);border-radius:50%;font-size:22px}
 .aff .help{text-align:left}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.yn button{min-height:50px;border:1px solid var(--ink);border-radius:999px;font-size:18px;font-weight:500}
+.yn button.on{background:var(--deep);color:var(--on-deep);border-color:var(--deep)}
 .good{display:flex;flex-direction:column;gap:8px}
 .good label{display:flex;align-items:center;gap:10px}
 .good span{font:400 18px var(--serif);color:var(--accent);width:16px}
@@ -283,19 +286,16 @@ body.night nav.tabs{background:var(--bg)}
 .wseg>path:first-child,.wseg>circle{stroke:var(--card);stroke-width:1.5}
 .wseg.on text{font-weight:700}
 .wseg.sel>path:first-child{stroke:var(--ink);stroke-width:2.5}
-.mslot{margin-bottom:12px}
+.tlist{margin:16px 0 14px;padding:4px 18px}
+.mrow:first-child{border-top:0}
+.mname>svg{margin-top:4px}
 .mrow{padding:14px 0;border-top:1px solid var(--line)}
-.when+.mrow{border-top:0}
 .mname{display:flex;gap:12px}
-.mname>i{width:16px;height:16px;border-radius:50%;background:var(--c);flex:none;margin-top:6px}
 .mname b{font:600 20px/1.35 var(--serif)}
 .mname small{display:block;font-size:15px;color:var(--muted)}
-.mname p{font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:4px}
 .mname>div{min-width:0}
 .mact{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .btn.mdel{color:var(--accent);border-color:var(--accent)}
-.mnone{padding:10px 0 4px}
-.madd{padding-left:0;color:var(--ink)}
 #wp{scroll-margin-bottom:130px}
 .wdot{width:14px;height:14px;border-radius:50%;background:var(--c);flex:none}
 .wsel{margin-top:10px;border-color:var(--c)}
@@ -329,13 +329,7 @@ body.night nav.tabs{background:var(--bg)}
 .dnow{margin:14px 0 24px}
 .dnow>b{display:block;font-size:24px;line-height:1.3;margin-top:2px}
 .dnow>p{font-size:16px;margin:4px 0 14px}
-.inst summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:44px}
-.inst summary::-webkit-details-marker{display:none}
-.inst summary>span:first-child{flex:1}
-.inst summary b{font-size:19px}
-.inst summary small{display:block;font-size:15px;color:var(--muted)}
-.inst[open] .chev{transform:rotate(-135deg);margin-bottom:-4px}
-.inst h3{font:600 18px var(--serif);margin:16px 0 4px}
+.inst h3{font:600 20px var(--serif);margin:0 0 4px}
 .inst ol{padding-left:22px;font-size:16px}
 .inst li{margin:6px 0;padding-left:4px}
 .inst p{font-size:15px;margin-top:8px}
@@ -397,11 +391,11 @@ body.night nav.tabs{background:var(--bg)}
 const KEY = "psyco.v1";
 const PALETTES = {
   washi: { name:"Washi", desc:"Carta", "--bg":"#F4EFE6","--card":"#FBF8F2","--ink":"#1F1B16","--muted":"#5C5249","--line":"#D9D0C2","--accent":"#A8322A","--deep":"#1F1B16","--on-deep":"#F4EFE6",
-           "--e0":"#3D8751","--e1":"#2044AC","--e2":"#3FA4CD","--e3":"#954F86","--e4":"#D64506","--e5":"#BF9A23" },
+           "--e0":"#3D8751","--e1":"#2044AC","--e2":"#3FA4CD","--e3":"#954F86","--e4":"#D64506","--e5":"#BF9A23","--e6":"#AA5BF8","--e7":"#794018" },
   sumi:  { name:"Sumi", desc:"Notte", "--bg":"#1A1815","--card":"#24211D","--ink":"#EDE6DA","--muted":"#B5AB9E","--line":"#3A352F","--accent":"#D9685C","--deep":"#EDE6DA","--on-deep":"#1A1815",
-           "--e0":"#38894E","--e1":"#3061E7","--e2":"#3FA5D2","--e3":"#A553A2","--e4":"#D94911","--e5":"#BA9C0F" },
+           "--e0":"#38894E","--e1":"#3061E7","--e2":"#3FA5D2","--e3":"#A553A2","--e4":"#D94911","--e5":"#BA9C0F","--e6":"#FD54A8","--e7":"#7B533F" },
   wabi:  { name:"Wabi", desc:"Terra", "--bg":"#EFE9DF","--card":"#F7F2EA","--ink":"#2B2620","--muted":"#5B5045","--line":"#D6CCBC","--accent":"#8A4A2C","--deep":"#4E5A40","--on-deep":"#F7F2EA",
-           "--e0":"#3D8751","--e1":"#2044AC","--e2":"#3FA4CD","--e3":"#954F86","--e4":"#D64506","--e5":"#BF9A23" }
+           "--e0":"#3D8751","--e1":"#2044AC","--e2":"#3FA4CD","--e3":"#954F86","--e4":"#D64506","--e5":"#BF9A23","--e6":"#AA5BF8","--e7":"#794018" }
 };
 const SLOTS = [
   { k:"m", n:"Mattina", h:"fino alle 12" }, { k:"p", n:"Pomeriggio", h:"12 — 18" }, { k:"s", n:"Sera", h:"dalle 18" }
@@ -526,6 +520,49 @@ const T = (s, ...a) => { const r = S.lang === "it" ? s : I18N[s]?.[S.lang === "e
 const LOC = () => LANGS[S.lang][1], WD = () => LANGS[S.lang][2];
 
 const I18N = {
+  "Hai mai lasciato andare un torto che ti aveva ferito?": ["Have you ever let go of a wrong that had hurt you?", "Heb je ooit iets losgelaten wat iemand je had aangedaan?"],
+  "Ti è mai capitato di fermarti a capire come stava un'altra persona?": ["Have you ever stopped to understand how someone else was feeling?", "Heb je ooit stilgestaan bij hoe iemand anders zich voelde?"],
+  "Hai mai dato qualcosa di tuo a chi ne aveva più bisogno?": ["Have you ever given something of yours to someone who needed it more?", "Heb je ooit iets van jezelf gegeven aan iemand die het meer nodig had?"],
+  "Hai mai strappato una risata a qualcuno in una giornata storta?": ["Have you ever got a laugh out of someone on a bad day?", "Heb je ooit iemand aan het lachen gekregen op een slechte dag?"],
+  "Hai mai fatto il tifo per un amico che ci stava provando?": ["Have you ever cheered on a friend who was trying to get somewhere?", "Heb je ooit een vriend aangemoedigd die ergens voor ging?"],
+  "Hai mai chiesto scusa, anche se ti costava?": ["Have you ever said sorry, even though it was hard?", "Heb je ooit sorry gezegd, ook al was het moeilijk?"],
+  "Hai mai mantenuto una promessa quando sarebbe stato più facile non farlo?": ["Have you ever kept a promise when it would have been easier not to?", "Heb je ooit een belofte gehouden toen het makkelijker was om dat niet te doen?"],
+  "Hai mai detto una verità difficile con delicatezza?": ["Have you ever told a hard truth gently?", "Heb je ooit een moeilijke waarheid zacht gebracht?"],
+  "Hai mai preso le difese di qualcuno?": ["Have you ever stood up for someone?", "Ben je ooit voor iemand opgekomen?"],
+  "Hai mai ricominciato dopo che qualcosa era andato male?": ["Have you ever started again after something went wrong?", "Ben je ooit opnieuw begonnen nadat iets misliep?"],
+  "Hai mai avuto cura di una persona, un animale o una pianta?": ["Have you ever taken care of a person, an animal or a plant?", "Heb je ooit voor een mens, een dier of een plant gezorgd?"],
+  "Hai mai aiutato qualcuno senza dirlo a nessuno?": ["Have you ever helped someone without telling anyone?", "Heb je ooit iemand geholpen zonder het te vertellen?"],
+  "Installa l'app sul telefono": ["Install the app on your phone", "Installeer de app op je telefoon"],
+  "Installa adesso": ["Install now", "Nu installeren"],
+  "2 · Auto-affermazione": ["2 · Self-affirmation", "2 · Zelfbevestiging"],
+  "Rispondi con un sì o un no. Se è sì, racconta: ti ricorda chi sei, oltre alla giornata di oggi.": ["Answer yes or no. If it's a yes, tell the story: it reminds you who you are, beyond today.", "Antwoord met ja of nee. Is het ja, vertel dan: het herinnert je aan wie je bent, los van vandaag."],
+  "Le mie frasi": ["My sentences", "Mijn zinnen"],
+  "Sì": ["Yes", "Ja"],
+  "No": ["No", "Nee"],
+  "Racconta": ["Tell the story", "Vertel"],
+  "Quando è successo? Che cosa dice di te?": ["When did it happen? What does it say about you?", "Wanneer was dat? Wat zegt het over jou?"],
+  "Va bene così. Prova con un'altra domanda.": ["That's all right. Try another question.", "Dat is oké. Probeer een andere vraag."],
+  "Rileggi i tuoi sì ({0})": ["Reread your yeses ({0})", "Herlees je ja's ({0})"],
+  "Preoccupazioni, auto-affermazione, cose belle": ["Worries, self-affirmation, good things", "Zorgen, zelfbevestiging, mooie dingen"],
+  "Svuota la mente, auto-affermazione, cose belle": ["Empty your mind, self-affirmation, good things", "Maak je hoofd leeg, zelfbevestiging, mooie dingen"],
+  "Scegli le emozioni del diario": ["Choose your diary emotions", "Kies de emoties in je dagboek"],
+  "Modifica le emozioni del grafico": ["Edit the emotions in the chart", "Emoties in de grafiek wijzigen"],
+  "Emozioni del diario": ["Diary emotions", "Emoties in je dagboek"],
+  "Sono i pulsanti che trovi ogni giorno e le linee del grafico. Puoi seguirne da 1 a 8, scelte dalla ruota.": ["These are the buttons you find every day and the lines in the chart. You can follow 1 to 8, chosen from the wheel.", "Dit zijn de knoppen die je elke dag ziet en de lijnen in de grafiek. Je kunt er 1 tot 8 volgen, gekozen uit het wiel."],
+  "Famiglia, con tutte le sue sfumature": ["Family, with all its shades", "Familie, met al haar nuances"],
+  "Hai raggiunto il massimo: eliminane una per fare posto.": ["You have reached the maximum: delete one to make room.", "Je zit aan het maximum: verwijder er een om plaats te maken."],
+  "I giorni già segnati non si perdono. Ogni sfumatura conta nella voce più precisa: se segui sia Rabbia sia Ferito, Ferito ha la sua linea.": ["Days you already marked are not lost. Each shade counts in the most precise entry: if you follow both Anger and Hurt, Hurt has its own line.", "Dagen die je al aanduidde gaan niet verloren. Elke nuance telt bij de meest precieze emotie: volg je zowel Boosheid als Gekwetst, dan heeft Gekwetst een eigen lijn."],
+  "Torna alle sei famiglie": ["Back to the six families", "Terug naar de zes families"],
+  "Tornare alle sei famiglie della ruota?": ["Go back to the six families of the wheel?", "Terug naar de zes families van het wiel?"],
+  "Già nel diario": ["Already in your diary", "Al in je dagboek"],
+  "Nuova emozione del diario": ["New diary emotion", "Nieuwe emotie in je dagboek"],
+  "Tocca una parola, poi «Scegli».": ["Tap a word, then “Choose”.", "Tik op een woord, daarna op “Kiezen”."],
+  "Scegli un'emozione": ["Choose an emotion", "Kies een emotie"],
+  "Tocca uno spicchio per ingrandirlo, oppure parti da una famiglia.": ["Tap a slice to enlarge it, or start from a family.", "Tik op een stuk om het te vergroten, of vertrek van een familie."],
+  "Le sei famiglie": ["The six families", "De zes families"],
+  "Quale vuoi seguire nel diario?": ["Which one do you want to follow?", "Welke wil je volgen?"],
+  "Oppure tutta la famiglia:": ["Or the whole family:", "Of de hele familie:"],
+  "Quali seguire ogni giorno e nel grafico": ["Which ones to follow every day and in the chart", "Welke je elke dag en in de grafiek volgt"],
   "Installa PSYCO sul telefono": ["Install PSYCO on your phone", "Installeer PSYCO op je telefoon"],
   "Gratis, in tre passi. Funziona anche senza rete.": ["Free, in three steps. Works offline too.", "Gratis, in drie stappen. Werkt ook offline."],
   "Apri questa pagina con Chrome.": ["Open this page in Chrome.", "Open deze pagina in Chrome."],
@@ -536,24 +573,16 @@ const I18N = {
   "(il quadrato con la freccia in su). Se non lo vedi, è nel menu con i tre puntini.": ["(the square with an arrow pointing up). If you don't see it, it is in the three-dot menu.", "(het vierkant met de pijl omhoog). Zie je die niet, dan staat hij in het menu met de drie puntjes."],
   "Scorri e scegli «Aggiungi alla schermata Home», poi «Aggiungi».": ["Scroll and choose “Add to Home Screen”, then “Add”.", "Scrol en kies “Zet op beginscherm”, daarna “Voeg toe”."],
   "Su iPhone l'app installata parte vuota: se hai già scritto qualcosa in Safari, esporta prima un backup dalle impostazioni e importalo nell'app.": ["On iPhone the installed app starts empty: if you have already written something in Safari, first export a backup from the settings and import it into the app.", "Op iPhone start de geïnstalleerde app leeg: heb je al iets geschreven in Safari, exporteer dan eerst een back-up via de instellingen en importeer die in de app."],
-  "Nascondi questo consiglio": ["Hide this tip", "Verberg deze tip"],
   "Installazione": ["Installation", "Installatie"],
   "Quello che scrivi resta tuo": ["What you write stays yours", "Wat je schrijft blijft van jou"],
   "Diario, note e risposte restano solo nel tuo browser, su questo dispositivo: non vengono inviati né salvati altrove, e nessun altro li riceve.": ["Your diary, notes and answers stay only in your browser, on this device: they are not sent or saved anywhere else, and nobody else receives them.", "Je dagboek, notities en antwoorden blijven alleen in je browser, op dit toestel: ze worden nergens anders naartoe gestuurd of bewaard, en niemand anders krijgt ze."],
   "Se cancelli i dati del browser li perdi: fai un backup ogni tanto, dalle impostazioni. L'app conta solo le visite, in forma anonima.": ["If you clear your browser data you lose them: make a backup now and then, from the settings. The app only counts visits, anonymously.", "Wis je je browsergegevens, dan ben je ze kwijt: maak af en toe een back-up via de instellingen. De app telt alleen bezoeken, anoniem."],
-  "Modifica le emozioni": ["Edit your emotions", "Emoties wijzigen"],
-  "Modifica o elimina": ["Edit or delete", "Wijzigen of verwijderen"],
-  "Modifica o elimina le emozioni": ["Edit or delete emotions", "Emoties wijzigen of verwijderen"],
   "Cambia": ["Change", "Wijzigen"],
-  "Giorno precedente": ["Previous day", "Vorige dag"],
-  "Giorno successivo": ["Next day", "Volgende dag"],
-  "Nessuna emozione segnata.": ["No emotions marked.", "Geen emoties aangeduid."],
   "Aggiungi un'emozione": ["Add an emotion", "Emotie toevoegen"],
   "Eliminata: {0}": ["Deleted: {0}", "Verwijderd: {0}"],
   "Annulla": ["Undo", "Ongedaan maken"],
   "Al posto di: {0}": ["Instead of: {0}", "In plaats van: {0}"],
   "Scegli": ["Choose", "Kiezen"],
-  "Scegli la nuova emozione. La nota resta.": ["Choose the new emotion. Your note stays.", "Kies de nieuwe emotie. Je notitie blijft."],
   "Lascia così": ["Keep as is", "Zo laten"],
   "Compila il tuo diario delle emozioni: la ruota ti aiuta a trovare la parola giusta.": ["Fill in your emotion diary: the wheel helps you find the right word.", "Vul je emotiedagboek in: het wiel helpt je het juiste woord te vinden."],
   "Segna le tue emozioni": ["Mark your emotions", "Duid je emoties aan"],
@@ -647,7 +676,6 @@ const I18N = {
   "Note →": ["Notes →", "Notities →"],
   "Prima di dormire": ["Before sleep", "Voor het slapen"],
   "Svuota la mente": ["Empty your mind", "Maak je hoofd leeg"],
-  "Preoccupazioni, un'affermazione, cose belle": ["Worries, an affirmation, good things", "Zorgen, een affirmatie, mooie dingen"],
   "Preoccupazioni lasciate stanotte: {0}": ["Worries left here tonight: {0}", "Zorgen hier gelaten vannacht: {0}"],
   "Segna": ["Mark", "Aanduiden"],
   "Nota del momento": ["Note about this moment", "Notitie bij dit moment"],
@@ -660,7 +688,6 @@ const I18N = {
   "Mostra {0} in Oggi": ["Show {0} in Today", "Toon {0} bij Vandaag"],
   "Modifica {0}": ["Edit {0}", "{0} aanpassen"],
   "fatta oggi": ["done today", "vandaag gedaan"],
-  "Svuota la mente, affermazioni, cose belle": ["Empty your mind, affirmations, good things", "Maak je hoofd leeg, affirmaties, mooie dingen"],
   "Respirazione": ["Breathing", "Ademhaling"],
   "Meditazione": ["Meditation", "Meditatie"],
   "Corpo": ["Body", "Lichaam"],
@@ -929,7 +956,7 @@ const I18N = {
   "(1 volta)": ["(once)", "(1 keer)"],
   "Ancora nessuna emozione segnata in questa settimana.": ["No emotions marked this week yet.", "Nog geen emoties aangeduid deze week."],
   "Come leggere il grafico": ["How to read the chart", "Zo lees je de grafiek"],
-  "Ogni linea è una famiglia di emozioni, con tutte le sue sfumature: il valore dice in quante fasce del giorno (mattina, pomeriggio, sera) l'hai provata, da 0 a 3. Quando due emozioni hanno lo stesso valore le linee scorrono affiancate. Tocca un giorno per i numeri esatti, una voce della legenda per isolarla.": ["Each line is a family of emotions, with all its shades: the value says in how many parts of the day (morning, afternoon, evening) you felt it, from 0 to 3. When two emotions have the same value, their lines run side by side. Tap a day for the exact numbers, or an item in the legend to isolate it.", "Elke lijn is een familie van emoties, met al haar nuances: de waarde zegt in hoeveel delen van de dag (ochtend, namiddag, avond) je ze voelde, van 0 tot 3. Hebben twee emoties dezelfde waarde, dan lopen de lijnen naast elkaar. Tik op een dag voor de juiste cijfers, of op een item in de legende om het apart te zien."],
+  "Ogni linea è un'emozione del tuo diario, con le sue sfumature: il valore dice in quante fasce del giorno (mattina, pomeriggio, sera) l'hai provata, da 0 a 3. Quando due emozioni hanno lo stesso valore le linee scorrono affiancate. Tocca un giorno per i numeri esatti, una voce della legenda per isolarla.": ["Each line is an emotion in your diary, with its shades: the value says in how many parts of the day (morning, afternoon, evening) you felt it, from 0 to 3. When two emotions have the same value, their lines run side by side. Tap a day for the exact numbers, or an item in the legend to isolate it.", "Elke lijn is een emotie uit je dagboek, met haar nuances: de waarde zegt in hoeveel delen van de dag (ochtend, namiddag, avond) je ze voelde, van 0 tot 3. Hebben twee emoties dezelfde waarde, dan lopen de lijnen naast elkaar. Tik op een dag voor de juiste cijfers, of op een item in de legende om het apart te zien."],
   "Andamento delle emozioni nella settimana": ["Emotions over the week", "Verloop van je emoties deze week"],
   "Per emozione": ["By emotion", "Per emotie"],
   "Giorni di pratica: {0}": ["Days of practice: {0}", "Dagen geoefend: {0}"],
@@ -962,18 +989,6 @@ const I18N = {
   "Qui ritroverai le risposte dei giorni passati, per vedere come cambiano.": ["Here you will find your answers from past days, to see how they change.", "Hier vind je je antwoorden van vorige dagen terug, om te zien hoe ze veranderen."],
   "Eliminare il quesito e tutte le sue risposte ({0})?": ["Delete the question and all its answers ({0})?", "De vraag en alle antwoorden ({0}) verwijderen?"],
   "Eliminare questo quesito?": ["Delete this question?", "Deze vraag verwijderen?"],
-  "Ho fatto quello che potevo, oggi.": ["I did what I could today.", "Ik heb vandaag gedaan wat ik kon."],
-  "Non devo risolvere tutto stanotte.": ["I don't have to solve everything tonight.", "Ik hoef vannacht niet alles op te lossen."],
-  "Posso lasciare qui i pensieri: domani li ritrovo.": ["I can leave my thoughts here: I'll find them again tomorrow.", "Ik kan mijn gedachten hier laten: morgen vind ik ze terug."],
-  "Merito riposo, anche se non ho finito tutto.": ["I deserve rest, even if I haven't finished everything.", "Ik verdien rust, ook als niet alles af is."],
-  "I miei pensieri non sono fatti.": ["My thoughts are not facts.", "Mijn gedachten zijn geen feiten."],
-  "In questo momento sono al sicuro.": ["In this moment I am safe.", "Op dit moment ben ik veilig."],
-  "Va bene sentire ciò che sento.": ["It's all right to feel what I feel.", "Ik mag voelen wat ik voel."],
-  "Posso essere gentile con me, anche stasera.": ["I can be kind to myself, tonight too.", "Ik mag vriendelijk zijn voor mezelf, ook vanavond."],
-  "Il mio valore non dipende da quanto ho fatto.": ["My worth does not depend on how much I have done.", "Mijn waarde hangt niet af van hoeveel ik gedaan heb."],
-  "Respiro, e il corpo si ammorbidisce.": ["I breathe, and my body softens.", "Ik adem, en mijn lichaam wordt zachter."],
-  "Ci sono persone che mi vogliono bene.": ["There are people who care about me.", "Er zijn mensen die om me geven."],
-  "Domani è un giorno nuovo, e lo affronterò un passo alla volta.": ["Tomorrow is a new day, and I will take it one step at a time.", "Morgen is een nieuwe dag, en ik neem hem stap voor stap."],
   "Stanotte": ["Tonight", "Vannacht"],
   "Lascia qui ciò che pesa.": ["Leave here what weighs on you.", "Laat hier wat op je weegt."],
   "Lo ritroverai domani, se ti servirà.": ["You'll find it tomorrow, if you need it.", "Morgen vind je het terug, als je het nodig hebt."],
@@ -981,13 +996,8 @@ const I18N = {
   "Scrivi le preoccupazioni di stasera. Non devi risolverle adesso: se vuoi, segna solo un piccolo passo per domani.": ["Write down tonight's worries. You don't have to solve them now: if you like, just note one small step for tomorrow.", "Schrijf je zorgen van vanavond op. Je hoeft ze nu niet op te lossen: noteer als je wilt één kleine stap voor morgen."],
   "Mi preoccupa che…": ["I'm worried that…", "Ik maak me zorgen dat…"],
   "Lascia qui": ["Leave it here", "Laat het hier"],
-  "2 · Affermazione": ["2 · Affirmation", "2 · Affirmatie"],
-  "Leggila piano, anche ad alta voce. Ripetila tre volte, respirando.": ["Read it slowly, out loud if you like. Repeat it three times, breathing.", "Lees ze rustig, ook hardop. Herhaal ze drie keer, al ademend."],
   "Precedente": ["Previous", "Vorige"],
   "Successiva": ["Next", "Volgende"],
-  "Elimina la mia": ["Delete mine", "Mijn affirmatie wissen"],
-  "Scrivi la tua affermazione": ["Write your own affirmation", "Schrijf je eigen affirmatie"],
-  "Es. Sono più di questa giornata.": ["E.g. I am more than this day.", "Bv. Ik ben meer dan deze dag."],
   "3 · Cose che mi fanno stare bene": ["3 · Things that do me good", "3 · Wat me deugd doet"],
   "Tre cose belle di oggi": ["Three good things today", "Drie mooie dingen van vandaag"],
   "Anche piccole: un caffè, una telefonata, un raggio di sole.": ["Small ones too: a coffee, a phone call, a ray of sun.", "Ook kleine: een koffie, een telefoontje, een zonnestraal."],
@@ -1123,9 +1133,27 @@ const emoName = k => EMO_NAMES[k] ? L3(EMO_NAMES[k]) : OLD_EMO[k] ? T(OLD_EMO[k]
 const FAMS = ["joy","anger","sad","fear","disgust","surprise"];           // la posizione dà colore (--e0…--e5) e forma
 const emoFam = k => OLD_EMO[k]?.[1] || (FAMS.includes(k.split("/")[0]) ? k.split("/")[0] : null);   // null: emozione personale di una versione precedente
 const emoFace = k => { const f = emoFam(k); return f === "surprise" ? "fear" : f || "calm"; };
-const emoCol = k => { const i = FAMS.indexOf(emoFam(k)); return i < 0 ? "var(--muted)" : `var(--e${i})`; };
-const EMO = FAMS.map(k => ({ k, get n(){ return emoName(k); } }));
-const famsOf = a => new Set(a.map(emoFam).filter(Boolean));
+const famCol = k => { const i = FAMS.indexOf(emoFam(k)); return i < 0 ? "var(--muted)" : `var(--e${i})`; };   // colore nella ruota
+/* Emozioni del diario: S.track, da 1 a 8 [{k, s}]. Sono i pulsanti del diario e le linee del grafico; s dà colore (--e0…--e7) e forma.
+   Ogni emozione segnata conta nella voce più precisa che la contiene: "anger/hurt/devastated" in "anger/hurt" se c'è, altrimenti in "anger". */
+const TRACK_MAX = 8;
+const defTrack = () => FAMS.map((k, s) => ({ k, s }));
+let EMO = [];
+function syncEmo(){ EMO = S.track.map(({ k, s }) => ({ k, s, get n(){ return emoName(k); } })); if (!EMO.some(e => e.k === focusEmo)) focusEmo = null; }
+const isTracked = k => EMO.some(e => e.k === k);
+const trackOf = k => { const f = OLD_EMO[k]?.[1]; return EMO.filter(e => e.k === k || k.startsWith(e.k + "/") || e.k === f).sort((a, b) => b.k.length - a.k.length)[0]; };
+const emoCol = k => { const e = trackOf(k); return e ? `var(--e${e.s})` : "var(--muted)"; };   // colore nel diario e nei grafici
+const tracksOf = a => new Set(a.map(k => trackOf(k)?.k).filter(Boolean));
+function setTrack(from, to){                // from null: aggiunge; to null: toglie
+  const i = S.track.findIndex(e => e.k === from), old = S.track[i];
+  if (!to){ if (i >= 0 && S.track.length > 1) S.track.splice(i, 1); }
+  else if (!isTracked(to) && (old || S.track.length < TRACK_MAX)){
+    const free = n => !S.track.some(e => e !== old && e.s === n), f = FAMS.indexOf(emoFam(to));
+    const e = { k:to, s:[f, old?.s, 6, 7, 0, 1, 2, 3, 4, 5].find(n => n !== undefined && free(n)) };   // il colore della famiglia, se è libero
+    if (old) S.track[i] = e; else S.track.push(e);
+  }
+  save(); syncEmo();
+}
 function toggleMood(k, slot, emo){          // true se ora è segnata
   const a = getDay(k, true).mood[slot], i = a.indexOf(emo);
   if (i >= 0) a.splice(i, 1); else a.push(emo);
@@ -1211,7 +1239,7 @@ const OLD_SEED = [
 const uid = () => Math.random().toString(36).slice(2, 10);
 function fresh(lang){
   return { v:1, lang:lang || DEFAULT_LANG, onb:false, palette:"washi", sound:true, days:{}, lastBreath:"b478", notes:[], plan:[], custom:[], nights:{}, affs:[], goodList:[],
-    emoCustom:[],                          // emozioni personali delle versioni fino alla v23: servono i nomi
+    track:defTrack(), emoCustom:[],                          // emozioni personali delle versioni fino alla v23: servono i nomi
     questions: SEED_Q.map(t => ({ id:uid(), text:t, answers:[] })) };
 }
 /* porta un salvataggio (o un backup) di qualsiasi versione alla forma attuale */
@@ -1222,6 +1250,8 @@ function adopt(raw, lang){
   s.onb = true;                             // chi ha già dei dati non rifà la configurazione iniziale
   for (const k of ["notes","plan","custom","affs","goodList","questions","emoCustom"]) if (!Array.isArray(s[k])) s[k] = [];
   s.nights ||= {}; s.days ||= {};
+  s.track = Array.isArray(s.track) ? s.track.filter((e, i, a) => EMO_NAMES[e?.k] && a.findIndex(x => x.k === e.k) === i).slice(0, TRACK_MAX) : [];
+  if (!s.track.length || new Set(s.track.map(e => e.s)).size < s.track.length) s.track = defTrack();
   s.questions = s.questions.filter(q => !(OLD_SEED.includes(q.text) && !q.answers.length));
   return s;
 }
@@ -2487,7 +2517,7 @@ function render(){
 }
 $("#tabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) tab(b.dataset.tab); });
 function backBar(label, right=""){ return `<div class="back"><button data-back aria-label="${T("Indietro")}">← ${esc(label)}</button>${right}</div>`; }
-document.addEventListener("click", e => { if (e.target.closest("[data-back]")) back(); const m = e.target.closest("[data-edit-day]"); if (m) screen("modifica", { k:m.dataset.editDay }); });
+document.addEventListener("click", e => { if (e.target.closest("[data-back]")) back(); if (e.target.closest("[data-track]")) screen("traccia"); if (e.target.closest("[data-install]")) screen("installa"); });
 
 /* ============ Diario: blocco riutilizzabile ============ */
 const ENOTE_Q = { joy:"che cosa l'ha fatta nascere?", anger:"che cosa l'ha accesa?", sad:"che cosa l'ha portata?", fear:"di che cosa avevi paura?", disgust:"che cosa ti ha dato fastidio?" };
@@ -2505,7 +2535,7 @@ function diaryBlock(k, notes){
   return SLOTS.map(s => `<div class="row">
     <div class="when${now === s.k ? " now" : ""}"><b>${T(s.n)}</b><span>${T(s.h)}</span></div>
     <div style="min-width:0">
-      <div class="emos">${[...EMO, ...d.mood[s.k].filter(e => !FAMS.includes(e)).map(e => ({ k:e, n:emoName(e) }))].map(e => `<button class="emo${d.mood[s.k]?.includes(e.k) ? " on" : ""}" style="--c:${emoCol(e.k)}" data-emo="${e.k}" data-slot="${s.k}" data-day="${k}" aria-pressed="${d.mood[s.k]?.includes(e.k)}"><i></i>${esc(e.n)}</button>`).join("")}<button class="emo wchip" data-ruota="${s.k}" data-day="${k}">${wheelIcon}${T("Trova la parola")}</button></div>
+      <div class="emos">${[...EMO, ...d.mood[s.k].filter(e => !isTracked(e)).map(e => ({ k:e, n:emoName(e) }))].map(e => `<button class="emo${d.mood[s.k]?.includes(e.k) ? " on" : ""}" style="--c:${emoCol(e.k)}" data-emo="${e.k}" data-slot="${s.k}" data-day="${k}" aria-pressed="${d.mood[s.k]?.includes(e.k)}"><i></i>${esc(e.n)}</button>`).join("")}<button class="emo wchip" data-ruota="${s.k}" data-day="${k}">${wheelIcon}${T("Trova la parola")}</button></div>
       <div class="enotes" data-en="${s.k}">${enotesHtml(k, s.k)}</div>
       ${notes && d.notes[s.k]?.trim() ? `<textarea class="note" rows="1" data-note="${s.k}" data-day="${k}" aria-label="${T("Nota del momento")}">${esc(d.notes[s.k])}</textarea>` : ""}
     </div></div>`).join("");
@@ -2540,13 +2570,19 @@ const feedbackCard = () => `<div class="card fb"><b class="serif">${T("Aiutami a
 const installed = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const shareIcon = `<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M9 11V1.5M6 4.5l3-3 3 3M6 7H3.5v9.5h11V7H12"/></svg>`;
-function installCard(hide){
-  const android = `<h3>Android</h3><ol><li>${T("Apri questa pagina con Chrome.")}</li><li>${T("Tocca il menu con i tre puntini, in alto a destra.")} <b aria-hidden="true">⋮</b></li><li>${T("Scegli «Installa app» o «Aggiungi a schermata Home».")}</li></ol>`;
-  const ios = `<h3>iPhone</h3><ol><li>${T("Apri questa pagina con Safari.")}</li><li><strong>${T("Prima tocca il tasto Condividi")} ${shareIcon}</strong> ${T("(il quadrato con la freccia in su). Se non lo vedi, è nel menu con i tre puntini.")}</li><li>${T("Scorri e scegli «Aggiungi alla schermata Home», poi «Aggiungi».")}</li></ol>
-    <p class="muted">${T("Su iPhone l'app installata parte vuota: se hai già scritto qualcosa in Safari, esporta prima un backup dalle impostazioni e importalo nell'app.")}</p>`;
-  return `<details class="card inst"><summary><span><b class="serif">${T("Installa PSYCO sul telefono")}</b><small>${T("Gratis, in tre passi. Funziona anche senza rete.")}</small></span><span class="chev" aria-hidden="true"></span></summary>
-    ${isIOS() ? ios + android : android + ios}${hide ? `<button class="wall" data-hideinst>${T("Nascondi questo consiglio")}</button>` : ""}</details>`;
-}
+let askInstall = null;                       // Chrome su Android: permette di installare con un tocco
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); askInstall = e; });
+const installBtn = () => installed() ? "" : `<button class="btn wide instb" data-install><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5V12M6.5 8.5L10 12l3.5-3.5M3.5 14v3.5h13V14"/></svg>${T("Installa l'app sul telefono")}</button>`;
+VIEWS.installa = app => {
+  const android = `<div class="card inst"><h3>Android</h3><ol><li>${T("Apri questa pagina con Chrome.")}</li><li>${T("Tocca il menu con i tre puntini, in alto a destra.")} <b aria-hidden="true">⋮</b></li><li>${T("Scegli «Installa app» o «Aggiungi a schermata Home».")}</li></ol></div>`;
+  const ios = `<div class="card inst"><h3>iPhone</h3><ol><li>${T("Apri questa pagina con Safari.")}</li><li><strong>${T("Prima tocca il tasto Condividi")} ${shareIcon}</strong> ${T("(il quadrato con la freccia in su). Se non lo vedi, è nel menu con i tre puntini.")}</li><li>${T("Scorri e scegli «Aggiungi alla schermata Home», poi «Aggiungi».")}</li></ol>
+    <p class="muted">${T("Su iPhone l'app installata parte vuota: se hai già scritto qualcosa in Safari, esporta prima un backup dalle impostazioni e importalo nell'app.")}</p></div>`;
+  app.innerHTML = `${backBar(T("Indietro"))}
+    <header class="top"><h1>${T("Installa PSYCO sul telefono")}</h1></header>
+    <p class="muted" style="margin-bottom:16px">${T("Gratis, in tre passi. Funziona anche senza rete.")}</p>
+    <div class="stack">${askInstall ? `<button class="btn wide" id="inow">${T("Installa adesso")}</button>` : ""}${isIOS() ? ios + android : android + ios}${privacyCard()}</div>`;
+  if (askInstall) $("#inow").onclick = async () => { const a = askInstall; askInstall = null; $("#inow").remove(); a.prompt(); try { if ((await a.userChoice).outcome === "accepted") back(); } catch(e){} };
+};
 const privacyCard = () => `<div class="card priv"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2"/></svg>
   <div><b class="serif">${T("Quello che scrivi resta tuo")}</b><p>${T("Diario, note e risposte restano solo nel tuo browser, su questo dispositivo: non vengono inviati né salvati altrove, e nessun altro li riceve.")}</p><small>${T("Se cancelli i dati del browser li perdi: fai un backup ogni tanto, dalle impostazioni. L'app conta solo le visite, in forma anonima.")}</small></div></div>`;
 
@@ -2567,7 +2603,7 @@ VIEWS.oggi = app => {
   const nw = nt ? nt.worries.filter(w => w.t).length : 0;
   const sleepCard = `<h2><span>${T("Prima di dormire")}</span></h2>
     <button class="card prow sleepcard" data-go="sonno"><span class="pico">${moonIcon(36)}</span>
-      <span class="ptxt"><b>${T("Svuota la mente")}</b><small>${nw ? T("Preoccupazioni lasciate stanotte: {0}", nw) : T("Preoccupazioni, un'affermazione, cose belle")}</small></span>
+      <span class="ptxt"><b>${T("Svuota la mente")}</b><small>${nw ? T("Preoccupazioni lasciate stanotte: {0}", nw) : T("Preoccupazioni, auto-affermazione, cose belle")}</small></span>
       <span class="pst">${T("Apri →")}</span></button>`;
   app.innerHTML = `
     <header class="top">
@@ -2575,7 +2611,7 @@ VIEWS.oggi = app => {
       <button class="gear" data-go="impostazioni">${gearIcon}<span>${T("Impostazioni")}</span></button>
     </header>
     <div class="hero" id="hero"></div>
-    ${installed() || S.hideInst ? "" : installCard(true)}
+    ${installBtn()}
     <h2><span>${T("Pratica di oggi")}</span><span class="label">${T("{0} di {1}", nDone, cards.length)}</span></h2>
     <div class="card plist">${cards.map(x => { const dn_ = doneOf(x.id); return `<button class="prow${dn_.length ? " ok" : ""}" ${x.habit ? `data-habit="${x.id}" aria-pressed="${!!dn_.length}"` : `data-play="${x.id}"`}>
       <span class="pico">${exIcon(x)}</span>
@@ -2585,7 +2621,7 @@ VIEWS.oggi = app => {
     ${evening ? sleepCard : ""}
     <h2><span>${T("Diario del mood")}</span><button data-tab2="diario">${T("Calendario →")}</button></h2>
     <div class="card" id="diary">${diaryBlock(k, false)}</div>
-    <button class="btn ghost wide" data-edit-day="${k}" style="margin-top:10px">${T("Modifica o elimina le emozioni")}</button>
+    <button class="btn ghost wide" data-track style="margin-top:10px">${T("Scegli le emozioni del diario")}</button>
     ${dn ? `<h2><span>${T("Da ricordare")}</span><button data-tab2="note">${T("Note →")}</button></h2>
     <button class="card ncard" data-note-id="${dn.id}"><p>${esc(dn.text)}</p>${dn.src ? `<small>— ${esc(dn.src)}${dn.page ? `, p. ${esc(dn.page)}` : ""}</small>` : ""}</button>` : ""}
     ${evening ? "" : sleepCard}
@@ -2600,7 +2636,6 @@ VIEWS.oggi = app => {
   hero();
   bindDiary($("#diary"), hero);
   app.addEventListener("click", e => {
-    if (e.target.closest("[data-hideinst]")){ S.hideInst = true; save(); return app.querySelector(".inst").remove(); }
     const t = e.target.closest("[data-play],[data-go],[data-tab2],[data-note-id],[data-habit]"); if (!t) return;
     if (t.dataset.habit){ toggleHabit(t.dataset.habit); const sy = scrollY; render(); return scrollTo(0, sy); }
     if (t.dataset.noteId) screen("nota", { id:t.dataset.noteId });
@@ -2634,7 +2669,7 @@ VIEWS.pratica = app => {
     <p class="muted" style="margin:6px 0 4px">${st ? `<span class="serif" style="color:var(--accent);font-size:20px">${st}</span> ${st === 1 ? T("giorno di pratica.") : T("giorni di fila di pratica.")}` : T("Inizia oggi: anche tre minuti contano.")}</p>
     <p class="muted" style="margin:0 0 18px">${T("Spunta")} <span class="pick on" style="display:inline-block;vertical-align:-6px;transform:scale(.8)"></span> ${T("le pratiche da fare ogni giorno: compariranno in Oggi.")}${S.plan.length ? ` (${T("{0} scelte", S.plan.length)})` : ""}</p>
     <button class="card prow sleepcard" data-go="sonno" style="margin-bottom:14px"><span class="pico">${moonIcon(36)}</span>
-      <span class="ptxt"><b>${T("Prima di dormire")}</b><small>${T("Svuota la mente, affermazioni, cose belle")}</small></span><span class="pst">${T("Apri →")}</span></button>
+      <span class="ptxt"><b>${T("Prima di dormire")}</b><small>${T("Svuota la mente, auto-affermazione, cose belle")}</small></span><span class="pst">${T("Apri →")}</span></button>
     <div class="card secs">
       ${LIBRARY.map(([k, n, l]) => sec(k, T(n), l)).join("")}
       ${sec("c", T("Le mie pratiche"), mine, T("Ancora nessuna. Crea una respirazione con i tuoi tempi, una meditazione con la tua guida o un'abitudine da spuntare."))}
@@ -2882,10 +2917,12 @@ VIEWS.player = (app, { id }) => {
 
 /* ============ Diario ============ */
 let calMonth = null, weekOff = 0, focusEmo = null;
-const SHAPES = ["circle","square","triangle","diamond","plus","ring"];   // una forma per ogni famiglia, come il colore
+const SHAPES = ["circle","square","triangle","diamond","plus","ring","down","bar"];   // una forma per ogni colore
 function shape(k, x, y, r=4.5, extra=""){
-  const s = SHAPES[FAMS.indexOf(emoFam(k))] || "circle", c = emoCol(k), st = `fill="${c}" stroke="var(--card)" stroke-width="2" paint-order="stroke" ${extra}`;
+  const s = SHAPES[trackOf(k)?.s] || "circle", c = emoCol(k), st = `fill="${c}" stroke="var(--card)" stroke-width="2" paint-order="stroke" ${extra}`;
   if (s === "ring") return `<circle cx="${x}" cy="${y}" r="${r-1}" fill="var(--card)" stroke="${c}" stroke-width="2.2"/>`;
+  if (s === "down") return `<path d="M${x} ${y+r+.5}L${x+r+.5} ${y-r+.5}H${x-r-.5}Z" ${st}/>`;
+  if (s === "bar") return `<rect x="${x-r-.5}" y="${y-r*.5}" width="${2*r+1}" height="${r}" rx="1" ${st}/>`;
   if (s === "circle") return `<circle cx="${x}" cy="${y}" r="${r}" ${st}/>`;
   if (s === "square") return `<rect x="${x-r+.5}" y="${y-r+.5}" width="${2*r-1}" height="${2*r-1}" rx="1" ${st}/>`;
   if (s === "triangle") return `<path d="M${x} ${y-r-.5}L${x+r+.5} ${y+r-.5}H${x-r-.5}Z" ${st}/>`;
@@ -2899,7 +2936,7 @@ function weekData(off){
   return Array.from({ length:7 }, (_, i) => {
     const d = new Date(start); d.setDate(start.getDate() + i);
     const k = dkey(d), day = getDay(k), v = {};
-    EMO.forEach(e => v[e.k] = day ? SLOTS.filter(s => famsOf(day.mood[s.k]).has(e.k)).length : 0);
+    EMO.forEach(e => v[e.k] = day ? SLOTS.filter(s => tracksOf(day.mood[s.k]).has(e.k)).length : 0);
     return { k, d, v, fut:k > tk, done:day?.done.length || 0 };
   });
 }
@@ -2947,7 +2984,7 @@ function donut(counts, size=110){
 }
 function slotCounts(){
   const out = {};
-  SLOTS.forEach(sl => { out[sl.k] = Object.fromEntries(EMO.map(e => [e.k, 0])); W_DATA.forEach(d => { const day = getDay(d.k); if (day) famsOf(day.mood[sl.k]).forEach(f => out[sl.k][f]++); }); });
+  SLOTS.forEach(sl => { out[sl.k] = Object.fromEntries(EMO.map(e => [e.k, 0])); W_DATA.forEach(d => { const day = getDay(d.k); if (day) tracksOf(day.mood[sl.k]).forEach(f => out[sl.k][f]++); }); });
   return out;
 }
 let W_DATA = [];
@@ -2964,7 +3001,7 @@ VIEWS.diario = app => {
   const top = EMO.slice().sort((a, b) => tot[b.k] - tot[a.k])[0];
   const any = Object.values(tot).some(Boolean);
   const wordN = {};                         // le parole più precise della famiglia, e quelle delle versioni precedenti
-  W_DATA.forEach(d => { const day = getDay(d.k); if (day) SLOTS.forEach(s => day.mood[s.k].forEach(e => { if (!FAMS.includes(e)) wordN[e] = (wordN[e] || 0) + 1; })); });
+  W_DATA.forEach(d => { const day = getDay(d.k); if (day) SLOTS.forEach(s => day.mood[s.k].forEach(e => { if (!isTracked(e)) wordN[e] = (wordN[e] || 0) + 1; })); });
   const words = Object.entries(wordN).sort((a, b) => b[1] - a[1]).slice(0, 12);   // le più frequenti
   const pr = W_DATA.filter(d => d.done).length;
   const wl = `${W_DATA[0].d.getDate()} ${W_DATA[0].d.toLocaleDateString(LOC(), { month:"short" })} – ${W_DATA[6].d.getDate()} ${W_DATA[6].d.toLocaleDateString(LOC(), { month:"short" })}`;
@@ -2983,16 +3020,16 @@ VIEWS.diario = app => {
     <header class="top"><div><div class="label">${T("Le tue emozioni")}</div><h1>${T("Diario")}</h1></div></header>
     <div class="card dnow"><div class="label">${T("Adesso")} · ${T(SLOTS.find(x => x.k === slotNow()).n)}</div><b class="serif">${T("Come ti senti?")}</b>
       <p>${nowM.length ? `<span class="muted">${T("Segnate:")}</span> ${nowM.map(x => esc(emoName(x))).join(", ")}` : T("Compila il tuo diario delle emozioni: la ruota ti aiuta a trovare la parola giusta.")}</p>
-      <button class="btn wide" data-emos>${wheelIcon}${nowM.length ? T("Aggiungi un'emozione") : T("Segna le tue emozioni")}</button>
-      <button class="btn ghost wide" data-edit-day="${tk}" style="margin-top:10px">${T("Modifica o elimina")}</button></div>
+      <button class="btn wide" data-emos>${wheelIcon}${nowM.length ? T("Aggiungi un'emozione") : T("Segna le tue emozioni")}</button></div>
     <div class="cal-head"><button data-w="-1" aria-label="${T("Settimana precedente")}">‹</button>
       <div style="text-align:center"><b style="font-size:20px">${weekOff === 0 ? T("Questa settimana") : weekOff === -1 ? T("Settimana scorsa") : T("Settimana")}</b><div class="label" style="letter-spacing:.08em">${wl}</div></div>
       <button data-w="1" aria-label="${T("Settimana successiva")}" ${weekOff === 0 ? "disabled style='opacity:.3'" : ""}>›</button></div>
     <div class="card">
       <p class="serif" style="font-size:19px;line-height:1.45;margin-bottom:4px">${any ? `${T("Più presente:")} <span style="white-space:nowrap">${shapeIcon(top.k)} ${esc(top.n)}</span> ${tot[top.k] === 1 ? T("(1 volta)") : T("({0} volte)", tot[top.k])}` : T("Ancora nessuna emozione segnata in questa settimana.")}</p>
-      <details class="help"><summary>${T("Come leggere il grafico")}</summary><p>${T("Ogni linea è una famiglia di emozioni, con tutte le sue sfumature: il valore dice in quante fasce del giorno (mattina, pomeriggio, sera) l'hai provata, da 0 a 3. Quando due emozioni hanno lo stesso valore le linee scorrono affiancate. Tocca un giorno per i numeri esatti, una voce della legenda per isolarla.")}</p></details>
+      <details class="help"><summary>${T("Come leggere il grafico")}</summary><p>${T("Ogni linea è un'emozione del tuo diario, con le sue sfumature: il valore dice in quante fasce del giorno (mattina, pomeriggio, sera) l'hai provata, da 0 a 3. Quando due emozioni hanno lo stesso valore le linee scorrono affiancate. Tocca un giorno per i numeri esatti, una voce della legenda per isolarla.")}</p></details>
       <div class="legend" id="legend">${EMO.map(e => `<button class="lg${focusEmo === e.k ? " on" : ""}${focusEmo && focusEmo !== e.k ? " off" : ""}" data-f="${e.k}">${shapeIcon(e.k)}${esc(e.n)}</button>`).join("")}</div>
       <div class="chart" id="chart">${lineChart(330)}<div class="tip" id="tip" hidden></div></div>
+      <button class="btn ghost wide" data-track style="margin-top:14px">${T("Modifica le emozioni del grafico")}</button>
     </div>
     <h2><span>${T("Per emozione")}</span><span class="label">${T("Giorni di pratica: {0}", pr)}</span></h2>
     <div class="card sm">${EMO.map(e => `<div class="smr${focusEmo && focusEmo !== e.k ? " off" : ""}" style="--c:${emoCol(e.k)}">
@@ -3054,7 +3091,6 @@ VIEWS.giorno = (app, { k }) => {
     <header class="top"><div><div class="label">${fmtDate(k, { weekday:"long", year:"numeric" })}</div><h1>${fmtDate(k, { day:"numeric", month:"long" })}</h1></div></header>
     <div class="hero" id="hero"></div>
     <div class="card" id="diary">${diaryBlock(k, true)}</div>
-    <button class="btn ghost wide" data-edit-day="${k}" style="margin-top:10px">${T("Modifica o elimina le emozioni")}</button>
     <h2><span>${T("Pratica")}</span></h2>
     <div class="card">${done.length ? `<div class="list">${done.map(x => `<div class="item"><div class="t"><b>${esc(T(exById(x.id)?.name || x.id))}</b><small>${T("alle {0}", x.t)}${x.s ? ` · ${mmss(x.s)}` : ""}</small></div></div>`).join("")}</div>` : `<p class="muted">${T("Nessuna pratica registrata.")}</p>`}</div>`;
   const hero = () => { const md = moodOf(k); $("#hero").innerHTML = `${mascot(md, 64)}<p>${md === "calm" ? T("Com'è andata?") : esc(emoName(md))}<small>${k === today() ? T("Oggi") : T("Puoi ancora aggiungere o correggere.")}</small></p>`; };
@@ -3064,46 +3100,31 @@ VIEWS.giorno = (app, { k }) => {
 
 /* ============ Ruota delle emozioni ============ */
 const wheelIcon = `<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="9" cy="9" r="7.5"/><circle cx="9" cy="9" r="3"/><path d="M9 1.5V6M9 12v4.5M1.5 9H6M12 9h4.5"/></svg>`;
-/* toglie un'emozione con la sua nota, o la cambia con un'altra (la nota passa alla nuova) */
-function swapMood(k, slot, from, to){
-  const d = getDay(k, true), a = d.mood[slot], i = a.indexOf(from), n = d.enotes[slot] ||= {};
-  if (i < 0 || from === to) return;
-  const note = n[from]; delete n[from];
-  if (!to || a.includes(to)) a.splice(i, 1); else a[i] = to;
-  if (to && note) n[to] = n[to] ? n[to] + "\n" + note : note;
-  save();
-}
-VIEWS.modifica = (app, args) => {
+/* quali emozioni seguire nel diario e nel grafico */
+VIEWS.traccia = app => {
   let undo = null;
   const draw = () => {
-    const k = args.k, d = getDay(k), last = k >= today();
-    const row = (s, e) => { const f = emoFam(e), note = d.enotes[s.k]?.[e];
-      return `<div class="mrow" style="--c:${emoCol(e)}"><div class="mname"><i aria-hidden="true"></i><div><b>${esc(emoName(e))}</b>${f && f !== e ? `<small>${esc(emoName(f))}</small>` : ""}${note ? `<p>${esc(note)}</p>` : ""}</div></div>
-        <div class="mact"><button class="btn ghost" data-chg="${esc(e)}" data-s="${s.k}" aria-label="${T("Cambia")} ${esc(emoName(e))}">${T("Cambia")}</button><button class="btn ghost mdel" data-del="${esc(e)}" data-s="${s.k}" aria-label="${T("Elimina")} ${esc(emoName(e))}">${T("Elimina")}</button></div></div>`; };
+    const one = EMO.length === 1, full = EMO.length >= TRACK_MAX;
     app.innerHTML = `${backBar(T("Indietro"))}
-      <header class="top"><h1>${T("Modifica le emozioni")}</h1></header>
-      <div class="cal-head"><button data-d="-1" aria-label="${T("Giorno precedente")}">‹</button><b>${k === today() ? T("Oggi") + ", " : ""}${fmtDate(k, { weekday:k === today() ? undefined : "long", day:"numeric", month:"long" })}</b><button data-d="1" aria-label="${T("Giorno successivo")}" ${last ? "disabled style='opacity:.3'" : ""}>›</button></div>
-      ${SLOTS.map(s => { const a = d?.mood[s.k] || []; return `<section class="card mslot"><div class="when"><b>${T(s.n)}</b><span>${T(s.h)}</span></div>
-        ${a.length ? a.map(e => row(s, e)).join("") : `<p class="muted mnone">${T("Nessuna emozione segnata.")}</p>`}
-        <button class="btn quiet madd" data-add="${s.k}">+ ${T("Aggiungi un'emozione")}</button></section>`; }).join("")}
-      <div class="wbar"><div class="wsum" role="status">${undo ? T("Eliminata: {0}", esc(emoName(undo.e))) : ""}</div>${undo ? `<button class="btn ghost" data-undo>${T("Annulla")}</button>` : ""}<button class="btn" data-back>${T("Fatto")}</button></div>`;
+      <header class="top"><div><div class="label">${T("{0} di {1}", EMO.length, TRACK_MAX)}</div><h1>${T("Emozioni del diario")}</h1></div></header>
+      <p class="muted">${T("Sono i pulsanti che trovi ogni giorno e le linee del grafico. Puoi seguirne da 1 a 8, scelte dalla ruota.")}</p>
+      <div class="card tlist">${EMO.map(({ k, n }) => { const f = k.split("/")[0]; return `<div class="mrow"><div class="mname">${shapeIcon(k, 20)}<div><b>${esc(n)}</b><small>${f === k ? T("Famiglia, con tutte le sue sfumature") : esc(emoName(f))}</small></div></div>
+        <div class="mact"><button class="btn ghost" data-chg="${k}" aria-label="${T("Cambia")} ${esc(n)}">${T("Cambia")}</button><button class="btn ghost mdel" data-del="${k}" aria-label="${T("Elimina")} ${esc(n)}" ${one ? "disabled style='opacity:.4'" : ""}>${T("Elimina")}</button></div></div>`; }).join("")}</div>
+      <button class="btn wide" data-add ${full ? "disabled style='opacity:.4'" : ""}>+ ${T("Aggiungi un'emozione")}</button>
+      ${full ? `<p class="muted" style="font-size:15px;margin-top:8px">${T("Hai raggiunto il massimo: eliminane una per fare posto.")}</p>` : ""}
+      <p class="muted" style="font-size:15px;margin-top:14px">${T("I giorni già segnati non si perdono. Ogni sfumatura conta nella voce più precisa: se segui sia Rabbia sia Ferito, Ferito ha la sua linea.")}</p>
+      <button class="btn quiet wide" data-reset>${T("Torna alle sei famiglie")}</button>
+      <div class="wbar"><div class="wsum" role="status">${undo ? T("Eliminata: {0}", esc(emoName(undo.k))) : ""}</div>${undo ? `<button class="btn ghost" data-undo>${T("Annulla")}</button>` : ""}<button class="btn" data-back>${T("Fatto")}</button></div>`;
   };
   draw();
   app.addEventListener("click", e => {
-    const t = e.target.closest("[data-d],[data-chg],[data-del],[data-add],[data-undo]"); if (!t) return;
-    const k = args.k, slot = t.dataset.s;
-    if (t.dataset.d){ const x = fromKey(k); x.setDate(x.getDate() + +t.dataset.d); args.k = dkey(x); undo = null; draw(); }
-    else if (t.dataset.chg) screen("ruota", { k, slot, swap:t.dataset.chg });
-    else if (t.dataset.add) screen("ruota", { k, slot:t.dataset.add });
-    else if (t.dataset.del){
-      const d = getDay(k), em = t.dataset.del;
-      undo = { e:em, slot, i:d.mood[slot].indexOf(em), note:d.enotes[slot]?.[em] };
-      swapMood(k, slot, em); draw();
-    } else {
-      const d = getDay(k); d.mood[undo.slot].splice(undo.i, 0, undo.e);
-      if (undo.note) (d.enotes[undo.slot] ||= {})[undo.e] = undo.note;
-      undo = null; save(); draw();
-    }
+    const t = e.target.closest("[data-chg],[data-del],[data-add],[data-undo],[data-reset]"); if (!t) return;
+    if (t.dataset.chg) return screen("ruota", { pick:t.dataset.chg });
+    if (t.hasAttribute("data-add")) return screen("ruota", { pick:"+" });
+    if (t.dataset.del){ undo = { k:t.dataset.del, old:S.track.slice() }; setTrack(undo.k, null); }
+    else if (t.hasAttribute("data-undo")){ S.track = undo.old; undo = null; save(); syncEmo(); }
+    else { if (!confirm(T("Tornare alle sei famiglie della ruota?"))) return; S.track = defTrack(); undo = null; save(); syncEmo(); }
+    draw();
   });
 };
 const txtW = (() => { let c; return (s, px) => { c ||= document.createElement("canvas").getContext("2d"); c.font = `500 ${px}px "Zen Kaku Gothic New",system-ui,sans-serif`; return c.measureText(s).width; }; })();
@@ -3121,7 +3142,7 @@ function wSeg({ r0, r1, a0, a1, name, fam, key, tint, max, arc, sel, on }){
     const from = r0 || 22, px = fitPx(name, r1 - from - (max > 12 ? 14 : 8), max), flip = Math.cos(mid) < -.01;
     label = `<text font-size="${px}" text-anchor="middle" dominant-baseline="central" transform="translate(${wpt((from + r1) / 2, mid)}) rotate(${(mid * 180 / Math.PI + (flip ? 180 : 0)).toFixed(1)})">${esc(name)}</text>`;
   }
-  return `<g data-w="${key}" class="wseg${sel ? " sel" : ""}${on ? " on" : ""}"><path d="${d}" style="fill:color-mix(in srgb,${emoCol(fam)} ${on ? Math.max(tint, 52) : tint}%,var(--card))"/>${label}</g>`;
+  return `<g data-w="${key}" class="wseg${sel ? " sel" : ""}${on ? " on" : ""}"><path d="${d}" style="fill:color-mix(in srgb,${famCol(fam)} ${on ? Math.max(tint, 52) : tint}%,var(--card))"/>${label}</g>`;
 }
 /* senza famiglia: la ruota intera. Con una famiglia: solo i suoi spicchi, allargati a tutto il cerchio per poterli leggere */
 function wheelSvg(fam, sec, marks=[]){
@@ -3150,50 +3171,50 @@ function wheelSvg(fam, sec, marks=[]){
       t.forEach(([tk, tn], j) => b.push(wSeg({ r0:104, r1:179, a0:s + j * u / 2, a1:s + (j + 1) * u / 2, name:L3(tn), fam, key:`${k}/${tk}`, tint:16, max:13.5, on:has(`${k}/${tk}`) })));
     });
     const px = fitPx(L3(name), 66, 14);
-    out = b.join("") + a.join("") + `<g data-w="${fam}" class="wseg${has(fam) ? " on" : ""}"><circle cx="${WR}" cy="${WR}" r="40" style="fill:color-mix(in srgb,${emoCol(fam)} 46%,var(--card))"/><text x="${WR}" y="${WR}" text-anchor="middle" dominant-baseline="central" font-size="${px}" style="font-weight:600">${esc(L3(name))}</text></g>`;
+    out = b.join("") + a.join("") + `<g data-w="${fam}" class="wseg${has(fam) ? " on" : ""}"><circle cx="${WR}" cy="${WR}" r="40" style="fill:color-mix(in srgb,${famCol(fam)} 46%,var(--card))"/><text x="${WR}" y="${WR}" text-anchor="middle" dominant-baseline="central" font-size="${px}" style="font-weight:600">${esc(L3(name))}</text></g>`;
   }
   return `<svg class="wheel" viewBox="0 0 ${2 * WR} ${2 * WR}" aria-hidden="true">${out}</svg>`;   // gli stessi comandi sono nei pulsanti sotto
 }
 VIEWS.ruota = (app, args) => {
-  const { k, slot, fam, swap } = args, F = WHEEL.find(w => w[0] === fam);
-  const marks = () => getDay(k)?.mood[slot] || [];
-  const mark = (key, name) => { const on = marks().includes(key); return `<button class="wopt${on ? " on" : ""}" style="--c:${emoCol(key)}" data-mark="${esc(key)}" aria-pressed="${on}"><i aria-hidden="true"></i><b>${esc(name)}</b><span>${on ? T("Segnata") : swap ? T("Scegli") : T("Segna")}</span></button>`; };
+  const { k, slot, fam, pick } = args, F = WHEEL.find(w => w[0] === fam);
+  const marks = () => pick ? EMO.map(e => e.k) : getDay(k)?.mood[slot] || [];   // pick: si sceglie un'emozione da seguire, non come ci si sente
+  const mark = (key, name) => { const on = marks().includes(key); return `<button class="wopt${on ? " on" : ""}" style="--c:${famCol(key)}" data-mark="${esc(key)}" aria-pressed="${on}"${pick && on ? " disabled" : ""}><i aria-hidden="true"></i><b>${esc(name)}</b><span>${pick ? on ? T("Già nel diario") : T("Scegli") : on ? T("Segnata") : T("Segna")}</span></button>`; };
   const close = () => { let n = 0; while (stack[stack.length - 1 - n]?.n === "ruota") n++; history.go(-n); };
-  const when = swap ? T("Al posto di: {0}", esc(emoName(swap))) : `${T(SLOTS.find(s => s.k === slot).n)} · ${fmtDate(k, { day:"numeric", month:"long" })}`;
+  const when = pick ? pick === "+" ? T("Nuova emozione del diario") : T("Al posto di: {0}", esc(emoName(pick))) : `${T(SLOTS.find(s => s.k === slot).n)} · ${fmtDate(k, { day:"numeric", month:"long" })}`;
   app.innerHTML = F ? `${backBar(T("Tutta la ruota"))}
     <header class="top"><div><div class="label">${when}</div><h1>${esc(L3(F[1]))}</h1></div>${mascot(fam, 56)}</header>
-    <p class="muted">${T("Tocca la parola che ti somiglia di più.")}</p>
+    <p class="muted">${pick ? T("Tocca una parola, poi «Scegli».") : T("Tocca la parola che ti somiglia di più.")}</p>
     <div id="wheel"></div><div id="wp"></div><div class="wbar" id="wb"></div>`
   : `${backBar(T("Indietro"))}
-    <header class="top"><div><div class="label">${when}</div><h1>${T("Come mi sento?")}</h1></div>${mascot("calm", 56)}</header>
-    <p class="muted">${T("Non serve saperlo già. Tocca uno spicchio per ingrandirlo, oppure parti da ciò che senti nel corpo.")}</p>
+    <header class="top"><div><div class="label">${when}</div><h1>${pick ? T("Scegli un'emozione") : T("Come mi sento?")}</h1></div>${mascot("calm", 56)}</header>
+    <p class="muted">${pick ? T("Tocca uno spicchio per ingrandirlo, oppure parti da una famiglia.") : T("Non serve saperlo già. Tocca uno spicchio per ingrandirlo, oppure parti da ciò che senti nel corpo.")}</p>
     <div id="wheel"></div>
-    <h2><span>${T("Che cosa noti nel corpo?")}</span></h2>
-    <div class="card plist">${WHEEL.map(([f, n, b]) => `<button class="prow" data-w="${f}"><span class="wdot" style="--c:${emoCol(f)}"></span><span class="ptxt"><span>${esc(L3(b))}</span><small>${T("Forse: {0}", esc(L3(n)))}</small></span><span class="arrow" aria-hidden="true">→</span></button>`).join("")}</div>
-    <p class="muted" style="font-size:15px;margin-top:12px">${T("Va bene anche non trovare la parola: puoi fermarti a una famiglia, o tornare più tardi.")}</p>
+    <h2><span>${pick ? T("Le sei famiglie") : T("Che cosa noti nel corpo?")}</span></h2>
+    <div class="card plist">${WHEEL.map(([f, n, b]) => `<button class="prow" data-w="${f}"><span class="wdot" style="--c:${famCol(f)}"></span><span class="ptxt">${pick ? `<b>${esc(L3(n))}</b><small>${esc(L3(b))}</small>` : `<span>${esc(L3(b))}</span><small>${T("Forse: {0}", esc(L3(n)))}</small>`}</span><span class="arrow" aria-hidden="true">→</span></button>`).join("")}</div>
+    <p class="muted" style="font-size:15px;margin-top:12px">${pick ? "" : T("Va bene anche non trovare la parola: puoi fermarti a una famiglia, o tornare più tardi.")}</p>
     <div class="wbar" id="wb"></div>`;
   const draw = () => {
     $("#wheel").innerHTML = wheelSvg(fam, args.sec, marks());
     if (F){
       const s = F[3].find(x => x[0] === args.sec);
-      $("#wp").innerHTML = s ? `<div class="card wsel" style="--c:${emoCol(fam)}"><b class="serif">${esc(L3(s[1]))}</b><p>${esc(L3(s[2]))}</p>
-          <div class="wask">${T("Quale parola ti somiglia di più?")} ${swap ? "" : `<span class="muted">${T("Puoi segnarne più di una.")}</span>`}</div>
+      $("#wp").innerHTML = s ? `<div class="card wsel" style="--c:${famCol(fam)}"><b class="serif">${esc(L3(s[1]))}</b><p>${esc(L3(s[2]))}</p>
+          <div class="wask">${pick ? T("Quale vuoi seguire nel diario?") : T("Quale parola ti somiglia di più?")} ${pick ? "" : `<span class="muted">${T("Puoi segnarne più di una.")}</span>`}</div>
           <div class="wopts">${mark(`${fam}/${s[0]}`, L3(s[1]))}${s[3].map(t => mark(`${fam}/${s[0]}/${t[0]}`, L3(t[1]))).join("")}</div>
           <button class="wall" data-all>${T("Vedi tutte le parole")}</button></div>`
         : `<div class="card plist" style="margin-top:14px">${F[3].map(x => `<button class="prow" data-w="${fam}/${x[0]}"><span class="ptxt"><b>${esc(L3(x[1]))}</b><small>${esc(L3(x[2]))}</small></span><span class="arrow" aria-hidden="true">→</span></button>`).join("")}</div>`;
-      $("#wp").innerHTML += `<div class="wfam"><span class="muted">${T("Non trovi la parola giusta? Basta la famiglia:")}</span>${mark(fam, L3(F[1]))}</div>`;
+      $("#wp").innerHTML += `<div class="wfam"><span class="muted">${pick ? T("Oppure tutta la famiglia:") : T("Non trovi la parola giusta? Basta la famiglia:")}</span>${mark(fam, L3(F[1]))}</div>`;
     }
     const m = marks();
-    $("#wb").innerHTML = swap ? `<div class="wsum">${T("Scegli la nuova emozione. La nota resta.")}</div><button class="btn ghost" data-done>${T("Lascia così")}</button>` : `<div class="wsum"><small aria-live="polite">${m.length ? T("Hai segnato ({0})", m.length) : T("Ancora niente di segnato")}</small>${m.length ? `<div class="wtags">${m.map(x => `<button style="--c:${emoCol(x)}" data-mark="${esc(x)}" aria-label="${T("Togli")} ${esc(emoName(x))}">${esc(emoName(x))}<span aria-hidden="true">×</span></button>`).join("")}</div>` : ""}</div><button class="btn" data-done>${m.length ? T("Fatto") : T("Chiudi")}</button>`;
+    $("#wb").innerHTML = pick ? `<div class="wsum"></div><button class="btn ghost" data-done>${T("Lascia così")}</button>` : `<div class="wsum"><small aria-live="polite">${m.length ? T("Hai segnato ({0})", m.length) : T("Ancora niente di segnato")}</small>${m.length ? `<div class="wtags">${m.map(x => `<button style="--c:${famCol(x)}" data-mark="${esc(x)}" aria-label="${T("Togli")} ${esc(emoName(x))}">${esc(emoName(x))}<span aria-hidden="true">×</span></button>`).join("")}</div>` : ""}</div><button class="btn" data-done>${m.length ? T("Fatto") : T("Chiudi")}</button>`;
   };
   draw();
   app.addEventListener("click", e => {
     const t = e.target.closest("[data-w],[data-mark],[data-all],[data-done]"); if (!t) return;
     if (t.hasAttribute("data-done")) return close();
     if (t.hasAttribute("data-all")){ args.sec = null; return draw(); }
-    if (t.dataset.mark){ const m = t.dataset.mark; if (swap){ swapMood(k, slot, swap, m); return close(); } toggleMood(k, slot, m); draw(); return app.querySelector(`[data-mark="${m}"]`)?.focus({ preventScroll:true }); }
+    if (t.dataset.mark){ const m = t.dataset.mark; if (pick){ setTrack(pick === "+" ? null : pick, m); return close(); } toggleMood(k, slot, m); draw(); return app.querySelector(`[data-mark="${m}"]`)?.focus({ preventScroll:true }); }
     const [f, s] = t.dataset.w.split("/");
-    if (!fam) return screen("ruota", { k, slot, swap, fam:f, sec:s });
+    if (!fam) return screen("ruota", { k, slot, pick, fam:f, sec:s });
     if (!s) return back();                  // il centro riporta alla ruota intera
     args.sec = s; draw(); $("#wp").scrollIntoView({ block:"nearest" });
   });
@@ -3254,19 +3275,20 @@ VIEWS.quesito = (app, { id }) => {
 
 /* ============ Prima di dormire ============ */
 const NIGHT = { "--bg":"#E4ECF7","--card":"#F5F9FE","--ink":"#1D2A49","--muted":"#48577B","--line":"#BFCDE4","--accent":"#855A08","--deep":"#2F4678","--on-deep":"#FFF4D6" };   // "Alba": azzurro chiaro e oro
-const AFFS = [
-  "Ho fatto quello che potevo, oggi.",
-  "Non devo risolvere tutto stanotte.",
-  "Posso lasciare qui i pensieri: domani li ritrovo.",
-  "Merito riposo, anche se non ho finito tutto.",
-  "I miei pensieri non sono fatti.",
-  "In questo momento sono al sicuro.",
-  "Va bene sentire ciò che sento.",
-  "Posso essere gentile con me, anche stasera.",
-  "Il mio valore non dipende da quanto ho fatto.",
-  "Respiro, e il corpo si ammorbidisce.",
-  "Ci sono persone che mi vogliono bene.",
-  "Domani è un giorno nuovo, e lo affronterò un passo alla volta."
+/* auto-affermazione: domande sì/no su ciò che si è già stati capaci di fare; con un sì, lo si racconta. La chiave è salvata in S.nights[notte].self */
+const SELF = [
+  ["forgive", "Hai mai lasciato andare un torto che ti aveva ferito?"],
+  ["listen", "Ti è mai capitato di fermarti a capire come stava un'altra persona?"],
+  ["give", "Hai mai dato qualcosa di tuo a chi ne aveva più bisogno?"],
+  ["cheer", "Hai mai strappato una risata a qualcuno in una giornata storta?"],
+  ["support", "Hai mai fatto il tifo per un amico che ci stava provando?"],
+  ["sorry", "Hai mai chiesto scusa, anche se ti costava?"],
+  ["promise", "Hai mai mantenuto una promessa quando sarebbe stato più facile non farlo?"],
+  ["truth", "Hai mai detto una verità difficile con delicatezza?"],
+  ["defend", "Hai mai preso le difese di qualcuno?"],
+  ["again", "Hai mai ricominciato dopo che qualcosa era andato male?"],
+  ["care", "Hai mai avuto cura di una persona, un animale o una pianta?"],
+  ["help", "Hai mai aiutato qualcuno senza dirlo a nessuno?"]
 ];
 const moonIcon = (sz = 36) => `<svg width="${sz}" height="${sz}" viewBox="0 0 36 36" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 25.5A11 11 0 0 1 14.5 7a11 11 0 1 0 13.6 15.2A11 11 0 0 1 24 25.5z"/><path d="M26 7v4M24 9h4M29.5 14.5v2M28.5 15.5h2"/></svg>`;
 const nightKey = () => { const d = new Date(); if (d.getHours() < 5) d.setDate(d.getDate() - 1); return dkey(d); };
@@ -3276,8 +3298,9 @@ function getNight(k, create){
   if (n){ n.worries ||= []; n.good ||= ["","",""]; }
   return n;
 }
-const nightHasData = n => n && (n.worries.some(w => w.t) || n.good.some(Boolean));
-let affI = null;
+const selfYes = n => SELF.filter(([q]) => n?.self?.[q]?.a === "y" && n.self[q].t?.trim()).map(([q, text]) => ({ q:text, t:n.self[q].t.trim() }));
+const nightHasData = n => n && ((n.worries || []).some(w => w.t) || (n.good || []).some(Boolean) || selfYes(n).length);
+let selfI = null;
 VIEWS.sonno = app => {
   // colori propri solo in questa schermata
   Object.entries(NIGHT).forEach(([k, v]) => document.documentElement.style.setProperty(k, v));
@@ -3286,9 +3309,7 @@ VIEWS.sonno = app => {
   document.body.classList.add("night");
   cleanup = () => { document.body.classList.remove("night"); applyPalette(); };
   const k = nightKey(), n = getNight(k) || { worries:[], good:["","",""] };
-  const all = [...AFFS.map(a => T(a)), ...S.affs];
-  if (affI === null) affI = dayOfYear() % all.length;
-  affI = ((affI % all.length) + all.length) % all.length;
+  if (selfI === null) selfI = dayOfYear() % SELF.length;   // ogni sera si parte da una domanda diversa
   const past = Object.keys(S.nights).filter(x => x !== k && nightHasData(S.nights[x])).sort().reverse().slice(0, 14);
   app.innerHTML = `${stack.length > 2 ? backBar(T("Indietro")) : ""}
     <header class="top"><div><div class="label">${T("Stanotte")} · ${fmtDate(k, { weekday:"long", day:"numeric", month:"long" })}</div><h1>${T("Prima di dormire")}</h1></div></header>
@@ -3302,18 +3323,11 @@ VIEWS.sonno = app => {
       <button class="btn" id="wbtn">${T("Lascia qui")}</button></div>
     </div>
 
-    <h2><span>${T("2 · Affermazione")}</span><span class="label">${T("{0} di {1}", affI + 1, all.length)}</span></h2>
+    <h2><span>${T("2 · Auto-affermazione")}</span><span class="label" id="selfn"></span></h2>
     <div class="card aff">
-      <p class="afftext">${esc(all[affI])}</p>
-      <p class="muted" style="font-size:14px">${T("Leggila piano, anche ad alta voce. Ripetila tre volte, respirando.")}</p>
-      <div class="affnav">
-        <button data-aff="-1" aria-label="${T("Precedente")}">‹</button>
-        ${affI >= AFFS.length ? `<button class="btn quiet" data-affdel style="font-size:14px">${T("Elimina la mia")}</button>` : `<span></span>`}
-        <button data-aff="1" aria-label="${T("Successiva")}">›</button>
-      </div>
-      <details class="help add"><summary>${T("Scrivi la tua affermazione")}</summary>
-        <div class="stack" style="margin-top:6px"><input class="input" id="affnew" placeholder="${T("Es. Sono più di questa giornata.")}" style="font-size:16px"><button class="btn ghost" id="affadd">${T("Aggiungi")}</button></div>
-      </details>
+      <p class="muted" style="font-size:15px">${T("Rispondi con un sì o un no. Se è sì, racconta: ti ricorda chi sei, oltre alla giornata di oggi.")}</p>
+      <div id="selfq"></div><div id="selfl"></div>
+      ${S.affs.length ? `<details class="help"><summary>${T("Le mie frasi")}</summary><div class="glist">${S.affs.map((a, i) => `<span class="gitem">${esc(a)}<button data-affdel="${i}" aria-label="${T("Togli")} ${esc(a)}">×</button></span>`).join("")}</div></details>` : ""}
     </div>
 
     <h2><span>${T("3 · Cose che mi fanno stare bene")}</span></h2>
@@ -3338,6 +3352,7 @@ VIEWS.sonno = app => {
     ${past.length ? `<h2><span>${T("Notti passate")}</span></h2><div class="card">${past.map(x => { const p = S.nights[x];
       return `<details class="nightlog"><summary><b class="serif">${fmtDate(x, { weekday:"short", day:"numeric", month:"long" })}</b><small>${T("Preoccupazioni: {0} · Cose belle: {1}", p.worries.filter(w => w.t).length, p.good.filter(Boolean).length)}</small></summary>
         ${p.worries.filter(w => w.t).map(w => `<p>· ${esc(w.t)}${w.step ? `<br><small>${T("Domani: {0}", esc(w.step))}</small>` : ""}</p>`).join("")}
+        ${selfYes(p).map(y => `<p><small>${T(y.q)}</small><br>${esc(y.t)}</p>`).join("")}
         ${p.good.filter(Boolean).map(g => `<p>✦ ${esc(g)}</p>`).join("")}</details>`; }).join("")}</div>` : ""}
     <p class="muted" style="text-align:center;font-size:14px;margin-top:28px">${T("Buonanotte.")}</p>`;
 
@@ -3348,8 +3363,23 @@ VIEWS.sonno = app => {
       <input data-wstep="${i}" value="${esc(w.step || "")}" placeholder="${T("Domani posso… (facoltativo)")}"></div>`).join("");
   };
   drawW();
+  const drawS = () => {
+    const [q, text] = SELF[selfI], r = getNight(k)?.self?.[q], yes = r?.a === "y";
+    $("#selfn").textContent = T("{0} di {1}", selfI + 1, SELF.length);
+    $("#selfq").innerHTML = `<p class="afftext" id="selft">${T(text)}</p>
+      <div class="yn" role="group" aria-labelledby="selft">${[["y","Sì"],["n","No"]].map(([v, l]) => `<button data-self="${v}" class="${r?.a === v ? "on" : ""}" aria-pressed="${r?.a === v}">${T(l)}</button>`).join("")}</div>
+      ${yes ? `<textarea class="input" id="selfa" rows="3" aria-label="${T("Racconta")}" placeholder="${T("Quando è successo? Che cosa dice di te?")}">${esc(r.t || "")}</textarea>` : r ? `<p class="muted" style="font-size:15px">${T("Va bene così. Prova con un'altra domanda.")}</p>` : ""}
+      <div class="affnav"><button data-aff="-1" aria-label="${T("Precedente")}">‹</button><button data-aff="1" aria-label="${T("Successiva")}">›</button></div>`;
+    const a = $("#selfa"); if (a) grow(a);
+  };
+  const drawL = () => {                     // tutti i sì raccontati, da rileggere
+    const l = Object.keys(S.nights).sort().reverse().flatMap(x => selfYes(S.nights[x]).map(y => ({ ...y, d:x }))), open = $("#selfl details")?.open;
+    $("#selfl").innerHTML = l.length ? `<details class="help"${open ? " open" : ""}><summary>${T("Rileggi i tuoi sì ({0})", l.length)}</summary>${l.slice(0, 40).map(y => `<div class="past" style="text-align:left"><div class="label">${fmtDate(y.d, { day:"numeric", month:"long" })}</div><small class="muted">${T(y.q)}</small><p>${esc(y.t)}</p></div>`).join("")}</details>` : "";
+  };
+  drawS(); drawL();
   app.addEventListener("input", e => {
     const t = e.target;
+    if (t.id === "selfa"){ getNight(k, true).self[SELF[selfI][0]].t = t.value; save(); grow(t); drawL(); }
     if (t.dataset.wstep !== undefined){ getNight(k, true).worries[+t.dataset.wstep].step = t.value; save(); }
     if (t.dataset.good !== undefined){ getNight(k, true).good[+t.dataset.good] = t.value; save(); }
   });
@@ -3358,9 +3388,13 @@ VIEWS.sonno = app => {
     const sy = scrollY;
     if (b.id === "wbtn"){ const v = $("#wnew").value.trim(); if (!v) return $("#wnew").focus(); getNight(k, true).worries.push({ t:v, step:"" }); save(); $("#wnew").value = ""; drawW(); }
     else if (b.dataset.wdel !== undefined){ getNight(k, true).worries.splice(+b.dataset.wdel, 1); save(); drawW(); }
-    else if (b.dataset.aff){ affI += +b.dataset.aff; render(); scrollTo(0, sy); }
-    else if (b.id === "affadd"){ const v = $("#affnew").value.trim(); if (!v) return $("#affnew").focus(); S.affs.push(v); affI = AFFS.length + S.affs.length - 1; save(); render(); scrollTo(0, sy); }
-    else if (b.hasAttribute("data-affdel")){ S.affs.splice(affI - AFFS.length, 1); affI = 0; save(); render(); scrollTo(0, sy); }
+    else if (b.dataset.aff){ selfI = (selfI + +b.dataset.aff + SELF.length) % SELF.length; drawS(); }
+    else if (b.dataset.self){                // secondo tocco: toglie la risposta; il racconto resta se si passa da sì a no e si torna
+      const o = getNight(k, true).self ||= {}, q = SELF[selfI][0], v = b.dataset.self;
+      if (o[q]?.a === v && !o[q].t) delete o[q]; else o[q] = { ...o[q], a:v };
+      save(); drawS(); drawL(); if (o[q]?.a === "y") $("#selfa").focus({ preventScroll:true });
+    }
+    else if (b.dataset.affdel !== undefined){ S.affs.splice(+b.dataset.affdel, 1); save(); render(); scrollTo(0, sy); }
     else if (b.id === "gadd"){ const v = $("#gnew").value.trim(); if (!v) return $("#gnew").focus(); S.goodList.push(v); save(); render(); scrollTo(0, sy); }
     else if (b.dataset.gdel !== undefined){ S.goodList.splice(+b.dataset.gdel, 1); save(); render(); scrollTo(0, sy); }
     else if (b.id === "gpick"){ const g = S.goodList[Math.floor(Math.random() * S.goodList.length)]; $("#gshow").innerHTML = `${esc(g)}<small>${T("Chiudi gli occhi e restaci qualche respiro: dove sei, chi c'è, che cosa senti.")}</small>`; }
@@ -3488,6 +3522,7 @@ VIEWS.impostazioni = app => {
     <h2><span>${T("Lingua")}</span></h2>${langSeg()}
     <h2><span>${T("Personalizza")}</span></h2>
     <div class="card plist">
+      <button class="prow" data-open="traccia"><span class="ptxt"><b>${T("Emozioni del diario")}</b><small>${T("Quali seguire ogni giorno e nel grafico")}</small></span><span class="pst">${S.track.length}</span></button>
       <button class="prow" data-open="scegli"><span class="ptxt"><b>${T("Le tue pratiche")}</b><small>${T("Scegli che cosa fare ogni giorno")}</small></span><span class="pst">${S.plan.length}</span></button>
     </div>
     <h2><span>${T("Palette")}</span></h2>
@@ -3503,7 +3538,7 @@ VIEWS.impostazioni = app => {
       <label class="btn ghost" style="cursor:pointer">${T("Importa backup")}<input type="file" id="imp" accept="application/json,.json" hidden></label>
       <button class="btn quiet" id="wipe">${T("Cancella tutti i dati")}</button>
     </div>
-    ${installed() ? "" : `<h2><span>${T("Installazione")}</span></h2>${installCard()}`}
+    ${installed() ? "" : `<h2><span>${T("Installazione")}</span></h2>${installBtn()}`}
     <h2><span>${T("Feedback")}</span></h2>${feedbackCard()}
     <p class="muted" style="font-size:14px;text-align:center;margin-top:28px">${T("PSYCO · uno strumento di supporto, non sostituisce la terapia.")}</p>`;
   app.addEventListener("click", e => {
@@ -3520,7 +3555,7 @@ VIEWS.impostazioni = app => {
     }
     if (e.target.closest("#wipe")){
       if (confirm(T("Cancellare davvero diario, pratiche e risposte?")) && confirm(T("Ultima conferma: non si può annullare."))){
-        S = fresh(S.lang); save(); applyPalette(); render();
+        S = fresh(S.lang); syncEmo(); save(); applyPalette(); render();
       }
     }
   });
@@ -3530,14 +3565,14 @@ VIEWS.impostazioni = app => {
       const data = JSON.parse(await f.text());
       if (!data || typeof data !== "object" || !data.days) throw 0;
       if (!confirm(T("Sostituire i dati attuali con quelli del backup?"))) return;
-      S = adopt(data, S.lang); setLang(S.lang); applyPalette(); render();
+      S = adopt(data, S.lang); syncEmo(); setLang(S.lang); applyPalette(); render();
       alert(T("Backup importato."));
     } catch(err){ alert(T("Questo file non sembra un backup di PSYCO.")); }
   });
 };
 
 /* ============ Avvio ============ */
-document.documentElement.lang = LOC();
+syncEmo(); document.documentElement.lang = LOC();
 applyPalette();
 history.replaceState({ d:0 }, "");
 render();

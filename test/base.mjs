@@ -131,24 +131,28 @@ check(await p.evaluate(() => { const m = getDay(today()).mood.p; return m.includ
 check(await p.evaluate(() => WHEEL.length === 6 && Object.values(EMO_NAMES).every(n => n.split('|').length === 3 && n.split('|').every(Boolean)) && WHEEL.every(f => f[2].split('|').length === 3 && f[3].every(s => s[2].split('|').length === 3 && s[3].length === 2))), 'ruota completa nelle tre lingue');
 check(await p.getAttribute('.fb a', 'href') === 'mailto:brodevapp@gmail.com?subject=PSYCO%20-%20Feedback', 'feedback in Oggi: email con oggetto');
 
-// schermata per cambiare o eliminare
-await p.evaluate(() => { const d = getDay(today(), true); d.mood.p = ['sad', 'anger/hurt', 'fear/anxious/worried']; d.enotes.p = { 'anger/hurt': 'la riunione' }; save(); render(); });
-await p.click('#app > [data-edit-day]'); await p.waitForTimeout(300); await noHScroll('Modifica'); await p.screenshot({ path: `${shots}/21-modifica.png`, fullPage: true });
-const pom = () => p.evaluate(() => { const d = getDay(today()); return d.mood.p.join() + '|' + JSON.stringify(d.enotes.p); });
-await p.click('[data-del="anger/hurt"]'); check(await pom() === 'sad,fear/anxious/worried|{}', 'elimina: via emozione e nota');
-await p.click('[data-undo]'); check(await pom() === 'sad,anger/hurt,fear/anxious/worried|{"anger/hurt":"la riunione"}', 'annulla: tornano al loro posto');
-await p.click('[data-chg="anger/hurt"]'); await p.click('.prow[data-w="sad"]'); await p.click('.prow[data-w="sad/lonely"]'); await p.waitForTimeout(300); await p.screenshot({ path: `${shots}/22-cambia.png` });
-await p.click('.wopt[data-mark="sad/lonely"]'); await p.waitForTimeout(200);
-check(await pom() === 'sad,sad/lonely,fear/anxious/worried|{"sad/lonely":"la riunione"}' && /Modifica/.test(await p.innerText('h1')), 'cambia: nuova parola, stessa nota, si torna alla schermata');
-await p.click('[data-d="-1"]'); check(await p.locator('.mslot').count() === 3 && await p.evaluate(() => !document.querySelector('[data-d="1"]').disabled), 'modifica: giorno precedente');
-await p.click('.wbar [data-back]'); await p.waitForTimeout(200); check(await atHome(), 'modifica → Oggi');
+// quali emozioni seguire nel diario e nel grafico
+const tr = () => p.evaluate(() => S.track.map(e => e.k + e.s).join());
+await p.evaluate(() => { const d = getDay(today(), true); d.mood.p = ['sad', 'anger/hurt/devastated', 'anger/mad']; save(); });
+await p.click('[data-tab="diario"]'); await p.click('[data-track]'); await p.waitForTimeout(300); await noHScroll('Emozioni del diario'); await p.screenshot({ path: `${shots}/21-traccia.png`, fullPage: true });
+await p.click('[data-del="disgust"]'); check(await tr() === 'joy0,anger1,sad2,fear3,surprise5', 'grafico: emozione eliminata, le altre tengono il colore');
+await p.click('[data-undo]'); check(await tr() === 'joy0,anger1,sad2,fear3,disgust4,surprise5', 'annulla: torna al suo posto');
+await p.click('[data-chg="disgust"]'); await p.click('.prow[data-w="joy"]'); await p.click('.prow[data-w="joy/peaceful"]'); await p.waitForTimeout(300); await p.screenshot({ path: `${shots}/22-cambia.png` });
+check(await p.isDisabled('.wopt[data-mark="joy"]'), 'una voce già seguita non si sceglie due volte');
+await p.click('.wopt[data-mark="joy/peaceful"]'); await p.waitForTimeout(200); check(await tr() === 'joy0,anger1,sad2,fear3,joy/peaceful4,surprise5', 'cambia: nuova emozione al posto della vecchia');
+for (const [f, w] of [['anger', 'anger/hurt'], ['disgust', 'disgust/disappointed']]) { await p.click('[data-add]'); await p.click(`.prow[data-w="${f}"]`); await p.click(`.prow[data-w="${w}"]`); await p.click(`.wopt[data-mark="${w}"]`); await p.waitForTimeout(200); }
+check(await p.isDisabled('[data-add]') && await p.evaluate(() => new Set(S.track.map(e => e.s)).size === 8), 'al massimo 8, con colori e forme diversi');
+await p.click('.wbar [data-back]'); await p.waitForTimeout(350);
+check(await p.locator('.lg').count() === 8 && await p.evaluate(() => { const v = weekData(0).find(d => d.k === today()).v; return v['anger/hurt'] === 1 && v.anger >= 1; }), 'grafico con le 8 scelte: Devastato conta in Ferito, Arrabbiato in Rabbia');
+await noHScroll('Diario con 8 emozioni'); await p.screenshot({ path: `${shots}/24-otto.png`, fullPage: true });
+await p.reload(); await p.waitForLoadState('networkidle'); check(await p.locator('#diary .row').first().locator('[data-emo="anger/hurt"]').count() === 1 && await p.evaluate(() => S.track.length === 8), 'i pulsanti in Oggi sono quelli scelti, anche dopo ricarica');
+await p.evaluate(() => { S.track = defTrack(); syncEmo(); save(); render(); });
 
 // installazione e privacy
-await p.evaluate(() => scrollTo(0, 0)); await p.click('.inst summary'); check(/Condividi/.test(await p.innerText('.inst')) && /solo nel tuo browser/.test(await p.innerText('.priv')), 'Oggi: installazione e privacy');
-await noHScroll('Installazione aperta'); await p.screenshot({ path: `${shots}/23-installa.png`, fullPage: true });
-await p.click('[data-hideinst]'); await p.reload(); check(await p.locator('.inst').count() === 0, 'consiglio nascosto: resta nascosto');
-await p.click('[data-go="impostazioni"]'); check(await p.locator('.inst').count() === 1, 'istruzioni sempre nelle Impostazioni'); await p.goBack();
-{ const c = await b.newContext({ userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)', viewport: { width: 390, height: 844 } }); await c.route(/gc\.zgo\.at/, r => r.abort()); const q = await c.newPage(); await q.goto(URL0); await q.evaluate(() => { S.onb = true; render(); }); check(await q.locator('.inst h3').first().textContent() === 'iPhone', 'su iPhone le istruzioni per iPhone sono le prime'); await c.close(); }
+await p.click('[data-install]'); await p.waitForTimeout(300); check(/Condividi/.test(await p.innerText('#app')) && await p.locator('.inst').count() === 2, 'tasto in Oggi: istruzioni per installare');
+await noHScroll('Installazione'); await p.screenshot({ path: `${shots}/23-installa.png`, fullPage: true }); await p.goBack();
+check(/solo nel tuo browser/.test(await p.innerText('.priv')), 'Oggi: messaggio sulla privacy');
+{ const c = await b.newContext({ userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)', viewport: { width: 390, height: 844 } }); await c.route(/gc\.zgo\.at/, r => r.abort()); const q = await c.newPage(); await q.goto(URL0); await q.evaluate(() => { S.onb = true; render(); screen('installa'); }); check(await q.locator('.inst h3').first().textContent() === 'iPhone', 'su iPhone le istruzioni per iPhone sono le prime'); await c.close(); }
 
 // diario dalla home persiste
 const before = await p.$$eval('#diary .emo.on', x => x.length);
@@ -264,8 +268,9 @@ await noHScroll('Prima di dormire');
 check(await p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim().toUpperCase() === '#E4ECF7'), 'Prima di dormire: tema Alba');
 await p.fill('#wnew', 'La riunione di domani con il capo'); await p.click('#wbtn');
 await p.fill('[data-wstep="0"]', 'Preparare due punti da dire');
-const a1 = await p.textContent('.afftext'); await p.click('[data-aff="1"]');
-check(await p.textContent('.afftext') !== a1, 'affermazione successiva');
+const a1 = await p.textContent('.afftext'); await p.click('[data-self="n"]'); check(await p.locator('#selfa').count() === 0, 'auto-affermazione: con un no si passa oltre'); await p.click('[data-aff="1"]');
+check(await p.textContent('.afftext') !== a1, 'domanda successiva');
+await p.click('[data-self="y"]'); await p.fill('#selfa', 'Ho aiutato Anna a traslocare'); check(/\(1\)/.test(await p.innerText('#selfl')) && await p.evaluate(() => Object.values(JSON.parse(localStorage.getItem('psyco.v1')).nights).some(n => Object.values(n.self || {}).some(x => x.a === 'y' && /Anna/.test(x.t)))), 'con un sì si racconta: salvato e rileggibile');
 await p.fill('[data-good="0"]', 'Una telefonata con mia sorella');
 await p.fill('#gnew', 'Il mare d\'inverno'); await p.click('#gadd'); await p.waitForTimeout(100);
 await p.click('#gpick'); await p.waitForTimeout(100);

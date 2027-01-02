@@ -15,10 +15,10 @@ Stile *carta e inchiostro*, minimal giapponese, con Ishi, un sassolino a inchios
   - Corpo (stretching, scuotere il corpo, camminata), scrittura (libera, gratitudini, lettera da non spedire, dopo la seduta) e abitudini quotidiane da spuntare.
   - Pratiche personali: respiro, meditazione o abitudine.
   - Campana all'inizio e alla fine, schermo sempre acceso durante la pratica, giorni di pratica di fila.
-- **Sonno**: preoccupazioni da lasciare per la notte, affermazioni, cose belle, respiro e body scan.
-- **Diario**: per ogni fascia del giorno segni come ti senti, con una nota per ciascuna emozione. Grafico settimanale dell'andamento (linee) e barre per ogni famiglia di emozioni, le parole della settimana e il calendario del mese.
+- **Sonno**: preoccupazioni da lasciare per la notte, auto-affermazione (domande sì/no su ciò che sei già stato capace di fare, da raccontare e rileggere), cose belle, respiro e body scan.
+- **Diario**: per ogni fascia del giorno segni come ti senti, con una nota per ciascuna emozione. Grafico settimanale dell'andamento (linee) e barre per ogni emozione scelta, le parole della settimana e il calendario del mese.
 - **Ruota delle emozioni**: 6 famiglie, 36 emozioni, 72 sfumature. Chi non sa come si sente parte da ciò che nota nel corpo o tocca uno spicchio, legge quando si prova ogni emozione e segna la parola che gli somiglia.
-- **Modifica le emozioni**: giorno per giorno, ogni emozione segnata si cambia (la nota resta) o si elimina, con annulla.
+- **Emozioni del diario**: da 1 a 8, scelte dalla ruota (all'inizio le sei famiglie). Sono i pulsanti di ogni giorno e le linee del grafico; si cambiano o eliminano dal Diario, da Oggi o dalle Impostazioni.
 - **Quesiti**: domande da porti, con una risposta per ogni giorno e lo storico delle risposte. Si possono aggiungere, modificare ed eliminare.
 - **Note**: consigli dal libro che stai leggendo, con libro e pagina, ricerca, filtro per libro e note in evidenza.
 - **Impostazioni** (l'ingranaggio in alto a destra): palette Washi, Sumi (notte) e Wabi (terra), campana, backup ed esportazione.
@@ -28,7 +28,7 @@ Tutto resta sul telefono (`localStorage`, chiave `psyco.v1`): niente account. Fa
 
 Le visite sono contate con [GoatCounter](https://www.goatcounter.com), senza cookie; ciò che si scrive nell'app non viene inviato.
 
-Nell'app, Oggi spiega come installarla (il consiglio si può nascondere e non compare nell'app installata) e dove restano i dati.
+Nell'app, Oggi ha un tasto con le istruzioni per installarla (non compare nell'app installata) e dove restano i dati.
 
 ## Feedback
 Idee, errori, cose che mancano: [brodevapp@gmail.com](mailto:brodevapp@gmail.com?subject=PSYCO%20-%20Feedback). Il pulsante è anche nell'app, in Oggi e nelle Impostazioni.
