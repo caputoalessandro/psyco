@@ -116,6 +116,9 @@ await p.locator('.wheel [data-w="anger/hurt"]').click(); await p.waitForTimeout(
 check(await p.locator('.wheel .wseg').count() === 25 && await p.isVisible('.wsel [data-mark="anger/hurt/devastated"]'), 'tocco su uno spicchio: famiglia ingrandita con la parola aperta');
 await p.click('[data-mark="anger/hurt"]'); await p.screenshot({ path: `${shots}/18-ruota-famiglia.png`, fullPage: true });
 await noHScroll('Ruota, famiglia');
+await p.click('.wopt[data-mark="anger/hurt/devastated"]'); check(/Segnata/.test(await p.innerText('.wopt[data-mark="anger/hurt/devastated"]')) && await p.isVisible('.wtags [data-mark="anger/hurt/devastated"]'), 'parola segnata: spunta, scritta e riepilogo in basso');
+await p.screenshot({ path: `${shots}/20-selezione.png` });
+await p.click('.wtags [data-mark="anger/hurt/devastated"]'); check(await p.locator('.wopt.on').count() === 1, 'dal riepilogo in basso si toglie una parola');
 await p.evaluate(() => history.back()); await p.waitForTimeout(150);
 check(await p.locator('.wheel .wseg').count() === 114, 'indietro dalla famiglia alla ruota intera');
 await p.click('.prow[data-w="fear"]'); await p.waitForTimeout(150);

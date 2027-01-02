@@ -283,16 +283,32 @@ body.night nav.tabs{background:var(--bg)}
 .wseg>path:first-child,.wseg>circle{stroke:var(--card);stroke-width:1.5}
 .wseg.on text{font-weight:700}
 .wseg.sel>path:first-child{stroke:var(--ink);stroke-width:2.5}
-#wp{scroll-margin-bottom:96px}
+#wp{scroll-margin-bottom:130px}
 .wdot{width:14px;height:14px;border-radius:50%;background:var(--c);flex:none}
 .wsel{margin-top:10px;border-color:var(--c)}
 .wsel>b{font-size:22px}
 .wsel>p{margin:2px 0 14px}
-.wsel .label{margin-bottom:8px;letter-spacing:.08em}
 .wall{margin-top:12px;font-size:15px;color:var(--accent);min-height:44px}
 .wfam{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:14px 0 18px;font-size:15px}
 .wbar{position:sticky;bottom:0;display:flex;align-items:center;gap:12px;background:var(--bg);border-top:1px solid var(--line);margin-top:18px;padding:10px 0 calc(env(safe-area-inset-bottom) + 10px)}
-.wbar p{flex:1;min-width:0;font-size:15px;line-height:1.4;max-height:4.2em;overflow:auto}
+.wsum{flex:1;min-width:0}
+.wsum small{display:block;font-size:14px;color:var(--muted)}
+.wtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;max-height:82px;overflow:auto}
+.wtags button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 10px 4px 12px;border-radius:999px;font-size:15px;border:1px solid var(--c);background:color-mix(in srgb,var(--c) 24%,var(--card))}
+.wtags span{font-size:18px;line-height:1}
+.wask{font-weight:500;margin-bottom:10px}
+.wask span{display:block;font-size:15px;font-weight:400}
+.wopts{display:flex;flex-direction:column;gap:8px}
+.wopt{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:8px 14px;text-align:left;border:1.5px solid var(--line);border-radius:6px;background:var(--card)}
+.wopt b{flex:1;min-width:0;font:600 18px/1.3 var(--serif)}
+.wopt span{font-size:15px;color:var(--muted)}
+.wopt.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 24%,var(--card));box-shadow:inset 0 0 0 1px var(--c)}
+.wopt.on span{color:var(--ink);font-weight:500}
+.wopt i,.emo[data-emo] i{position:relative;flex:none;border:2px solid var(--c);border-radius:50%;background:transparent}
+.wopt i{width:26px;height:26px}
+.emo[data-emo] i{width:16px;height:16px;box-shadow:none}
+.wopt.on i,.emo[data-emo].on i{background:var(--c)}
+.wopt.on i::after,.emo[data-emo].on i::after{content:"";position:absolute;left:50%;top:44%;width:28%;height:56%;border:solid var(--card);border-width:0 2px 2px 0;transform:translate(-50%,-50%) rotate(45deg)}
 .words{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin-top:6px}
 .words .label{width:100%}
 .words span{display:inline-flex;align-items:center;gap:6px}
@@ -981,6 +997,9 @@ const I18N = {
   "Vedi tutte le parole": ["See all the words", "Alle woorden bekijken"],
   "Non trovi la parola giusta? Basta la famiglia:": ["Can't find the right word? The family is enough:", "Vind je het juiste woord niet? De familie volstaat:"],
   "Segnate:": ["Marked:", "Aangeduid:"],
+  "Segnata": ["Marked", "Aangeduid"],
+  "Puoi segnarne più di una.": ["You can mark more than one.", "Je kunt er meer dan één aanduiden."],
+  "Hai segnato ({0})": ["You marked ({0})", "Aangeduid ({0})"],
   "Ancora niente di segnato": ["Nothing marked yet", "Nog niets aangeduid"],
   "Le parole della settimana": ["This week's words", "De woorden van de week"],
   "Aiutami a migliorare PSYCO": ["Help me improve PSYCO", "Help me om PSYCO te verbeteren"],
@@ -3021,7 +3040,7 @@ function wheelSvg(fam, sec, marks=[]){
 VIEWS.ruota = (app, args) => {
   const { k, slot, fam } = args, F = WHEEL.find(w => w[0] === fam);
   const marks = () => getDay(k)?.mood[slot] || [];
-  const mark = (key, name) => `<button class="emo${marks().includes(key) ? " on" : ""}" style="--c:${emoCol(key)}" data-mark="${esc(key)}" aria-pressed="${marks().includes(key)}"><i></i>${esc(name)}</button>`;
+  const mark = (key, name) => { const on = marks().includes(key); return `<button class="wopt${on ? " on" : ""}" style="--c:${emoCol(key)}" data-mark="${esc(key)}" aria-pressed="${on}"><i aria-hidden="true"></i><b>${esc(name)}</b><span>${on ? T("Segnata") : T("Segna")}</span></button>`; };
   const when = `${T(SLOTS.find(s => s.k === slot).n)} · ${fmtDate(k, { day:"numeric", month:"long" })}`;
   app.innerHTML = F ? `${backBar(T("Tutta la ruota"))}
     <header class="top"><div><div class="label">${when}</div><h1>${esc(L3(F[1]))}</h1></div>${mascot(fam, 56)}</header>
@@ -3040,14 +3059,14 @@ VIEWS.ruota = (app, args) => {
     if (F){
       const s = F[3].find(x => x[0] === args.sec);
       $("#wp").innerHTML = s ? `<div class="card wsel" style="--c:${emoCol(fam)}"><b class="serif">${esc(L3(s[1]))}</b><p>${esc(L3(s[2]))}</p>
-          <div class="label">${T("Quale parola ti somiglia di più?")}</div>
-          <div class="emos">${mark(`${fam}/${s[0]}`, L3(s[1]))}${s[3].map(t => mark(`${fam}/${s[0]}/${t[0]}`, L3(t[1]))).join("")}</div>
+          <div class="wask">${T("Quale parola ti somiglia di più?")} <span class="muted">${T("Puoi segnarne più di una.")}</span></div>
+          <div class="wopts">${mark(`${fam}/${s[0]}`, L3(s[1]))}${s[3].map(t => mark(`${fam}/${s[0]}/${t[0]}`, L3(t[1]))).join("")}</div>
           <button class="wall" data-all>${T("Vedi tutte le parole")}</button></div>`
         : `<div class="card plist" style="margin-top:14px">${F[3].map(x => `<button class="prow" data-w="${fam}/${x[0]}"><span class="ptxt"><b>${esc(L3(x[1]))}</b><small>${esc(L3(x[2]))}</small></span><span class="arrow" aria-hidden="true">→</span></button>`).join("")}</div>`;
       $("#wp").innerHTML += `<div class="wfam"><span class="muted">${T("Non trovi la parola giusta? Basta la famiglia:")}</span>${mark(fam, L3(F[1]))}</div>`;
     }
     const m = marks();
-    $("#wb").innerHTML = `<p aria-live="polite">${m.length ? `<span class="muted">${T("Segnate:")}</span> ${m.map(x => esc(emoName(x))).join(", ")}` : `<span class="muted">${T("Ancora niente di segnato")}</span>`}</p><button class="btn" data-done>${m.length ? T("Fatto") : T("Chiudi")}</button>`;
+    $("#wb").innerHTML = `<div class="wsum"><small aria-live="polite">${m.length ? T("Hai segnato ({0})", m.length) : T("Ancora niente di segnato")}</small>${m.length ? `<div class="wtags">${m.map(x => `<button style="--c:${emoCol(x)}" data-mark="${esc(x)}" aria-label="${T("Togli")} ${esc(emoName(x))}">${esc(emoName(x))}<span aria-hidden="true">×</span></button>`).join("")}</div>` : ""}</div><button class="btn" data-done>${m.length ? T("Fatto") : T("Chiudi")}</button>`;
   };
   draw();
   app.addEventListener("click", e => {
