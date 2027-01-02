@@ -131,6 +131,18 @@ check(await p.evaluate(() => { const m = getDay(today()).mood.p; return m.includ
 check(await p.evaluate(() => WHEEL.length === 6 && Object.values(EMO_NAMES).every(n => n.split('|').length === 3 && n.split('|').every(Boolean)) && WHEEL.every(f => f[2].split('|').length === 3 && f[3].every(s => s[2].split('|').length === 3 && s[3].length === 2))), 'ruota completa nelle tre lingue');
 check(await p.getAttribute('.fb a', 'href') === 'mailto:brodevapp@gmail.com?subject=PSYCO%20-%20Feedback', 'feedback in Oggi: email con oggetto');
 
+// schermata per cambiare o eliminare
+await p.evaluate(() => { const d = getDay(today(), true); d.mood.p = ['sad', 'anger/hurt', 'fear/anxious/worried']; d.enotes.p = { 'anger/hurt': 'la riunione' }; save(); render(); });
+await p.click('#app > [data-edit-day]'); await p.waitForTimeout(300); await noHScroll('Modifica'); await p.screenshot({ path: `${shots}/21-modifica.png`, fullPage: true });
+const pom = () => p.evaluate(() => { const d = getDay(today()); return d.mood.p.join() + '|' + JSON.stringify(d.enotes.p); });
+await p.click('[data-del="anger/hurt"]'); check(await pom() === 'sad,fear/anxious/worried|{}', 'elimina: via emozione e nota');
+await p.click('[data-undo]'); check(await pom() === 'sad,anger/hurt,fear/anxious/worried|{"anger/hurt":"la riunione"}', 'annulla: tornano al loro posto');
+await p.click('[data-chg="anger/hurt"]'); await p.click('.prow[data-w="sad"]'); await p.click('.prow[data-w="sad/lonely"]'); await p.waitForTimeout(300); await p.screenshot({ path: `${shots}/22-cambia.png` });
+await p.click('.wopt[data-mark="sad/lonely"]'); await p.waitForTimeout(200);
+check(await pom() === 'sad,sad/lonely,fear/anxious/worried|{"sad/lonely":"la riunione"}' && /Modifica/.test(await p.innerText('h1')), 'cambia: nuova parola, stessa nota, si torna alla schermata');
+await p.click('[data-d="-1"]'); check(await p.locator('.mslot').count() === 3 && await p.evaluate(() => !document.querySelector('[data-d="1"]').disabled), 'modifica: giorno precedente');
+await p.click('.wbar [data-back]'); await p.waitForTimeout(200); check(await atHome(), 'modifica → Oggi');
+
 // diario dalla home persiste
 const before = await p.$$eval('#diary .emo.on', x => x.length);
 await p.click('#diary .row:nth-child(3) [data-emo="anger"]');

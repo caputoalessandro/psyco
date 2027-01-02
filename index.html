@@ -283,6 +283,19 @@ body.night nav.tabs{background:var(--bg)}
 .wseg>path:first-child,.wseg>circle{stroke:var(--card);stroke-width:1.5}
 .wseg.on text{font-weight:700}
 .wseg.sel>path:first-child{stroke:var(--ink);stroke-width:2.5}
+.mslot{margin-bottom:12px}
+.mrow{padding:14px 0;border-top:1px solid var(--line)}
+.when+.mrow{border-top:0}
+.mname{display:flex;gap:12px}
+.mname>i{width:16px;height:16px;border-radius:50%;background:var(--c);flex:none;margin-top:6px}
+.mname b{font:600 20px/1.35 var(--serif)}
+.mname small{display:block;font-size:15px;color:var(--muted)}
+.mname p{font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:4px}
+.mname>div{min-width:0}
+.mact{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.btn.mdel{color:var(--accent);border-color:var(--accent)}
+.mnone{padding:10px 0 4px}
+.madd{padding-left:0;color:var(--ink)}
 #wp{scroll-margin-bottom:130px}
 .wdot{width:14px;height:14px;border-radius:50%;background:var(--c);flex:none}
 .wsel{margin-top:10px;border-color:var(--c)}
@@ -498,9 +511,22 @@ const T = (s, ...a) => { const r = S.lang === "it" ? s : I18N[s]?.[S.lang === "e
 const LOC = () => LANGS[S.lang][1], WD = () => LANGS[S.lang][2];
 
 const I18N = {
+  "Modifica le emozioni": ["Edit your emotions", "Emoties wijzigen"],
+  "Modifica o elimina": ["Edit or delete", "Wijzigen of verwijderen"],
+  "Modifica o elimina le emozioni": ["Edit or delete emotions", "Emoties wijzigen of verwijderen"],
+  "Cambia": ["Change", "Wijzigen"],
+  "Giorno precedente": ["Previous day", "Vorige dag"],
+  "Giorno successivo": ["Next day", "Volgende dag"],
+  "Nessuna emozione segnata.": ["No emotions marked.", "Geen emoties aangeduid."],
+  "Aggiungi un'emozione": ["Add an emotion", "Emotie toevoegen"],
+  "Eliminata: {0}": ["Deleted: {0}", "Verwijderd: {0}"],
+  "Annulla": ["Undo", "Ongedaan maken"],
+  "Al posto di: {0}": ["Instead of: {0}", "In plaats van: {0}"],
+  "Scegli": ["Choose", "Kiezen"],
+  "Scegli la nuova emozione. La nota resta.": ["Choose the new emotion. Your note stays.", "Kies de nieuwe emotie. Je notitie blijft."],
+  "Lascia così": ["Keep as is", "Zo laten"],
   "Compila il tuo diario delle emozioni: la ruota ti aiuta a trovare la parola giusta.": ["Fill in your emotion diary: the wheel helps you find the right word.", "Vul je emotiedagboek in: het wiel helpt je het juiste woord te vinden."],
   "Segna le tue emozioni": ["Mark your emotions", "Duid je emoties aan"],
-  "Aggiungi o cambia emozioni": ["Add or change emotions", "Emoties toevoegen of wijzigen"],
   "Adesso": ["Now", "Nu"],
   "Come ti senti?": ["How do you feel?", "Hoe voel je je?"],
   "Eliminare \"{0}\"?": ["Delete \"{0}\"?", "\"{0}\" verwijderen?"],
@@ -2431,7 +2457,7 @@ function render(){
 }
 $("#tabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) tab(b.dataset.tab); });
 function backBar(label, right=""){ return `<div class="back"><button data-back aria-label="${T("Indietro")}">← ${esc(label)}</button>${right}</div>`; }
-document.addEventListener("click", e => { if (e.target.closest("[data-back]")) back(); });
+document.addEventListener("click", e => { if (e.target.closest("[data-back]")) back(); const m = e.target.closest("[data-edit-day]"); if (m) screen("modifica", { k:m.dataset.editDay }); });
 
 /* ============ Diario: blocco riutilizzabile ============ */
 const ENOTE_Q = { joy:"che cosa l'ha fatta nascere?", anger:"che cosa l'ha accesa?", sad:"che cosa l'ha portata?", fear:"di che cosa avevi paura?", disgust:"che cosa ti ha dato fastidio?" };
@@ -2514,6 +2540,7 @@ VIEWS.oggi = app => {
     ${evening ? sleepCard : ""}
     <h2><span>${T("Diario del mood")}</span><button data-tab2="diario">${T("Calendario →")}</button></h2>
     <div class="card" id="diary">${diaryBlock(k, false)}</div>
+    <button class="btn ghost wide" data-edit-day="${k}" style="margin-top:10px">${T("Modifica o elimina le emozioni")}</button>
     ${dn ? `<h2><span>${T("Da ricordare")}</span><button data-tab2="note">${T("Note →")}</button></h2>
     <button class="card ncard" data-note-id="${dn.id}"><p>${esc(dn.text)}</p>${dn.src ? `<small>— ${esc(dn.src)}${dn.page ? `, p. ${esc(dn.page)}` : ""}</small>` : ""}</button>` : ""}
     ${evening ? "" : sleepCard}
@@ -2910,7 +2937,8 @@ VIEWS.diario = app => {
     <header class="top"><div><div class="label">${T("Le tue emozioni")}</div><h1>${T("Diario")}</h1></div></header>
     <div class="card dnow"><div class="label">${T("Adesso")} · ${T(SLOTS.find(x => x.k === slotNow()).n)}</div><b class="serif">${T("Come ti senti?")}</b>
       <p>${nowM.length ? `<span class="muted">${T("Segnate:")}</span> ${nowM.map(x => esc(emoName(x))).join(", ")}` : T("Compila il tuo diario delle emozioni: la ruota ti aiuta a trovare la parola giusta.")}</p>
-      <button class="btn wide" data-emos>${wheelIcon}${nowM.length ? T("Aggiungi o cambia emozioni") : T("Segna le tue emozioni")}</button></div>
+      <button class="btn wide" data-emos>${wheelIcon}${nowM.length ? T("Aggiungi un'emozione") : T("Segna le tue emozioni")}</button>
+      <button class="btn ghost wide" data-edit-day="${tk}" style="margin-top:10px">${T("Modifica o elimina")}</button></div>
     <div class="cal-head"><button data-w="-1" aria-label="${T("Settimana precedente")}">‹</button>
       <div style="text-align:center"><b style="font-size:20px">${weekOff === 0 ? T("Questa settimana") : weekOff === -1 ? T("Settimana scorsa") : T("Settimana")}</b><div class="label" style="letter-spacing:.08em">${wl}</div></div>
       <button data-w="1" aria-label="${T("Settimana successiva")}" ${weekOff === 0 ? "disabled style='opacity:.3'" : ""}>›</button></div>
@@ -2980,6 +3008,7 @@ VIEWS.giorno = (app, { k }) => {
     <header class="top"><div><div class="label">${fmtDate(k, { weekday:"long", year:"numeric" })}</div><h1>${fmtDate(k, { day:"numeric", month:"long" })}</h1></div></header>
     <div class="hero" id="hero"></div>
     <div class="card" id="diary">${diaryBlock(k, true)}</div>
+    <button class="btn ghost wide" data-edit-day="${k}" style="margin-top:10px">${T("Modifica o elimina le emozioni")}</button>
     <h2><span>${T("Pratica")}</span></h2>
     <div class="card">${done.length ? `<div class="list">${done.map(x => `<div class="item"><div class="t"><b>${esc(T(exById(x.id)?.name || x.id))}</b><small>${T("alle {0}", x.t)}${x.s ? ` · ${mmss(x.s)}` : ""}</small></div></div>`).join("")}</div>` : `<p class="muted">${T("Nessuna pratica registrata.")}</p>`}</div>`;
   const hero = () => { const md = moodOf(k); $("#hero").innerHTML = `${mascot(md, 64)}<p>${md === "calm" ? T("Com'è andata?") : esc(emoName(md))}<small>${k === today() ? T("Oggi") : T("Puoi ancora aggiungere o correggere.")}</small></p>`; };
@@ -2989,6 +3018,48 @@ VIEWS.giorno = (app, { k }) => {
 
 /* ============ Ruota delle emozioni ============ */
 const wheelIcon = `<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="9" cy="9" r="7.5"/><circle cx="9" cy="9" r="3"/><path d="M9 1.5V6M9 12v4.5M1.5 9H6M12 9h4.5"/></svg>`;
+/* toglie un'emozione con la sua nota, o la cambia con un'altra (la nota passa alla nuova) */
+function swapMood(k, slot, from, to){
+  const d = getDay(k, true), a = d.mood[slot], i = a.indexOf(from), n = d.enotes[slot] ||= {};
+  if (i < 0 || from === to) return;
+  const note = n[from]; delete n[from];
+  if (!to || a.includes(to)) a.splice(i, 1); else a[i] = to;
+  if (to && note) n[to] = n[to] ? n[to] + "\n" + note : note;
+  save();
+}
+VIEWS.modifica = (app, args) => {
+  let undo = null;
+  const draw = () => {
+    const k = args.k, d = getDay(k), last = k >= today();
+    const row = (s, e) => { const f = emoFam(e), note = d.enotes[s.k]?.[e];
+      return `<div class="mrow" style="--c:${emoCol(e)}"><div class="mname"><i aria-hidden="true"></i><div><b>${esc(emoName(e))}</b>${f && f !== e ? `<small>${esc(emoName(f))}</small>` : ""}${note ? `<p>${esc(note)}</p>` : ""}</div></div>
+        <div class="mact"><button class="btn ghost" data-chg="${esc(e)}" data-s="${s.k}" aria-label="${T("Cambia")} ${esc(emoName(e))}">${T("Cambia")}</button><button class="btn ghost mdel" data-del="${esc(e)}" data-s="${s.k}" aria-label="${T("Elimina")} ${esc(emoName(e))}">${T("Elimina")}</button></div></div>`; };
+    app.innerHTML = `${backBar(T("Indietro"))}
+      <header class="top"><h1>${T("Modifica le emozioni")}</h1></header>
+      <div class="cal-head"><button data-d="-1" aria-label="${T("Giorno precedente")}">‹</button><b>${k === today() ? T("Oggi") + ", " : ""}${fmtDate(k, { weekday:k === today() ? undefined : "long", day:"numeric", month:"long" })}</b><button data-d="1" aria-label="${T("Giorno successivo")}" ${last ? "disabled style='opacity:.3'" : ""}>›</button></div>
+      ${SLOTS.map(s => { const a = d?.mood[s.k] || []; return `<section class="card mslot"><div class="when"><b>${T(s.n)}</b><span>${T(s.h)}</span></div>
+        ${a.length ? a.map(e => row(s, e)).join("") : `<p class="muted mnone">${T("Nessuna emozione segnata.")}</p>`}
+        <button class="btn quiet madd" data-add="${s.k}">+ ${T("Aggiungi un'emozione")}</button></section>`; }).join("")}
+      <div class="wbar"><div class="wsum" role="status">${undo ? T("Eliminata: {0}", esc(emoName(undo.e))) : ""}</div>${undo ? `<button class="btn ghost" data-undo>${T("Annulla")}</button>` : ""}<button class="btn" data-back>${T("Fatto")}</button></div>`;
+  };
+  draw();
+  app.addEventListener("click", e => {
+    const t = e.target.closest("[data-d],[data-chg],[data-del],[data-add],[data-undo]"); if (!t) return;
+    const k = args.k, slot = t.dataset.s;
+    if (t.dataset.d){ const x = fromKey(k); x.setDate(x.getDate() + +t.dataset.d); args.k = dkey(x); undo = null; draw(); }
+    else if (t.dataset.chg) screen("ruota", { k, slot, swap:t.dataset.chg });
+    else if (t.dataset.add) screen("ruota", { k, slot:t.dataset.add });
+    else if (t.dataset.del){
+      const d = getDay(k), em = t.dataset.del;
+      undo = { e:em, slot, i:d.mood[slot].indexOf(em), note:d.enotes[slot]?.[em] };
+      swapMood(k, slot, em); draw();
+    } else {
+      const d = getDay(k); d.mood[undo.slot].splice(undo.i, 0, undo.e);
+      if (undo.note) (d.enotes[undo.slot] ||= {})[undo.e] = undo.note;
+      undo = null; save(); draw();
+    }
+  });
+};
 const txtW = (() => { let c; return (s, px) => { c ||= document.createElement("canvas").getContext("2d"); c.font = `500 ${px}px "Zen Kaku Gothic New",system-ui,sans-serif`; return c.measureText(s).width; }; })();
 const fitPx = (s, room, max) => Math.min(max, +(max * room / txtW(s, max)).toFixed(2));
 const WR = 180;                             // centro e mezzo lato del disegno
@@ -3038,10 +3109,11 @@ function wheelSvg(fam, sec, marks=[]){
   return `<svg class="wheel" viewBox="0 0 ${2 * WR} ${2 * WR}" aria-hidden="true">${out}</svg>`;   // gli stessi comandi sono nei pulsanti sotto
 }
 VIEWS.ruota = (app, args) => {
-  const { k, slot, fam } = args, F = WHEEL.find(w => w[0] === fam);
+  const { k, slot, fam, swap } = args, F = WHEEL.find(w => w[0] === fam);
   const marks = () => getDay(k)?.mood[slot] || [];
-  const mark = (key, name) => { const on = marks().includes(key); return `<button class="wopt${on ? " on" : ""}" style="--c:${emoCol(key)}" data-mark="${esc(key)}" aria-pressed="${on}"><i aria-hidden="true"></i><b>${esc(name)}</b><span>${on ? T("Segnata") : T("Segna")}</span></button>`; };
-  const when = `${T(SLOTS.find(s => s.k === slot).n)} · ${fmtDate(k, { day:"numeric", month:"long" })}`;
+  const mark = (key, name) => { const on = marks().includes(key); return `<button class="wopt${on ? " on" : ""}" style="--c:${emoCol(key)}" data-mark="${esc(key)}" aria-pressed="${on}"><i aria-hidden="true"></i><b>${esc(name)}</b><span>${on ? T("Segnata") : swap ? T("Scegli") : T("Segna")}</span></button>`; };
+  const close = () => { let n = 0; while (stack[stack.length - 1 - n]?.n === "ruota") n++; history.go(-n); };
+  const when = swap ? T("Al posto di: {0}", esc(emoName(swap))) : `${T(SLOTS.find(s => s.k === slot).n)} · ${fmtDate(k, { day:"numeric", month:"long" })}`;
   app.innerHTML = F ? `${backBar(T("Tutta la ruota"))}
     <header class="top"><div><div class="label">${when}</div><h1>${esc(L3(F[1]))}</h1></div>${mascot(fam, 56)}</header>
     <p class="muted">${T("Tocca la parola che ti somiglia di più.")}</p>
@@ -3059,23 +3131,23 @@ VIEWS.ruota = (app, args) => {
     if (F){
       const s = F[3].find(x => x[0] === args.sec);
       $("#wp").innerHTML = s ? `<div class="card wsel" style="--c:${emoCol(fam)}"><b class="serif">${esc(L3(s[1]))}</b><p>${esc(L3(s[2]))}</p>
-          <div class="wask">${T("Quale parola ti somiglia di più?")} <span class="muted">${T("Puoi segnarne più di una.")}</span></div>
+          <div class="wask">${T("Quale parola ti somiglia di più?")} ${swap ? "" : `<span class="muted">${T("Puoi segnarne più di una.")}</span>`}</div>
           <div class="wopts">${mark(`${fam}/${s[0]}`, L3(s[1]))}${s[3].map(t => mark(`${fam}/${s[0]}/${t[0]}`, L3(t[1]))).join("")}</div>
           <button class="wall" data-all>${T("Vedi tutte le parole")}</button></div>`
         : `<div class="card plist" style="margin-top:14px">${F[3].map(x => `<button class="prow" data-w="${fam}/${x[0]}"><span class="ptxt"><b>${esc(L3(x[1]))}</b><small>${esc(L3(x[2]))}</small></span><span class="arrow" aria-hidden="true">→</span></button>`).join("")}</div>`;
       $("#wp").innerHTML += `<div class="wfam"><span class="muted">${T("Non trovi la parola giusta? Basta la famiglia:")}</span>${mark(fam, L3(F[1]))}</div>`;
     }
     const m = marks();
-    $("#wb").innerHTML = `<div class="wsum"><small aria-live="polite">${m.length ? T("Hai segnato ({0})", m.length) : T("Ancora niente di segnato")}</small>${m.length ? `<div class="wtags">${m.map(x => `<button style="--c:${emoCol(x)}" data-mark="${esc(x)}" aria-label="${T("Togli")} ${esc(emoName(x))}">${esc(emoName(x))}<span aria-hidden="true">×</span></button>`).join("")}</div>` : ""}</div><button class="btn" data-done>${m.length ? T("Fatto") : T("Chiudi")}</button>`;
+    $("#wb").innerHTML = swap ? `<div class="wsum">${T("Scegli la nuova emozione. La nota resta.")}</div><button class="btn ghost" data-done>${T("Lascia così")}</button>` : `<div class="wsum"><small aria-live="polite">${m.length ? T("Hai segnato ({0})", m.length) : T("Ancora niente di segnato")}</small>${m.length ? `<div class="wtags">${m.map(x => `<button style="--c:${emoCol(x)}" data-mark="${esc(x)}" aria-label="${T("Togli")} ${esc(emoName(x))}">${esc(emoName(x))}<span aria-hidden="true">×</span></button>`).join("")}</div>` : ""}</div><button class="btn" data-done>${m.length ? T("Fatto") : T("Chiudi")}</button>`;
   };
   draw();
   app.addEventListener("click", e => {
     const t = e.target.closest("[data-w],[data-mark],[data-all],[data-done]"); if (!t) return;
-    if (t.hasAttribute("data-done")){ let n = 0; while (stack[stack.length - 1 - n]?.n === "ruota") n++; return history.go(-n); }
+    if (t.hasAttribute("data-done")) return close();
     if (t.hasAttribute("data-all")){ args.sec = null; return draw(); }
-    if (t.dataset.mark){ const m = t.dataset.mark; toggleMood(k, slot, m); draw(); return app.querySelector(`[data-mark="${m}"]`)?.focus({ preventScroll:true }); }
+    if (t.dataset.mark){ const m = t.dataset.mark; if (swap){ swapMood(k, slot, swap, m); return close(); } toggleMood(k, slot, m); draw(); return app.querySelector(`[data-mark="${m}"]`)?.focus({ preventScroll:true }); }
     const [f, s] = t.dataset.w.split("/");
-    if (!fam) return screen("ruota", { k, slot, fam:f, sec:s });
+    if (!fam) return screen("ruota", { k, slot, swap, fam:f, sec:s });
     if (!s) return back();                  // il centro riporta alla ruota intera
     args.sec = s; draw(); $("#wp").scrollIntoView({ block:"nearest" });
   });
