@@ -546,7 +546,7 @@ const I18N = {
   "Preoccupazioni, auto-affermazione, cose belle": ["Worries, self-affirmation, good things", "Zorgen, zelfbevestiging, mooie dingen"],
   "Svuota la mente, auto-affermazione, cose belle": ["Empty your mind, self-affirmation, good things", "Maak je hoofd leeg, zelfbevestiging, mooie dingen"],
   "Scegli le emozioni del diario": ["Choose your diary emotions", "Kies de emoties in je dagboek"],
-  "Modifica le emozioni del grafico": ["Edit the emotions in the chart", "Emoties in de grafiek wijzigen"],
+  "Modifica emozioni attuali": ["Edit current emotions", "Huidige emoties wijzigen"],
   "Emozioni del diario": ["Diary emotions", "Emoties in je dagboek"],
   "Sono i pulsanti che trovi ogni giorno e le linee del grafico. Puoi seguirne da 1 a 8, scelte dalla ruota.": ["These are the buttons you find every day and the lines in the chart. You can follow 1 to 8, chosen from the wheel.", "Dit zijn de knoppen die je elke dag ziet en de lijnen in de grafiek. Je kunt er 1 tot 8 volgen, gekozen uit het wiel."],
   "Famiglia, con tutte le sue sfumature": ["Family, with all its shades", "Familie, met al haar nuances"],
@@ -3020,7 +3020,8 @@ VIEWS.diario = app => {
     <header class="top"><div><div class="label">${T("Le tue emozioni")}</div><h1>${T("Diario")}</h1></div></header>
     <div class="card dnow"><div class="label">${T("Adesso")} · ${T(SLOTS.find(x => x.k === slotNow()).n)}</div><b class="serif">${T("Come ti senti?")}</b>
       <p>${nowM.length ? `<span class="muted">${T("Segnate:")}</span> ${nowM.map(x => esc(emoName(x))).join(", ")}` : T("Compila il tuo diario delle emozioni: la ruota ti aiuta a trovare la parola giusta.")}</p>
-      <button class="btn wide" data-emos>${wheelIcon}${nowM.length ? T("Aggiungi un'emozione") : T("Segna le tue emozioni")}</button></div>
+      <button class="btn wide" data-emos>${wheelIcon}${nowM.length ? T("Aggiungi un'emozione") : T("Segna le tue emozioni")}</button>
+      <button class="btn ghost wide" data-track style="margin-top:10px">${T("Modifica emozioni attuali")}</button></div>
     <div class="cal-head"><button data-w="-1" aria-label="${T("Settimana precedente")}">‹</button>
       <div style="text-align:center"><b style="font-size:20px">${weekOff === 0 ? T("Questa settimana") : weekOff === -1 ? T("Settimana scorsa") : T("Settimana")}</b><div class="label" style="letter-spacing:.08em">${wl}</div></div>
       <button data-w="1" aria-label="${T("Settimana successiva")}" ${weekOff === 0 ? "disabled style='opacity:.3'" : ""}>›</button></div>
@@ -3029,7 +3030,6 @@ VIEWS.diario = app => {
       <details class="help"><summary>${T("Come leggere il grafico")}</summary><p>${T("Ogni linea è un'emozione del tuo diario, con le sue sfumature: il valore dice in quante fasce del giorno (mattina, pomeriggio, sera) l'hai provata, da 0 a 3. Quando due emozioni hanno lo stesso valore le linee scorrono affiancate. Tocca un giorno per i numeri esatti, una voce della legenda per isolarla.")}</p></details>
       <div class="legend" id="legend">${EMO.map(e => `<button class="lg${focusEmo === e.k ? " on" : ""}${focusEmo && focusEmo !== e.k ? " off" : ""}" data-f="${e.k}">${shapeIcon(e.k)}${esc(e.n)}</button>`).join("")}</div>
       <div class="chart" id="chart">${lineChart(330)}<div class="tip" id="tip" hidden></div></div>
-      <button class="btn ghost wide" data-track style="margin-top:14px">${T("Modifica le emozioni del grafico")}</button>
     </div>
     <h2><span>${T("Per emozione")}</span><span class="label">${T("Giorni di pratica: {0}", pr)}</span></h2>
     <div class="card sm">${EMO.map(e => `<div class="smr${focusEmo && focusEmo !== e.k ? " off" : ""}" style="--c:${emoCol(e.k)}">

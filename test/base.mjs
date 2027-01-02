@@ -134,7 +134,7 @@ check(await p.getAttribute('.fb a', 'href') === 'mailto:brodevapp@gmail.com?subj
 // quali emozioni seguire nel diario e nel grafico
 const tr = () => p.evaluate(() => S.track.map(e => e.k + e.s).join());
 await p.evaluate(() => { const d = getDay(today(), true); d.mood.p = ['sad', 'anger/hurt/devastated', 'anger/mad']; save(); });
-await p.click('[data-tab="diario"]'); await p.click('[data-track]'); await p.waitForTimeout(300); await noHScroll('Emozioni del diario'); await p.screenshot({ path: `${shots}/21-traccia.png`, fullPage: true });
+await p.click('[data-tab="diario"]'); await p.waitForTimeout(350); await p.screenshot({ path: `${shots}/25-diario.png` }); await p.click('.dnow [data-track]'); await p.waitForTimeout(300); await noHScroll('Emozioni del diario'); await p.screenshot({ path: `${shots}/21-traccia.png`, fullPage: true });
 await p.click('[data-del="disgust"]'); check(await tr() === 'joy0,anger1,sad2,fear3,surprise5', 'grafico: emozione eliminata, le altre tengono il colore');
 await p.click('[data-undo]'); check(await tr() === 'joy0,anger1,sad2,fear3,disgust4,surprise5', 'annulla: torna al suo posto');
 await p.click('[data-chg="disgust"]'); await p.click('.prow[data-w="joy"]'); await p.click('.prow[data-w="joy/peaceful"]'); await p.waitForTimeout(300); await p.screenshot({ path: `${shots}/22-cambia.png` });
