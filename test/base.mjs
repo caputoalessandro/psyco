@@ -80,6 +80,11 @@ await p.click('[data-tab="pratica"]'); await p.click('[data-tab="diario"]'); awa
 await p.evaluate(() => history.back()); await p.waitForTimeout(200);
 check(await atHome(), 'più tab di fila: un solo indietro torna alla home');
 
+// tasto per compilare il diario
+await p.click('[data-tab="diario"]'); await p.click('.dnow [data-emos]'); await p.waitForTimeout(150);
+await p.click('.prow[data-w="joy"]'); await p.click('.prow[data-w="joy/proud"]'); await p.click('[data-mark="joy/proud"]'); await p.click('[data-done]'); await p.waitForTimeout(250);
+check(/Orgoglioso/.test(await p.innerText('.dnow')), 'Diario: dal tasto in alto si segna come ci si sente adesso');
+await p.evaluate(() => { toggleMood(today(), slotNow(), 'joy/proud'); render(); }); await p.screenshot({ path: `${shots}/19-diario-tasto.png` });
 // grafico: tooltip e legenda
 await p.click('[data-tab="diario"]'); await p.waitForTimeout(200);
 await p.click('rect[data-i="0"]'); await p.waitForTimeout(100);
