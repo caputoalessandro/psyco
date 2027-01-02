@@ -7,7 +7,7 @@ Stile *carta e inchiostro*, minimal giapponese, con Ishi, un sassolino a inchios
 
 ## Cosa c'è
 - **Tre lingue**: italiano, inglese e olandese (Belgio), comprese guide, pillole e link. Al primo avvio è in inglese; la lingua si sceglie lì o dalle impostazioni.
-- **Su misura**: al primo avvio ognuno sceglie le proprie emozioni (da 1 a 8, da una libreria di 28 più quelle personali) e le pratiche da fare ogni giorno.
+- **Su misura**: al primo avvio ognuno sceglie le pratiche da fare ogni giorno.
 - **Oggi**: la frase del giorno (366, una per ogni giorno dell’anno, con spiegazione ed esempio pratico), le pratiche che hai scelto, il diario di mattina, pomeriggio e sera e una nota da ricordare.
 - **Pratica**
   - Respirazione: 4·7·8, respiro quadrato, coerenza cardiaca, sospiro calmante, espirazione lunga 4·6, triangolo. Un cerchio a pennello (ensō) che si espande e si contrae.
@@ -16,7 +16,8 @@ Stile *carta e inchiostro*, minimal giapponese, con Ishi, un sassolino a inchios
   - Pratiche personali: respiro, meditazione o abitudine.
   - Campana all'inizio e alla fine, schermo sempre acceso durante la pratica, giorni di pratica di fila.
 - **Sonno**: preoccupazioni da lasciare per la notte, affermazioni, cose belle, respiro e body scan.
-- **Diario**: per ogni fascia del giorno segni le emozioni che hai scelto, con una nota per ciascuna. Grafico settimanale dell'andamento (linee) e barre per ogni emozione, più il calendario del mese.
+- **Diario**: per ogni fascia del giorno segni come ti senti, con una nota per ciascuna emozione. Grafico settimanale dell'andamento (linee) e barre per ogni famiglia di emozioni, le parole della settimana e il calendario del mese.
+- **Ruota delle emozioni**: 6 famiglie, 36 emozioni, 72 sfumature. Chi non sa come si sente parte da ciò che nota nel corpo o tocca uno spicchio, legge quando si prova ogni emozione e segna la parola che gli somiglia.
 - **Quesiti**: domande da porti, con una risposta per ogni giorno e lo storico delle risposte. Si possono aggiungere, modificare ed eliminare.
 - **Note**: consigli dal libro che stai leggendo, con libro e pagina, ricerca, filtro per libro e note in evidenza.
 - **Impostazioni** (l'ingranaggio in alto a destra): palette Washi, Sumi (notte) e Wabi (terra), campana, backup ed esportazione.
@@ -26,6 +27,9 @@ Tutto resta sul telefono (`localStorage`, chiave `psyco.v1`): niente account. Fa
 
 Le visite sono contate con [GoatCounter](https://www.goatcounter.com), senza cookie; ciò che si scrive nell'app non viene inviato.
 
+## Feedback
+Idee, errori, cose che mancano: [brodevapp@gmail.com](mailto:brodevapp@gmail.com?subject=PSYCO%20-%20Feedback). Il pulsante è anche nell'app, in Oggi e nelle Impostazioni.
+
 ## Installazione
 È una PWA statica: `index.html`, `sw.js`, `manifest.webmanifest` e le icone. Pubblicala con GitHub Pages e aggiungila alla schermata Home: funziona anche offline.
 
@@ -33,6 +37,7 @@ Per ogni aggiornamento alza `VERSION` in `sw.js`.
 
 ## Per chi modifica il codice
 - **Testi**: il testo italiano è la chiave. `T("Oggi")` cerca la traduzione in `I18N` (`[inglese, olandese]`). Ogni testo nuovo va aggiunto lì.
+- **Ruota**: i testi delle emozioni sono in `WHEEL`, `"italiano|inglese|olandese"`. Le chiavi sono salvate nel diario: non rinominarle.
 - **Pillole**: `QUOTES.it`, `.en` e `.nl` hanno lo stesso ordine.
 - **Test** (serve Playwright): `node test/base.mjs .` e `node test/lingue.mjs .`
 

@@ -86,7 +86,7 @@ await p.click('rect[data-i="0"]'); await p.waitForTimeout(100);
 check(await p.isVisible('#tip'), 'grafico: tocco su un giorno mostra il dettaglio');
 await p.screenshot({ path: `${shots}/03b-diario-tooltip.png` });
 await p.click('[data-f="sad"]'); await p.waitForTimeout(200);
-check(await p.evaluate(() => document.querySelectorAll('.lg.off').length === 4), 'legenda: isola una emozione');
+check(await p.evaluate(() => document.querySelectorAll('.lg.off').length === 5), 'legenda: isola una emozione');
 await p.screenshot({ path: `${shots}/03c-diario-focus.png` });
 await p.click('[data-f="sad"]');
 await p.click('[data-pie="s"]'); await p.waitForTimeout(100);
@@ -102,6 +102,26 @@ await p.screenshot({ path: `${shots}/05-giorno.png`, fullPage: true });
 await p.evaluate(() => history.back()); await p.waitForTimeout(150);
 await p.evaluate(() => history.back()); await p.waitForTimeout(150);
 check(await atHome(), 'giorno → diario → home con due indietro');
+
+// ruota: dal diario alla parola precisa, indietro un livello alla volta
+await p.click('#diary .row:nth-child(2) [data-ruota]'); await p.waitForTimeout(250);
+check(await p.locator('.wheel .wseg').count() === 114, 'ruota intera: 6 famiglie, 36 emozioni, 72 sfumature');
+await noHScroll('Ruota'); await p.screenshot({ path: `${shots}/17-ruota.png`, fullPage: true });
+await p.locator('.wheel [data-w="anger/hurt"]').click(); await p.waitForTimeout(250);
+check(await p.locator('.wheel .wseg').count() === 25 && await p.isVisible('.wsel [data-mark="anger/hurt/devastated"]'), 'tocco su uno spicchio: famiglia ingrandita con la parola aperta');
+await p.click('[data-mark="anger/hurt"]'); await p.screenshot({ path: `${shots}/18-ruota-famiglia.png`, fullPage: true });
+await noHScroll('Ruota, famiglia');
+await p.evaluate(() => history.back()); await p.waitForTimeout(150);
+check(await p.locator('.wheel .wseg').count() === 114, 'indietro dalla famiglia alla ruota intera');
+await p.click('.prow[data-w="fear"]'); await p.waitForTimeout(150);
+check(await p.locator('#wp .prow').count() === 6, 'dal corpo alla famiglia: tutte le emozioni con la descrizione');
+await p.click('.prow[data-w="fear/anxious"]'); await p.click('[data-mark="fear/anxious/worried"]'); await p.click('[data-mark="fear"]'); await p.click('[data-mark="fear"]');
+await p.click('[data-done]'); await p.waitForTimeout(250);
+check(await atHome() && /Ferito/.test(await p.innerText('#diary .row:nth-child(2) .emo.on >> nth=-2')), 'Fatto: si torna in Oggi con le parole segnate');
+check(await p.evaluate(() => scrollY > 0), 'tornando in Oggi si ritrova il punto di prima');
+check(await p.evaluate(() => { const m = getDay(today()).mood.p; return m.includes('anger/hurt') && m.includes('fear/anxious/worried') && weekData(0).find(d => d.k === today()).v.anger >= 1; }), 'parole salvate e contate nella loro famiglia');
+check(await p.evaluate(() => WHEEL.length === 6 && Object.values(EMO_NAMES).every(n => n.split('|').length === 3 && n.split('|').every(Boolean)) && WHEEL.every(f => f[2].split('|').length === 3 && f[3].every(s => s[2].split('|').length === 3 && s[3].length === 2))), 'ruota completa nelle tre lingue');
+check(await p.getAttribute('.fb a', 'href') === 'mailto:brodevapp@gmail.com?subject=PSYCO%20-%20Feedback', 'feedback in Oggi: email con oggetto');
 
 // diario dalla home persiste
 const before = await p.$$eval('#diary .emo.on', x => x.length);

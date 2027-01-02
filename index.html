@@ -19,7 +19,7 @@
 :root{
   --bg:#F4EFE6;--card:#FBF8F2;--ink:#1F1B16;--muted:#5C5249;--line:#D9D0C2;
   --accent:#A8322A;--deep:#1F1B16;--on-deep:#F4EFE6;
-  --e0:#C08A12;--e1:#C0392B;--e2:#2B6CB0;--e3:#9B7BD9;--e4:#3D8A47;--e5:#953178;--e6:#01C2AD;--e7:#7A4107;
+  --e0:#3D8751;--e1:#2044AC;--e2:#3FA4CD;--e3:#954F86;--e4:#D64506;--e5:#BF9A23;
   --serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",Georgia,serif;
   --sans:"Zen Kaku Gothic New",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
@@ -275,7 +275,33 @@ body.night nav.tabs{background:var(--bg)}
 .past p{font:18px/1.6 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere}
 .saved{font-size:14px;color:var(--muted);min-height:1.5em;margin-top:6px}
 .input{width:100%;border:1px solid var(--line);border-radius:4px;background:var(--card);padding:12px;font:19px/1.5 var(--serif);outline:none;resize:vertical}
-/* scelta emozioni e pratiche, primo avvio */
+/* ruota delle emozioni */
+.wchip{border-style:dashed;border-color:var(--muted);color:var(--ink);padding-left:9px}
+.wheel{display:block;width:calc(100% + 24px);margin:14px -12px 6px;user-select:none;-webkit-user-select:none}
+.wheel text{fill:var(--ink);font-family:var(--sans);font-weight:500;pointer-events:none}
+.wseg{cursor:pointer}
+.wseg>path:first-child,.wseg>circle{stroke:var(--card);stroke-width:1.5}
+.wseg.on text{font-weight:700}
+.wseg.sel>path:first-child{stroke:var(--ink);stroke-width:2.5}
+#wp{scroll-margin-bottom:96px}
+.wdot{width:14px;height:14px;border-radius:50%;background:var(--c);flex:none}
+.wsel{margin-top:10px;border-color:var(--c)}
+.wsel>b{font-size:22px}
+.wsel>p{margin:2px 0 14px}
+.wsel .label{margin-bottom:8px;letter-spacing:.08em}
+.wall{margin-top:12px;font-size:15px;color:var(--accent);min-height:44px}
+.wfam{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:14px 0 18px;font-size:15px}
+.wbar{position:sticky;bottom:0;display:flex;align-items:center;gap:12px;background:var(--bg);border-top:1px solid var(--line);margin-top:18px;padding:10px 0 calc(env(safe-area-inset-bottom) + 10px)}
+.wbar p{flex:1;min-width:0;font-size:15px;line-height:1.4;max-height:4.2em;overflow:auto}
+.words{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin-top:6px}
+.words .label{width:100%}
+.words span{display:inline-flex;align-items:center;gap:6px}
+.words i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.fb b{font-size:19px}
+.fb p{font-size:16px;margin:2px 0 12px}
+.fb a{text-decoration:none}
+.fb small{display:block;text-align:center;font-size:14px;color:var(--muted);margin-top:8px;user-select:all;-webkit-user-select:all}
+/* scelta delle pratiche, primo avvio */
 .picker{margin-top:16px}
 .picker h3{font:600 17px var(--serif);margin:20px 0 10px}
 .picker h3:first-of-type{margin-top:6px}
@@ -324,11 +350,11 @@ body.night nav.tabs{background:var(--bg)}
 const KEY = "psyco.v1";
 const PALETTES = {
   washi: { name:"Washi", desc:"Carta", "--bg":"#F4EFE6","--card":"#FBF8F2","--ink":"#1F1B16","--muted":"#5C5249","--line":"#D9D0C2","--accent":"#A8322A","--deep":"#1F1B16","--on-deep":"#F4EFE6",
-           "--e0":"#C08A12","--e1":"#C0392B","--e2":"#2B6CB0","--e3":"#9B7BD9","--e4":"#3D8A47","--e5":"#953178","--e6":"#01C2AD","--e7":"#7A4107" },
+           "--e0":"#3D8751","--e1":"#2044AC","--e2":"#3FA4CD","--e3":"#954F86","--e4":"#D64506","--e5":"#BF9A23" },
   sumi:  { name:"Sumi", desc:"Notte", "--bg":"#1A1815","--card":"#24211D","--ink":"#EDE6DA","--muted":"#B5AB9E","--line":"#3A352F","--accent":"#D9685C","--deep":"#EDE6DA","--on-deep":"#1A1815",
-           "--e0":"#C4922A","--e1":"#DB5248","--e2":"#336CC8","--e3":"#A888E2","--e4":"#47A05A","--e5":"#E240B0","--e6":"#00ADD8","--e7":"#8B4C0C" },
+           "--e0":"#38894E","--e1":"#3061E7","--e2":"#3FA5D2","--e3":"#A553A2","--e4":"#D94911","--e5":"#BA9C0F" },
   wabi:  { name:"Wabi", desc:"Terra", "--bg":"#EFE9DF","--card":"#F7F2EA","--ink":"#2B2620","--muted":"#5B5045","--line":"#D6CCBC","--accent":"#8A4A2C","--deep":"#4E5A40","--on-deep":"#F7F2EA",
-           "--e0":"#B07D10","--e1":"#B5362A","--e2":"#2867A8","--e3":"#9A7AD8","--e4":"#3B8545","--e5":"#953178","--e6":"#01C2AD","--e7":"#7A4107" }
+           "--e0":"#3D8751","--e1":"#2044AC","--e2":"#3FA4CD","--e3":"#954F86","--e4":"#D64506","--e5":"#BF9A23" }
 };
 const SLOTS = [
   { k:"m", n:"Mattina", h:"fino alle 12" }, { k:"p", n:"Pomeriggio", h:"12 — 18" }, { k:"s", n:"Sera", h:"dalle 18" }
@@ -453,6 +479,8 @@ const T = (s, ...a) => { const r = S.lang === "it" ? s : I18N[s]?.[S.lang === "e
 const LOC = () => LANGS[S.lang][1], WD = () => LANGS[S.lang][2];
 
 const I18N = {
+  "Eliminare \"{0}\"?": ["Delete \"{0}\"?", "\"{0}\" verwijderen?"],
+  "Chiudi": ["Close", "Sluiten"],
   "Oggi": ["Today", "Vandaag"],
   "Pratica": ["Practice", "Oefenen"],
   "Sonno": ["Sleep", "Slaap"],
@@ -483,12 +511,9 @@ const I18N = {
   "Carta": ["Paper", "Papier"],
   "Notte": ["Night", "Nacht"],
   "Terra": ["Earth", "Aarde"],
-  "Gioia": ["Joy", "Vreugde"],
-  "Rabbia": ["Anger", "Boosheid"],
   "Tristezza": ["Sadness", "Verdriet"],
   "Paura": ["Fear", "Angst"],
   "Disgusto": ["Disgust", "Walging"],
-  "Sorpresa": ["Surprise", "Verrassing"],
   "Calma": ["Calm", "Rust"],
   "Gratitudine": ["Gratitude", "Dankbaarheid"],
   "Amore": ["Love", "Liefde"],
@@ -511,28 +536,15 @@ const I18N = {
   "Noia": ["Boredom", "Verveling"],
   "Stanchezza": ["Tiredness", "Vermoeidheid"],
   "Vuoto": ["Emptiness", "Leegte"],
-  "Di base": ["Basic", "Basis"],
-  "Piacevoli": ["Pleasant", "Aangenaam"],
-  "Difficili": ["Difficult", "Moeilijk"],
-  "Le mie": ["My own", "Van mij"],
   "che cosa l'ha fatta nascere?": ["what brought it about?", "wat bracht ze mee?"],
   "che cosa l'ha accesa?": ["what set it off?", "wat maakte je boos?"],
   "che cosa l'ha portata?": ["what brought it on?", "waar kwam het vandaan?"],
   "di che cosa avevi paura?": ["what were you afraid of?", "waar was je bang voor?"],
   "che cosa ti ha dato fastidio?": ["what bothered you?", "wat stootte je af?"],
   "da dove arriva?": ["where does it come from?", "waar komt het vandaan?"],
-  "Emozioni del diario": ["Diary emotions", "Emoties in je dagboek"],
-  "Scegli le emozioni che vuoi ritrovare ogni giorno, da 1 a 8. Con poche il diario resta veloce da compilare.": ["Choose the emotions you want to find every day, from 1 to 8. With just a few, the diary stays quick to fill in.", "Kies de emoties die je elke dag wilt terugvinden, van 1 tot 8. Met enkele blijft je dagboek snel ingevuld."],
-  "Se togli un'emozione, i giorni in cui l'hai già segnata restano salvati.": ["If you remove an emotion, the days on which you already marked it stay saved.", "Als je een emotie verwijdert, blijven de dagen waarop je ze al aanduidde bewaard."],
-  "Ne puoi scegliere al massimo 8: togline una per fare posto.": ["You can choose 8 at most: remove one to make room.", "Je kunt er hoogstens 8 kiezen: haal er een weg om plaats te maken."],
-  "Ne serve almeno una.": ["You need at least one.", "Je hebt er minstens één nodig."],
-  "Aggiungi un'emozione tua": ["Add an emotion of your own", "Voeg een eigen emotie toe"],
-  "Es. Tenerezza": ["E.g. Tenderness", "Bv. Tederheid"],
-  "Eliminare \"{0}\" dalla lista?": ["Delete \"{0}\" from the list?", "\"{0}\" uit de lijst verwijderen?"],
   "{0} scelte": ["{0} chosen", "{0} gekozen"],
-  "Non più in lista:": ["No longer in your list:", "Niet meer in je lijst:"],
   "Benvenuto in PSYCO": ["Welcome to PSYCO", "Welkom bij PSYCO"],
-  "Uno spazio piccolo e tranquillo per accompagnare il lavoro su di te. Bastano tre passi, e potrai cambiare tutto dalle impostazioni.": ["A small, quiet space to go along with your work on yourself. It takes three steps, and you can change everything later in the settings.", "Een kleine, rustige plek naast het werk aan jezelf. Drie stappen volstaan, en je kunt later alles aanpassen bij de instellingen."],
+  "Uno spazio piccolo e tranquillo per accompagnare il lavoro su di te. Bastano due passi, e potrai cambiare tutto dalle impostazioni.": ["A small, quiet space to go along with your work on yourself. It takes two steps, and you can change everything later in the settings.", "Een kleine, rustige plek naast het werk aan jezelf. Twee stappen volstaan, en je kunt later alles aanpassen bij de instellingen."],
   "Lingua": ["Language", "Taal"],
   "Passo {0} di {1}": ["Step {0} of {1}", "Stap {0} van {1}"],
   "Le tue emozioni": ["Your emotions", "Je emoties"],
@@ -597,7 +609,6 @@ const I18N = {
   "Una frase per riga. Le frasi compaiono una dopo l'altra, distribuite nella durata.&#10;Lascia vuoto per un timer in silenzio.": ["One sentence per line. They appear one after another, spread over the duration.&#10;Leave empty for a silent timer.", "Eén zin per regel. Ze verschijnen na elkaar, verdeeld over de duur.&#10;Laat leeg voor een stille timer."],
   "Un'abitudine non ha timer: la spunti in Oggi quando l'hai fatta.": ["A habit has no timer: tick it off in Today when you have done it.", "Een gewoonte heeft geen timer: vink ze bij Vandaag af als je ze gedaan hebt."],
   "Elimina pratica": ["Delete practice", "Oefening verwijderen"],
-  "Eliminare \"{0}\"?": ["Delete \"{0}\"?", "\"{0}\" verwijderen?"],
   "Il mio respiro": ["My breath", "Mijn adem"],
   "La mia meditazione": ["My meditation", "Mijn meditatie"],
   "La mia abitudine": ["My habit", "Mijn gewoonte"],
@@ -838,7 +849,7 @@ const I18N = {
   "(1 volta)": ["(once)", "(1 keer)"],
   "Ancora nessuna emozione segnata in questa settimana.": ["No emotions marked this week yet.", "Nog geen emoties aangeduid deze week."],
   "Come leggere il grafico": ["How to read the chart", "Zo lees je de grafiek"],
-  "Ogni linea è un'emozione: il valore dice in quante fasce del giorno (mattina, pomeriggio, sera) l'hai provata, da 0 a 3. Quando due emozioni hanno lo stesso valore le linee scorrono affiancate. Tocca un giorno per i numeri esatti, una voce della legenda per isolarla.": ["Each line is an emotion: the value says in how many parts of the day (morning, afternoon, evening) you felt it, from 0 to 3. When two emotions have the same value, their lines run side by side. Tap a day for the exact numbers, or an item in the legend to isolate it.", "Elke lijn is een emotie: de waarde zegt in hoeveel delen van de dag (ochtend, namiddag, avond) je ze voelde, van 0 tot 3. Hebben twee emoties dezelfde waarde, dan lopen de lijnen naast elkaar. Tik op een dag voor de juiste cijfers, of op een item in de legende om het apart te zien."],
+  "Ogni linea è una famiglia di emozioni, con tutte le sue sfumature: il valore dice in quante fasce del giorno (mattina, pomeriggio, sera) l'hai provata, da 0 a 3. Quando due emozioni hanno lo stesso valore le linee scorrono affiancate. Tocca un giorno per i numeri esatti, una voce della legenda per isolarla.": ["Each line is a family of emotions, with all its shades: the value says in how many parts of the day (morning, afternoon, evening) you felt it, from 0 to 3. When two emotions have the same value, their lines run side by side. Tap a day for the exact numbers, or an item in the legend to isolate it.", "Elke lijn is een familie van emoties, met al haar nuances: de waarde zegt in hoeveel delen van de dag (ochtend, namiddag, avond) je ze voelde, van 0 tot 3. Hebben twee emoties dezelfde waarde, dan lopen de lijnen naast elkaar. Tik op een dag voor de juiste cijfers, of op een item in de legende om het apart te zien."],
   "Andamento delle emozioni nella settimana": ["Emotions over the week", "Verloop van je emoties deze week"],
   "Per emozione": ["By emotion", "Per emotie"],
   "Giorni di pratica: {0}": ["Days of practice: {0}", "Dagen geoefend: {0}"],
@@ -855,7 +866,6 @@ const I18N = {
   "Nessuna pratica registrata.": ["No practice recorded.", "Geen oefening genoteerd."],
   "Com'è andata?": ["How did it go?", "Hoe is het gegaan?"],
   "Puoi ancora aggiungere o correggere.": ["You can still add or correct.", "Je kunt nog aanvullen of verbeteren."],
-  "Scegli le emozioni": ["Choose emotions", "Kies emoties"],
   "Come sarebbe la mia vita se fosse in linea con i miei valori?": ["What would my life be like if it were in line with my values?", "Hoe zou mijn leven eruitzien als het bij mijn waarden aansloot?"],
   "Domande da pormi": ["Questions to ask myself", "Vragen aan mezelf"],
   "{0} risposte": ["{0} answers", "{0} antwoorden"],
@@ -937,7 +947,6 @@ const I18N = {
   "Eliminare questa nota?": ["Delete this note?", "Deze notitie verwijderen?"],
   "Palette": ["Palette", "Kleuren"],
   "Personalizza": ["Personalise", "Personaliseren"],
-  "Scegli quali compaiono nel diario": ["Choose which ones appear in the diary", "Kies welke in je dagboek staan"],
   "Scegli che cosa fare ogni giorno": ["Choose what to do every day", "Kies wat je elke dag wilt doen"],
   "Campana": ["Bell", "Bel"],
   "Suona all'inizio e alla fine": ["Rings at the start and at the end", "Klinkt bij het begin en op het einde"],
@@ -951,33 +960,94 @@ const I18N = {
   "Ultima conferma: non si può annullare.": ["Last confirmation: this cannot be undone.", "Laatste bevestiging: dit kun je niet ongedaan maken."],
   "Sostituire i dati attuali con quelli del backup?": ["Replace your current data with the backup?", "Je huidige gegevens vervangen door de back-up?"],
   "Backup importato.": ["Backup imported.", "Back-up geïmporteerd."],
-  "Questo file non sembra un backup di PSYCO.": ["This file does not look like a PSYCO backup.", "Dit bestand lijkt geen PSYCO-back-up."]
+  "Questo file non sembra un backup di PSYCO.": ["This file does not look like a PSYCO backup.", "Dit bestand lijkt geen PSYCO-back-up."],
+  "Trova la parola": ["Find the word", "Vind het woord"],
+  "Esplora la ruota": ["Explore the wheel", "Verken het wiel"],
+  "Tutta la ruota": ["The whole wheel", "Het hele wiel"],
+  "Tocca la parola che ti somiglia di più.": ["Tap the word that feels most like you.", "Tik op het woord dat het best bij je past."],
+  "Come mi sento?": ["How do I feel?", "Hoe voel ik me?"],
+  "Non serve saperlo già. Tocca uno spicchio per ingrandirlo, oppure parti da ciò che senti nel corpo.": ["You don't need to know yet. Tap a slice to enlarge it, or start from what you feel in your body.", "Je hoeft het nog niet te weten. Tik op een stuk om het te vergroten, of vertrek van wat je in je lichaam voelt."],
+  "Che cosa noti nel corpo?": ["What do you notice in your body?", "Wat merk je in je lichaam?"],
+  "Forse: {0}": ["Perhaps: {0}", "Misschien: {0}"],
+  "Va bene anche non trovare la parola: puoi fermarti a una famiglia, o tornare più tardi.": ["It's fine not to find the word: you can stop at a family, or come back later.", "Het is ook goed als je het woord niet vindt: je kunt bij een familie blijven, of later terugkomen."],
+  "Quale parola ti somiglia di più?": ["Which word feels most like you?", "Welk woord past het best bij je?"],
+  "Vedi tutte le parole": ["See all the words", "Alle woorden bekijken"],
+  "Non trovi la parola giusta? Basta la famiglia:": ["Can't find the right word? The family is enough:", "Vind je het juiste woord niet? De familie volstaat:"],
+  "Segnate:": ["Marked:", "Aangeduid:"],
+  "Ancora niente di segnato": ["Nothing marked yet", "Nog niets aangeduid"],
+  "Le parole della settimana": ["This week's words", "De woorden van de week"],
+  "Aiutami a migliorare PSYCO": ["Help me improve PSYCO", "Help me om PSYCO te verbeteren"],
+  "Un'idea, un errore, qualcosa che ti manca? Ogni messaggio è utile.": ["An idea, a bug, something missing? Every message helps.", "Een idee, een fout, iets wat je mist? Elk bericht helpt."],
+  "Scrivi un feedback": ["Send feedback", "Stuur feedback"],
+  "Feedback": ["Feedback", "Feedback"]
 };
 
-/* ============ Emozioni ============ */
-/* [chiave, nome, espressione di Ishi]. Ogni persona ne sceglie da 1 a 8: il colore e la forma dipendono dal posto (slot) assegnato. */
-const EMO_MAX = 8;
-const EMO_LIB = [
-  ["Di base", [["joy","Gioia","joy"],["anger","Rabbia","anger"],["sad","Tristezza","sad"],["fear","Paura","fear"],["disgust","Disgusto","disgust"],["surprise","Sorpresa","fear"]]],
-  ["Piacevoli", [["calmness","Calma","calm"],["gratitude","Gratitudine","joy"],["love","Amore","joy"],["hope","Speranza","joy"],["pride","Orgoglio","joy"],["excitement","Entusiasmo","joy"],["curiosity","Curiosità","calm"],["relief","Sollievo","calm"]]],
-  ["Difficili", [["anxiety","Ansia","fear"],["stress","Stress","anger"],["frustration","Frustrazione","anger"],["lonely","Solitudine","sad"],["shame","Vergogna","sad"],["guilt","Senso di colpa","sad"],["jealousy","Gelosia","anger"],["envy","Invidia","disgust"],["letdown","Delusione","sad"],["nostalgia","Nostalgia","sad"],["confusion","Confusione","disgust"],["boredom","Noia","disgust"],["tired","Stanchezza","sad"],["empty","Vuoto","sad"]]]
+/* ============ Emozioni: la ruota ============ */
+/* Sei famiglie → 36 emozioni → 72 sfumature, in senso orario dall'alto. Testi "italiano|inglese|olandese".
+   Il diario salva la chiave completa ("anger", "anger/hurt", "anger/hurt/devastated"): non rinominare le chiavi.
+   Famiglia: [chiave, nome, segnali del corpo, emozioni]. Emozione: [chiave, nome, quando la si prova, sfumature]. */
+const WHEEL = [
+  ["anger", "Rabbia|Anger|Boosheid", "Calore, mascella o pugni stretti, voglia di reagire.|Heat, a tight jaw or fists, an urge to react.|Warmte, gespannen kaken of vuisten, zin om te reageren.", [
+    ["aggressive", "Aggressivo|Aggressive|Agressief", "Hai voglia di attaccare, alzare la voce, rompere qualcosa.|You feel like attacking, raising your voice, breaking something.|Je hebt zin om aan te vallen, te roepen, iets stuk te maken.", [["hostile","Ostile|Hostile|Vijandig"],["provoked","Provocato|Provoked|Uitgedaagd"]]],
+    ["critical", "Critico|Critical|Kritisch", "Vedi soprattutto ciò che non va, negli altri o in te.|You mostly see what is wrong, in others or in yourself.|Je ziet vooral wat er fout loopt, bij anderen of bij jezelf.", [["sarcastic","Sarcastico|Sarcastic|Sarcastisch"],["sceptical","Scettico|Sceptical|Sceptisch"]]],
+    ["distant", "Distaccato|Distant|Afstandelijk", "Ti allontani per non farti toccare da ciò che succede.|You pull away so that what happens cannot touch you.|Je neemt afstand zodat het je niet raakt.", [["suspicious","Sospettoso|Suspicious|Achterdochtig"],["withdrawn","Asociale|Withdrawn|Teruggetrokken"]]],
+    ["frustrated", "Frustrato|Frustrated|Gefrustreerd", "Ci provi, ma qualcosa continua a bloccarti.|You keep trying, but something keeps blocking you.|Je probeert, maar iets blijft je tegenhouden.", [["infuriated","Infuriato|Infuriated|Razend"],["irritated","Irritato|Irritated|Geïrriteerd"]]],
+    ["hateful", "Detestabile|Hateful|Haatdragend", "Un torto ti è rimasto dentro e non riesci a lasciarlo andare.|A wrong has stayed with you and you cannot let it go.|Een onrecht blijft in je zitten en je krijgt het niet losgelaten.", [["resentful","Rancoroso|Resentful|Rancuneus"],["violated","Violato|Violated|Geschonden"]]],
+    ["hurt", "Ferito|Hurt|Gekwetst", "Qualcosa che è stato detto o fatto ti ha fatto male.|Something that was said or done has hurt you.|Iets wat gezegd of gedaan werd, deed je pijn.", [["devastated","Devastato|Devastated|Kapot"],["embarrassed","Imbarazzato|Embarrassed|Gegeneerd"]]],
+    ["mad", "Arrabbiato|Mad|Kwaad", "Senti che è stato superato un limite, e lo senti forte.|You feel a line has been crossed, and you feel it strongly.|Je voelt dat er een grens overschreden is, en je voelt het sterk.", [["enraged","Imbestialito|Enraged|Woedend"],["furious","Furioso|Furious|Furieus"]]],
+    ["threatened", "Minacciato|Threatened|Bedreigd", "Temi di perdere qualcosa o qualcuno, e ti metti in difesa.|You fear losing something or someone, and you go on the defensive.|Je vreest iets of iemand te verliezen en gaat in de verdediging.", [["insecure","Insicuro|Insecure|Onzeker"],["jealous","Geloso|Jealous|Jaloers"]]] ]],
+  ["disgust", "Disgusto|Disgust|Walging", "Stomaco chiuso, smorfia, voglia di allontanarti.|A closed stomach, a grimace, an urge to move away.|Een dichte maag, een grimas, zin om weg te gaan.", [
+    ["avoidance", "Sfuggevole|Avoidant|Vermijdend", "Preferisci girare alla larga, rimandare, non pensarci.|You would rather steer clear, put it off, not think about it.|Je gaat het liever uit de weg, stelt uit, denkt er niet aan.", [["aversion","Avversione|Averse|Afkerig"],["hesitant","Esitante|Hesitant|Aarzelend"]]],
+    ["awful", "Orrore|Horror|Afschuw", "Qualcosa ti sembra inaccettabile, quasi da non poter guardare.|Something feels unacceptable, almost impossible to look at.|Iets lijkt onaanvaardbaar, bijna niet om aan te zien.", [["detestable","Detestabile|Detestable|Verfoeilijk"],["revulsion","Repulsione|Revulsion|Weerzin"]]],
+    ["disappointed", "Deluso|Disappointed|Ontgoocheld", "Ti aspettavi altro, da qualcuno o da te.|You expected something else, from someone or from yourself.|Je had iets anders verwacht, van iemand of van jezelf.", [["repugnant","Ripugnante|Repelled|Afgestoten"],["revolted","Ribelle|Revolted|In opstand"]]],
+    ["disapproval", "Disapprovazione|Disapproval|Afkeuring", "Ciò che vedi va contro i tuoi valori.|What you see goes against your values.|Wat je ziet, botst met je waarden.", [["judgmental","Giudicante|Judgmental|Veroordelend"],["loathing","Disgustato|Disgusted|Vol walging"]]] ]],
+  ["fear", "Paura|Fear|Angst", "Cuore veloce, respiro corto, voglia di scappare o di bloccarti.|A fast heart, short breath, an urge to run or freeze.|Een snel hart, korte adem, zin om te vluchten of te bevriezen.", [
+    ["anxious", "Ansioso|Anxious|Angstig", "La mente corre avanti e immagina che cosa può andare storto.|Your mind races ahead, imagining what could go wrong.|Je gedachten lopen vooruit en zien wat er fout kan gaan.", [["overwhelmed","Sopraffatto|Overwhelmed|Overweldigd"],["worried","Preoccupato|Worried|Bezorgd"]]],
+    ["humiliated", "Umiliato|Humiliated|Vernederd", "Ti hanno fatto sentire piccolo, magari davanti ad altri.|You were made to feel small, perhaps in front of others.|Iemand deed je klein voelen, misschien waar anderen bij waren.", [["disrespected","Irrispettato|Disrespected|Geminacht"],["ridiculed","Ridicolizzato|Ridiculed|Bespot"]]],
+    ["insecure", "Insicuro|Insecure|Onzeker", "Dubiti di te e di quanto vali.|You doubt yourself and your worth.|Je twijfelt aan jezelf en aan wat je waard bent.", [["inadequate","Inadeguato|Inadequate|Ontoereikend"],["inferior","Inferiore|Inferior|Minderwaardig"]]],
+    ["rejected", "Respinto|Rejected|Afgewezen", "Ti senti escluso, o temi di non essere voluto.|You feel left out, or fear you are not wanted.|Je voelt je uitgesloten, of vreest dat je niet gewenst bent.", [["alienated","Alienato|Alienated|Vervreemd"],["inadequate","Inadeguato|Inadequate|Ontoereikend"]]],
+    ["scared", "Impaurito|Scared|Bang", "Avverti un pericolo, vero o possibile.|You sense a danger, real or possible.|Je voelt gevaar, echt of mogelijk.", [["frightened","Spaventato|Frightened|Geschrokken"],["terrified","Terrorizzato|Terrified|Doodsbang"]]],
+    ["submissive", "Sottomesso|Submissive|Onderdanig", "Metti da parte ciò che vuoi, per paura della reazione altrui.|You set aside what you want, afraid of how others will react.|Je zet opzij wat je wilt, uit angst voor de reactie van anderen.", [["insignificant","Insignificante|Insignificant|Onbeduidend"],["worthless","Indegno|Worthless|Waardeloos"]]] ]],
+  ["joy", "Felicità|Happiness|Geluk", "Petto leggero, energia, voglia di sorridere o di stare con qualcuno.|A light chest, energy, an urge to smile or be with someone.|Een licht gevoel in je borst, energie, zin om te lachen of bij iemand te zijn.", [
+    ["accepted", "Accettato|Accepted|Aanvaard", "Puoi essere come sei, e va bene così.|You can be as you are, and that is fine.|Je mag zijn wie je bent, en dat is goed.", [["fulfilled","Soddisfatto|Fulfilled|Voldaan"],["respected","Rispettato|Respected|Gerespecteerd"]]],
+    ["interested", "Interessato|Interested|Geïnteresseerd", "Qualcosa attira la tua attenzione e vuoi saperne di più.|Something draws your attention and you want to know more.|Iets trekt je aandacht en je wilt er meer over weten.", [["amused","Divertito|Amused|Geamuseerd"],["inquisitive","Curioso|Curious|Nieuwsgierig"]]],
+    ["intimate", "Intimo|Intimate|Intiem", "Ti senti vicino a qualcuno, senza difese.|You feel close to someone, with no defences.|Je voelt je dicht bij iemand, zonder verdediging.", [["playful","Giocoso|Playful|Speels"],["sensitive","Delicato|Sensitive|Gevoelig"]]],
+    ["joyful", "Gioioso|Joyful|Vrolijk", "Un'allegria che riempie e che vorresti condividere.|A gladness that fills you and that you want to share.|Een blijheid die je vult en die je wilt delen.", [["ecstatic","Estasiato|Ecstatic|Extatisch"],["liberated","Liberato|Liberated|Bevrijd"]]],
+    ["optimistic", "Ottimista|Optimistic|Optimistisch", "Guardi avanti e pensi che possa andare bene.|You look ahead and think it can turn out well.|Je kijkt vooruit en denkt dat het goed kan komen.", [["inspired","Ispirato|Inspired|Geïnspireerd"],["open","Aperto|Open|Open"]]],
+    ["peaceful", "Tranquillo|Peaceful|Vredig", "Il corpo è morbido e non hai fretta.|Your body is soft and you are in no hurry.|Je lichaam is zacht en je hebt geen haast.", [["hopeful","Speranzoso|Hopeful|Hoopvol"],["loving","Amorevole|Loving|Liefdevol"]]],
+    ["powerful", "Potente|Powerful|Krachtig", "Senti di potercela fare e di avere voce in capitolo.|You feel you can do it and that you have a say.|Je voelt dat je het aankunt en dat je stem telt.", [["courageous","Coraggioso|Courageous|Moedig"],["provocative","Provocatorio|Provocative|Uitdagend"]]],
+    ["proud", "Orgoglioso|Proud|Trots", "Riconosci il valore di qualcosa che hai fatto o che sei.|You recognise the worth of something you did or are.|Je ziet de waarde van iets wat je deed of bent.", [["confident","Fiducioso|Confident|Zelfzeker"],["important","Importante|Important|Belangrijk"]]] ]],
+  ["sad", "Tristezza|Sadness|Verdriet", "Peso sul petto, poca energia, voglia di piangere o di ritirarti.|A weight on your chest, little energy, an urge to cry or withdraw.|Een gewicht op je borst, weinig energie, zin om te huilen of je terug te trekken.", [
+    ["abandoned", "Abbandonato|Abandoned|Verlaten", "Qualcuno su cui contavi non c'è, o non c'è stato.|Someone you counted on is not there, or was not.|Iemand op wie je rekende is er niet, of was er niet.", [["ignored","Ignorato|Ignored|Genegeerd"],["victimised","Vittimizzato|Victimised|Slachtoffer"]]],
+    ["bored", "Annoiato|Bored|Verveeld", "Niente ti prende, il tempo non passa.|Nothing grabs you, time does not pass.|Niets boeit je, de tijd gaat niet vooruit.", [["apathetic","Apatico|Apathetic|Apathisch"],["indifferent","Indifferente|Indifferent|Onverschillig"]]],
+    ["depressed", "Depresso|Depressed|Neerslachtig", "Tutto pesa, anche le cose che di solito ti piacciono.|Everything feels heavy, even the things you usually enjoy.|Alles weegt, ook de dingen die je anders graag doet.", [["empty","Vuoto|Empty|Leeg"],["inferior","Inferiore|Inferior|Minderwaardig"]]],
+    ["despair", "Disperato|Despairing|Wanhopig", "Non vedi una via d'uscita, almeno adesso.|You cannot see a way out, at least right now.|Je ziet geen uitweg, toch niet op dit moment.", [["powerless","Impotente|Powerless|Machteloos"],["vulnerable","Vulnerabile|Vulnerable|Kwetsbaar"]]],
+    ["guilty", "Colpevole|Guilty|Schuldig", "Pensi di aver fatto un torto, o di non aver fatto abbastanza.|You think you did something wrong, or did not do enough.|Je denkt dat je iets fout deed, of niet genoeg deed.", [["ashamed","Disonorevole|Ashamed|Beschaamd"],["remorseful","Pentito|Remorseful|Berouwvol"]]],
+    ["lonely", "Solo|Lonely|Eenzaam", "Ti manca qualcuno che ti capisca, anche se c'è gente intorno.|You miss someone who understands you, even with people around.|Je mist iemand die je begrijpt, ook al zijn er mensen om je heen.", [["abandoned","Abbandonato|Abandoned|Verlaten"],["isolated","Isolato|Isolated|Geïsoleerd"]]] ]],
+  ["surprise", "Sorpresa|Surprise|Verrassing", "Occhi aperti, respiro sospeso, un attimo di stop.|Wide eyes, held breath, a moment of pause.|Grote ogen, ingehouden adem, even stilvallen.", [
+    ["amazed", "Stupito|Amazed|Verbaasd", "È successo qualcosa di più grande di quanto immaginavi.|Something happened that is bigger than you imagined.|Er gebeurde iets groters dan je had gedacht.", [["astonished","Stupito|Astonished|Verbluft"],["awe","Meravigliato|In awe|Vol ontzag"]]],
+    ["confused", "Confuso|Confused|Verward", "I pezzi non stanno insieme, non sai che cosa pensare.|The pieces do not fit, you do not know what to think.|De stukken passen niet, je weet niet wat je moet denken.", [["disillusioned","Disilluso|Disillusioned|Gedesillusioneerd"],["perplexed","Perplesso|Perplexed|Perplex"]]],
+    ["excited", "Eccitato|Excited|Opgewonden", "C'è un'energia che spinge: non vedi l'ora.|There is an energy pushing you: you can't wait.|Er is energie die je vooruitduwt: je kunt niet wachten.", [["eager","Desideroso|Eager|Verlangend"],["energetic","Energico|Energetic|Energiek"]]],
+    ["startled", "Spaventato|Startled|Opgeschrikt", "Qualcosa di improvviso ti ha colto alla sprovvista.|Something sudden caught you off guard.|Iets plots verraste je.", [["dismayed","Scoraggiato|Dismayed|Ontmoedigd"],["shocked","Scioccato|Shocked|Geschokt"]]] ]]
 ];
-const EMO_DEFAULT = ["joy","anger","sad","fear","disgust"];
-const emoDef = k => EMO_LIB.flatMap(g => g[1]).find(e => e[0] === k);
-const emoName = k => { const d = emoDef(k); return d ? T(d[1]) : S.emoCustom.find(c => c.k === k)?.n || k; };
-const emoFace = k => k === "calm" ? "calm" : emoDef(k)?.[2] || "calm";
-const emoCol = k => { const e = S.emo.find(x => x.k === k); return e ? `var(--e${e.s})` : "var(--muted)"; };
-let EMO = [];
-function syncEmo(){ EMO = S.emo.map(({ k, s }) => ({ k, s, n:emoName(k) })); if (!EMO.some(e => e.k === focusEmo)) focusEmo = null; }
-function toggleEmo(k){                    // false se il limite non lo permette
-  const i = S.emo.findIndex(e => e.k === k);
-  if (i >= 0){ if (S.emo.length === 1){ alert(T("Ne serve almeno una.")); return false; } S.emo.splice(i, 1); }
-  else {
-    if (S.emo.length >= EMO_MAX){ alert(T("Ne puoi scegliere al massimo 8: togline una per fare posto.")); return false; }
-    const s = [0,1,2,3,4,5,6,7].find(n => !S.emo.some(e => e.s === n));
-    S.emo.push({ k, s });
-  }
-  save(); syncEmo(); return true;
+/* emozioni della lista usata fino alla v23: [nome, famiglia]. Non si scelgono più, ma i giorni già segnati restano */
+const OLD_EMO = { calmness:["Calma","joy"], gratitude:["Gratitudine","joy"], love:["Amore","joy"], hope:["Speranza","joy"], pride:["Orgoglio","joy"], excitement:["Entusiasmo","joy"], curiosity:["Curiosità","joy"], relief:["Sollievo","joy"],
+  anxiety:["Ansia","fear"], stress:["Stress","fear"], frustration:["Frustrazione","anger"], lonely:["Solitudine","sad"], shame:["Vergogna","sad"], guilt:["Senso di colpa","sad"], jealousy:["Gelosia","anger"], envy:["Invidia","anger"],
+  letdown:["Delusione","disgust"], nostalgia:["Nostalgia","sad"], confusion:["Confusione","surprise"], boredom:["Noia","sad"], tired:["Stanchezza","sad"], empty:["Vuoto","sad"] };
+const L3 = s => s.split("|")[["it","en","nl"].indexOf(S.lang)];
+const EMO_NAMES = {};
+WHEEL.forEach(([f, n, , l]) => { EMO_NAMES[f] = n; l.forEach(([s, n2, , t]) => { EMO_NAMES[`${f}/${s}`] = n2; t.forEach(([k, n3]) => EMO_NAMES[`${f}/${s}/${k}`] = n3); }); });
+const emoName = k => EMO_NAMES[k] ? L3(EMO_NAMES[k]) : OLD_EMO[k] ? T(OLD_EMO[k][0]) : S.emoCustom.find(c => c.k === k)?.n || k;
+const FAMS = ["joy","anger","sad","fear","disgust","surprise"];           // la posizione dà colore (--e0…--e5) e forma
+const emoFam = k => OLD_EMO[k]?.[1] || (FAMS.includes(k.split("/")[0]) ? k.split("/")[0] : null);   // null: emozione personale di una versione precedente
+const emoFace = k => { const f = emoFam(k); return f === "surprise" ? "fear" : f || "calm"; };
+const emoCol = k => { const i = FAMS.indexOf(emoFam(k)); return i < 0 ? "var(--muted)" : `var(--e${i})`; };
+const EMO = FAMS.map(k => ({ k, get n(){ return emoName(k); } }));
+const famsOf = a => new Set(a.map(emoFam).filter(Boolean));
+function toggleMood(k, slot, emo){          // true se ora è segnata
+  const a = getDay(k, true).mood[slot], i = a.indexOf(emo);
+  if (i >= 0) a.splice(i, 1); else a.push(emo);
+  save(); return i < 0;
 }
 
 const BODY = [
@@ -1059,7 +1129,7 @@ const OLD_SEED = [
 const uid = () => Math.random().toString(36).slice(2, 10);
 function fresh(lang){
   return { v:1, lang:lang || DEFAULT_LANG, onb:false, palette:"washi", sound:true, days:{}, lastBreath:"b478", notes:[], plan:[], custom:[], nights:{}, affs:[], goodList:[],
-    emo: EMO_DEFAULT.map((k, s) => ({ k, s })), emoCustom:[],
+    emoCustom:[],                          // emozioni personali delle versioni fino alla v23: servono i nomi
     questions: SEED_Q.map(t => ({ id:uid(), text:t, answers:[] })) };
 }
 /* porta un salvataggio (o un backup) di qualsiasi versione alla forma attuale */
@@ -1070,7 +1140,6 @@ function adopt(raw, lang){
   s.onb = true;                             // chi ha già dei dati non rifà la configurazione iniziale
   for (const k of ["notes","plan","custom","affs","goodList","questions","emoCustom"]) if (!Array.isArray(s[k])) s[k] = [];
   s.nights ||= {}; s.days ||= {};
-  if (!Array.isArray(s.emo) || !s.emo.length) s.emo = EMO_DEFAULT.map((k, n) => ({ k, s:n }));
   s.questions = s.questions.filter(q => !(OLD_SEED.includes(q.text) && !q.answers.length));
   return s;
 }
@@ -2301,6 +2370,7 @@ const TABS = [
   ["note","Note",'<path d="M5 4.5C7.5 3.5 10 3.8 12 5.5v14c-2-1.7-4.5-2-7-1z"/><path d="M19 4.5c-2.5-1-5-.7-7 1v14c2-1.7 4.5-2 7-1z"/>']
 ];
 function screen(n, args={}){            // apre una schermata sopra le altre
+  stack[stack.length - 1].y = scrollY;   // tornando indietro si ritrova il punto di prima
   stack.push({ n, args });
   history.pushState({ d: stack.length - 1 }, "");
   render();
@@ -2316,6 +2386,7 @@ addEventListener("popstate", e => {
   const d = (e.state && e.state.d) || 0;
   stack.length = Math.min(stack.length, d + 1);
   render();
+  const cur = stack[stack.length - 1]; if (cur.y) scrollTo(0, cur.y); cur.y = 0;
 });
 
 const VIEWS = {};
@@ -2352,7 +2423,7 @@ function diaryBlock(k, notes){
   return SLOTS.map(s => `<div class="row">
     <div class="when${now === s.k ? " now" : ""}"><b>${T(s.n)}</b><span>${T(s.h)}</span></div>
     <div style="min-width:0">
-      <div class="emos">${[...EMO, ...d.mood[s.k].filter(e => !EMO.some(x => x.k === e)).map(e => ({ k:e, n:emoName(e) }))].map(e => `<button class="emo${d.mood[s.k]?.includes(e.k) ? " on" : ""}" style="--c:${emoCol(e.k)}" data-emo="${e.k}" data-slot="${s.k}" data-day="${k}" aria-pressed="${d.mood[s.k]?.includes(e.k)}"><i></i>${esc(e.n)}</button>`).join("")}</div>
+      <div class="emos">${[...EMO, ...d.mood[s.k].filter(e => !FAMS.includes(e)).map(e => ({ k:e, n:emoName(e) }))].map(e => `<button class="emo${d.mood[s.k]?.includes(e.k) ? " on" : ""}" style="--c:${emoCol(e.k)}" data-emo="${e.k}" data-slot="${s.k}" data-day="${k}" aria-pressed="${d.mood[s.k]?.includes(e.k)}"><i></i>${esc(e.n)}</button>`).join("")}<button class="emo wchip" data-ruota="${s.k}" data-day="${k}">${wheelIcon}${T("Trova la parola")}</button></div>
       <div class="enotes" data-en="${s.k}">${enotesHtml(k, s.k)}</div>
       ${notes && d.notes[s.k]?.trim() ? `<textarea class="note" rows="1" data-note="${s.k}" data-day="${k}" aria-label="${T("Nota del momento")}">${esc(d.notes[s.k])}</textarea>` : ""}
     </div></div>`).join("");
@@ -2360,12 +2431,10 @@ function diaryBlock(k, notes){
 const grow = t => { t.style.height = "auto"; t.style.height = t.scrollHeight + "px"; };
 function bindDiary(root, onChange){
   root.addEventListener("click", e => {
+    const w = e.target.closest("[data-ruota]"); if (w) return screen("ruota", { k:w.dataset.day, slot:w.dataset.ruota });
     const b = e.target.closest("[data-emo]"); if (!b) return;
-    const d = getDay(b.dataset.day, true), a = d.mood[b.dataset.slot];
-    const i = a.indexOf(b.dataset.emo);
-    if (i >= 0) a.splice(i, 1); else a.push(b.dataset.emo);
-    save();
-    b.classList.toggle("on", i < 0); b.setAttribute("aria-pressed", i < 0);
+    const on = toggleMood(b.dataset.day, b.dataset.slot, b.dataset.emo);
+    b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
     const box = b.closest(".row").querySelector(`[data-en="${b.dataset.slot}"]`);
     if (box){ box.innerHTML = enotesHtml(b.dataset.day, b.dataset.slot); box.querySelectorAll("textarea").forEach(grow); }
     onChange && onChange();
@@ -2379,6 +2448,11 @@ function bindDiary(root, onChange){
   });
   root.querySelectorAll("textarea").forEach(grow);
 }
+
+/* ============ Feedback ============ */
+const MAIL = "brodevapp@gmail.com";
+const feedbackCard = () => `<div class="card fb"><b class="serif">${T("Aiutami a migliorare PSYCO")}</b><p>${T("Un'idea, un errore, qualcosa che ti manca? Ogni messaggio è utile.")}</p>
+  <a class="btn wide" href="mailto:${MAIL}?subject=${encodeURIComponent("PSYCO - Feedback")}">${T("Scrivi un feedback")}</a><small>${MAIL}</small></div>`;
 
 /* ============ Oggi ============ */
 function dailyMed(){
@@ -2416,7 +2490,8 @@ VIEWS.oggi = app => {
     <div class="card" id="diary">${diaryBlock(k, false)}</div>
     ${dn ? `<h2><span>${T("Da ricordare")}</span><button data-tab2="note">${T("Note →")}</button></h2>
     <button class="card ncard" data-note-id="${dn.id}"><p>${esc(dn.text)}</p>${dn.src ? `<small>— ${esc(dn.src)}${dn.page ? `, p. ${esc(dn.page)}` : ""}</small>` : ""}</button>` : ""}
-    ${evening ? "" : sleepCard}`;
+    ${evening ? "" : sleepCard}
+    <div style="margin-top:34px">${feedbackCard()}</div>`;
   const hero = () => {
     const md = moodOf(k), [q, au, ex, eg, lk] = quoteOfDay();
     $("#hero").innerHTML = `<div class="sagebar">${mascot(md, 68)}<p>${T("Pillola del giorno")}<small>${T("N. {0} di {1}", dayOfYear() + 1, dayOfYear(new Date(new Date().getFullYear(), 11, 31)) + 1)}</small></p></div>
@@ -2708,12 +2783,10 @@ VIEWS.player = (app, { id }) => {
 
 /* ============ Diario ============ */
 let calMonth = null, weekOff = 0, focusEmo = null;
-const SHAPES = ["circle","square","triangle","diamond","plus","ring","down","bar"];   // una forma per ogni slot di colore
+const SHAPES = ["circle","square","triangle","diamond","plus","ring"];   // una forma per ogni famiglia, come il colore
 function shape(k, x, y, r=4.5, extra=""){
-  const s = SHAPES[S.emo.find(e => e.k === k)?.s] || "circle", c = emoCol(k), st = `fill="${c}" stroke="var(--card)" stroke-width="2" paint-order="stroke" ${extra}`;
+  const s = SHAPES[FAMS.indexOf(emoFam(k))] || "circle", c = emoCol(k), st = `fill="${c}" stroke="var(--card)" stroke-width="2" paint-order="stroke" ${extra}`;
   if (s === "ring") return `<circle cx="${x}" cy="${y}" r="${r-1}" fill="var(--card)" stroke="${c}" stroke-width="2.2"/>`;
-  if (s === "down") return `<path d="M${x} ${y+r+.5}L${x+r+.5} ${y-r+.5}H${x-r-.5}Z" ${st}/>`;
-  if (s === "bar") return `<rect x="${x-r-.5}" y="${y-r*.5}" width="${2*r+1}" height="${r}" rx="1" ${st}/>`;
   if (s === "circle") return `<circle cx="${x}" cy="${y}" r="${r}" ${st}/>`;
   if (s === "square") return `<rect x="${x-r+.5}" y="${y-r+.5}" width="${2*r-1}" height="${2*r-1}" rx="1" ${st}/>`;
   if (s === "triangle") return `<path d="M${x} ${y-r-.5}L${x+r+.5} ${y+r-.5}H${x-r-.5}Z" ${st}/>`;
@@ -2727,7 +2800,7 @@ function weekData(off){
   return Array.from({ length:7 }, (_, i) => {
     const d = new Date(start); d.setDate(start.getDate() + i);
     const k = dkey(d), day = getDay(k), v = {};
-    EMO.forEach(e => v[e.k] = day ? SLOTS.filter(s => day.mood[s.k].includes(e.k)).length : 0);
+    EMO.forEach(e => v[e.k] = day ? SLOTS.filter(s => famsOf(day.mood[s.k]).has(e.k)).length : 0);
     return { k, d, v, fut:k > tk, done:day?.done.length || 0 };
   });
 }
@@ -2775,7 +2848,7 @@ function donut(counts, size=110){
 }
 function slotCounts(){
   const out = {};
-  SLOTS.forEach(sl => { out[sl.k] = Object.fromEntries(EMO.map(e => [e.k, 0])); W_DATA.forEach(d => { const day = getDay(d.k); if (day) day.mood[sl.k].forEach(e => { if (e in out[sl.k]) out[sl.k][e]++; }); }); });
+  SLOTS.forEach(sl => { out[sl.k] = Object.fromEntries(EMO.map(e => [e.k, 0])); W_DATA.forEach(d => { const day = getDay(d.k); if (day) famsOf(day.mood[sl.k]).forEach(f => out[sl.k][f]++); }); });
   return out;
 }
 let W_DATA = [];
@@ -2790,9 +2863,9 @@ VIEWS.diario = app => {
   const SC = slotCounts();
   const top = EMO.slice().sort((a, b) => tot[b.k] - tot[a.k])[0];
   const any = Object.values(tot).some(Boolean);
-  const oldN = {};                          // emozioni segnate in questa settimana ma tolte dalla lista
-  W_DATA.forEach(d => { const day = getDay(d.k); if (day) SLOTS.forEach(s => day.mood[s.k].forEach(e => { if (!(e in tot)) oldN[e] = (oldN[e] || 0) + 1; })); });
-  const old = Object.entries(oldN);
+  const wordN = {};                         // le parole più precise della famiglia, e quelle delle versioni precedenti
+  W_DATA.forEach(d => { const day = getDay(d.k); if (day) SLOTS.forEach(s => day.mood[s.k].forEach(e => { if (!FAMS.includes(e)) wordN[e] = (wordN[e] || 0) + 1; })); });
+  const words = Object.entries(wordN).sort((a, b) => b[1] - a[1]).slice(0, 12);   // le più frequenti
   const pr = W_DATA.filter(d => d.done).length;
   const wl = `${W_DATA[0].d.getDate()} ${W_DATA[0].d.toLocaleDateString(LOC(), { month:"short" })} – ${W_DATA[6].d.getDate()} ${W_DATA[6].d.toLocaleDateString(LOC(), { month:"short" })}`;
 
@@ -2804,16 +2877,16 @@ VIEWS.diario = app => {
     const has = emos.length || day?.done.length || Object.values(day?.notes || {}).some(Boolean);
     const fut = k > tk;
     cells += `<button class="day${has ? " has" : ""}${k === tk ? " today" : ""}${fut ? " future" : ""}" ${fut ? "disabled" : `data-day="${k}"`} aria-label="${d}">
-      ${d}<span class="dots">${emos.map(e => `<i style="--c:${emoCol(e)}"></i>`).join("")}</span>${day?.done.length ? `<span class="pr">●</span>` : ""}</button>`;
+      ${d}<span class="dots">${[...new Set(emos.map(emoCol))].map(c => `<i style="--c:${c}"></i>`).join("")}</span>${day?.done.length ? `<span class="pr">●</span>` : ""}</button>`;
   }
   app.innerHTML = `
-    <header class="top"><div><div class="label">${T("Le tue emozioni")}</div><h1>${T("Diario")}</h1></div><button class="edit" data-emos style="align-self:center">${T("Scegli le emozioni")}</button></header>
+    <header class="top"><div><div class="label">${T("Le tue emozioni")}</div><h1>${T("Diario")}</h1></div><button class="edit" data-emos style="align-self:center">${T("Esplora la ruota")}</button></header>
     <div class="cal-head"><button data-w="-1" aria-label="${T("Settimana precedente")}">‹</button>
       <div style="text-align:center"><b style="font-size:20px">${weekOff === 0 ? T("Questa settimana") : weekOff === -1 ? T("Settimana scorsa") : T("Settimana")}</b><div class="label" style="letter-spacing:.08em">${wl}</div></div>
       <button data-w="1" aria-label="${T("Settimana successiva")}" ${weekOff === 0 ? "disabled style='opacity:.3'" : ""}>›</button></div>
     <div class="card">
       <p class="serif" style="font-size:19px;line-height:1.45;margin-bottom:4px">${any ? `${T("Più presente:")} <span style="white-space:nowrap">${shapeIcon(top.k)} ${esc(top.n)}</span> ${tot[top.k] === 1 ? T("(1 volta)") : T("({0} volte)", tot[top.k])}` : T("Ancora nessuna emozione segnata in questa settimana.")}</p>
-      <details class="help"><summary>${T("Come leggere il grafico")}</summary><p>${T("Ogni linea è un'emozione: il valore dice in quante fasce del giorno (mattina, pomeriggio, sera) l'hai provata, da 0 a 3. Quando due emozioni hanno lo stesso valore le linee scorrono affiancate. Tocca un giorno per i numeri esatti, una voce della legenda per isolarla.")}</p></details>
+      <details class="help"><summary>${T("Come leggere il grafico")}</summary><p>${T("Ogni linea è una famiglia di emozioni, con tutte le sue sfumature: il valore dice in quante fasce del giorno (mattina, pomeriggio, sera) l'hai provata, da 0 a 3. Quando due emozioni hanno lo stesso valore le linee scorrono affiancate. Tocca un giorno per i numeri esatti, una voce della legenda per isolarla.")}</p></details>
       <div class="legend" id="legend">${EMO.map(e => `<button class="lg${focusEmo === e.k ? " on" : ""}${focusEmo && focusEmo !== e.k ? " off" : ""}" data-f="${e.k}">${shapeIcon(e.k)}${esc(e.n)}</button>`).join("")}</div>
       <div class="chart" id="chart">${lineChart(330)}<div class="tip" id="tip" hidden></div></div>
     </div>
@@ -2823,7 +2896,7 @@ VIEWS.diario = app => {
         <span class="smb">${W_DATA.map(d => `<i title="${d.d.getDate()}: ${d.v[e.k]}" style="height:${d.fut ? 0 : Math.max(d.v[e.k] / 3 * 100, 0)}%" class="${d.v[e.k] ? "" : "z"}${d.fut ? " f" : ""}"></i>`).join("")}</span>
         <span class="smt">${tot[e.k]}</span></div>`).join("")}
       <div class="smr smx"><span class="smn"></span><span class="smb">${W_DATA.map((d, i) => `<b>${WD()[i]}</b>`).join("")}</span><span class="smt"></span></div>
-      ${old.length ? `<p class="muted" style="font-size:15px;margin-top:8px">${T("Non più in lista:")} ${old.map(([k, n]) => `${esc(emoName(k))} ${n}`).join(" · ")}</p>` : ""}
+      ${words.length ? `<div class="words"><div class="label">${T("Le parole della settimana")}</div>${words.map(([k, n]) => `<span><i style="--c:${emoCol(k)}"></i>${esc(emoName(k))}${n > 1 ? ` ×${n}` : ""}</span>`).join("")}</div>` : ""}
     </div>
     <h2><span>${T("Momenti della giornata")}</span></h2>
     <div class="card">
@@ -2862,7 +2935,7 @@ VIEWS.diario = app => {
 
   app.addEventListener("click", e => {
     const t = e.target.closest("[data-m],[data-day],[data-w],[data-f],[data-pie],[data-emos]"); if (!t) return;
-    if (t.hasAttribute("data-emos")) return screen("emozioni");
+    if (t.hasAttribute("data-emos")) return screen("ruota", { k:today(), slot:slotNow() });
     if (t.dataset.pie){ pieSel = pieSel === t.dataset.pie ? null : t.dataset.pie; const sy = scrollY; render(); scrollTo(0, sy); }
     else if (t.dataset.m){ calMonth = new Date(y, m + Number(t.dataset.m), 1); render(); }
     else if (t.dataset.w){ weekOff = Math.min(0, weekOff + Number(t.dataset.w)); render(); }
@@ -2882,6 +2955,100 @@ VIEWS.giorno = (app, { k }) => {
   const hero = () => { const md = moodOf(k); $("#hero").innerHTML = `${mascot(md, 64)}<p>${md === "calm" ? T("Com'è andata?") : esc(emoName(md))}<small>${k === today() ? T("Oggi") : T("Puoi ancora aggiungere o correggere.")}</small></p>`; };
   hero();
   bindDiary($("#diary"), hero);
+};
+
+/* ============ Ruota delle emozioni ============ */
+const wheelIcon = `<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="9" cy="9" r="7.5"/><circle cx="9" cy="9" r="3"/><path d="M9 1.5V6M9 12v4.5M1.5 9H6M12 9h4.5"/></svg>`;
+const txtW = (() => { let c; return (s, px) => { c ||= document.createElement("canvas").getContext("2d"); c.font = `500 ${px}px "Zen Kaku Gothic New",system-ui,sans-serif`; return c.measureText(s).width; }; })();
+const fitPx = (s, room, max) => Math.min(max, +(max * room / txtW(s, max)).toFixed(2));
+const WR = 180;                             // centro e mezzo lato del disegno
+const wpt = (r, a) => `${(WR + r * Math.cos(a)).toFixed(2)} ${(WR + r * Math.sin(a)).toFixed(2)}`;
+function wSeg({ r0, r1, a0, a1, name, fam, key, tint, max, arc, sel, on }){
+  const mid = (a0 + a1) / 2, big = a1 - a0 > Math.PI ? 1 : 0;
+  const d = r0 ? `M${wpt(r1, a0)}A${r1} ${r1} 0 ${big} 1 ${wpt(r1, a1)}L${wpt(r0, a1)}A${r0} ${r0} 0 ${big} 0 ${wpt(r0, a0)}Z` : `M${WR} ${WR}L${wpt(r1, a0)}A${r1} ${r1} 0 ${big} 1 ${wpt(r1, a1)}Z`;
+  let label;
+  if (arc){                                 // scritta curva lungo l'arco, capovolta nella metà bassa
+    const low = Math.sin(mid) > .01, r = (r0 + r1) / 2 + (low ? 4.5 : -4.5), px = fitPx(name, r * (a1 - a0) - 10, max), id = "wa-" + key.replace(/\//g, "-");
+    label = `<path id="${id}" fill="none" d="M${wpt(r, low ? a1 : a0)}A${r} ${r} 0 ${big} ${low ? 0 : 1} ${wpt(r, low ? a0 : a1)}"/><text font-size="${px}"><textPath href="#${id}" startOffset="50%" text-anchor="middle">${esc(name)}</textPath></text>`;
+  } else {
+    const from = r0 || 22, px = fitPx(name, r1 - from - (max > 12 ? 14 : 8), max), flip = Math.cos(mid) < -.01;
+    label = `<text font-size="${px}" text-anchor="middle" dominant-baseline="central" transform="translate(${wpt((from + r1) / 2, mid)}) rotate(${(mid * 180 / Math.PI + (flip ? 180 : 0)).toFixed(1)})">${esc(name)}</text>`;
+  }
+  return `<g data-w="${key}" class="wseg${sel ? " sel" : ""}${on ? " on" : ""}"><path d="${d}" style="fill:color-mix(in srgb,${emoCol(fam)} ${on ? Math.max(tint, 52) : tint}%,var(--card))"/>${label}</g>`;
+}
+/* senza famiglia: la ruota intera. Con una famiglia: solo i suoi spicchi, allargati a tutto il cerchio per poterli leggere */
+function wheelSvg(fam, sec, marks=[]){
+  const T0 = -Math.PI / 2, TAU = Math.PI * 2; let out = "";
+  const has = k => marks.includes(k);
+  if (!fam){
+    const u = TAU / 72; let n = 0;
+    const rings = [[], [], []];
+    WHEEL.forEach(([f, name, , l]) => {
+      const s = T0 + n * u;
+      l.forEach(([sk, sn, , t], i) => {
+        const k = `${f}/${sk}`, a = s + i * 2 * u;
+        rings[1].push(wSeg({ r0:68, r1:122, a0:a, a1:a + 2 * u, name:L3(sn), fam:f, key:k, tint:28, max:10, on:has(k) }));
+        t.forEach(([tk, tn], j) => rings[2].push(wSeg({ r0:122, r1:179, a0:a + j * u, a1:a + (j + 1) * u, name:L3(tn), fam:f, key:`${k}/${tk}`, tint:14, max:9, on:has(`${k}/${tk}`) })));
+      });
+      rings[0].push(wSeg({ r0:0, r1:68, a0:s, a1:s + l.length * 2 * u, name:L3(name), fam:f, key:f, tint:46, max:12, on:has(f) }));
+      n += l.length * 2;
+    });
+    out = rings.flat().join("") + `<circle cx="${WR}" cy="${WR}" r="9" fill="var(--card)" stroke="var(--line)"/>`;
+  } else {
+    const [, name, , l] = WHEEL.find(w => w[0] === fam), u = TAU / l.length, arc = l.length <= 6;
+    const a = [], b = [];
+    l.forEach(([sk, sn, , t], i) => {
+      const k = `${fam}/${sk}`, s = T0 + i * u;
+      a.push(wSeg({ r0:40, r1:104, a0:s, a1:s + u, name:L3(sn), fam, key:k, tint:32, max:13.5, arc, sel:sec === sk, on:has(k) }));
+      t.forEach(([tk, tn], j) => b.push(wSeg({ r0:104, r1:179, a0:s + j * u / 2, a1:s + (j + 1) * u / 2, name:L3(tn), fam, key:`${k}/${tk}`, tint:16, max:13.5, on:has(`${k}/${tk}`) })));
+    });
+    const px = fitPx(L3(name), 66, 14);
+    out = b.join("") + a.join("") + `<g data-w="${fam}" class="wseg${has(fam) ? " on" : ""}"><circle cx="${WR}" cy="${WR}" r="40" style="fill:color-mix(in srgb,${emoCol(fam)} 46%,var(--card))"/><text x="${WR}" y="${WR}" text-anchor="middle" dominant-baseline="central" font-size="${px}" style="font-weight:600">${esc(L3(name))}</text></g>`;
+  }
+  return `<svg class="wheel" viewBox="0 0 ${2 * WR} ${2 * WR}" aria-hidden="true">${out}</svg>`;   // gli stessi comandi sono nei pulsanti sotto
+}
+VIEWS.ruota = (app, args) => {
+  const { k, slot, fam } = args, F = WHEEL.find(w => w[0] === fam);
+  const marks = () => getDay(k)?.mood[slot] || [];
+  const mark = (key, name) => `<button class="emo${marks().includes(key) ? " on" : ""}" style="--c:${emoCol(key)}" data-mark="${esc(key)}" aria-pressed="${marks().includes(key)}"><i></i>${esc(name)}</button>`;
+  const when = `${T(SLOTS.find(s => s.k === slot).n)} · ${fmtDate(k, { day:"numeric", month:"long" })}`;
+  app.innerHTML = F ? `${backBar(T("Tutta la ruota"))}
+    <header class="top"><div><div class="label">${when}</div><h1>${esc(L3(F[1]))}</h1></div>${mascot(fam, 56)}</header>
+    <p class="muted">${T("Tocca la parola che ti somiglia di più.")}</p>
+    <div id="wheel"></div><div id="wp"></div><div class="wbar" id="wb"></div>`
+  : `${backBar(T("Indietro"))}
+    <header class="top"><div><div class="label">${when}</div><h1>${T("Come mi sento?")}</h1></div>${mascot("calm", 56)}</header>
+    <p class="muted">${T("Non serve saperlo già. Tocca uno spicchio per ingrandirlo, oppure parti da ciò che senti nel corpo.")}</p>
+    <div id="wheel"></div>
+    <h2><span>${T("Che cosa noti nel corpo?")}</span></h2>
+    <div class="card plist">${WHEEL.map(([f, n, b]) => `<button class="prow" data-w="${f}"><span class="wdot" style="--c:${emoCol(f)}"></span><span class="ptxt"><span>${esc(L3(b))}</span><small>${T("Forse: {0}", esc(L3(n)))}</small></span><span class="arrow" aria-hidden="true">→</span></button>`).join("")}</div>
+    <p class="muted" style="font-size:15px;margin-top:12px">${T("Va bene anche non trovare la parola: puoi fermarti a una famiglia, o tornare più tardi.")}</p>
+    <div class="wbar" id="wb"></div>`;
+  const draw = () => {
+    $("#wheel").innerHTML = wheelSvg(fam, args.sec, marks());
+    if (F){
+      const s = F[3].find(x => x[0] === args.sec);
+      $("#wp").innerHTML = s ? `<div class="card wsel" style="--c:${emoCol(fam)}"><b class="serif">${esc(L3(s[1]))}</b><p>${esc(L3(s[2]))}</p>
+          <div class="label">${T("Quale parola ti somiglia di più?")}</div>
+          <div class="emos">${mark(`${fam}/${s[0]}`, L3(s[1]))}${s[3].map(t => mark(`${fam}/${s[0]}/${t[0]}`, L3(t[1]))).join("")}</div>
+          <button class="wall" data-all>${T("Vedi tutte le parole")}</button></div>`
+        : `<div class="card plist" style="margin-top:14px">${F[3].map(x => `<button class="prow" data-w="${fam}/${x[0]}"><span class="ptxt"><b>${esc(L3(x[1]))}</b><small>${esc(L3(x[2]))}</small></span><span class="arrow" aria-hidden="true">→</span></button>`).join("")}</div>`;
+      $("#wp").innerHTML += `<div class="wfam"><span class="muted">${T("Non trovi la parola giusta? Basta la famiglia:")}</span>${mark(fam, L3(F[1]))}</div>`;
+    }
+    const m = marks();
+    $("#wb").innerHTML = `<p aria-live="polite">${m.length ? `<span class="muted">${T("Segnate:")}</span> ${m.map(x => esc(emoName(x))).join(", ")}` : `<span class="muted">${T("Ancora niente di segnato")}</span>`}</p><button class="btn" data-done>${m.length ? T("Fatto") : T("Chiudi")}</button>`;
+  };
+  draw();
+  app.addEventListener("click", e => {
+    const t = e.target.closest("[data-w],[data-mark],[data-all],[data-done]"); if (!t) return;
+    if (t.hasAttribute("data-done")){ let n = 0; while (stack[stack.length - 1 - n]?.n === "ruota") n++; return history.go(-n); }
+    if (t.hasAttribute("data-all")){ args.sec = null; return draw(); }
+    if (t.dataset.mark){ const m = t.dataset.mark; toggleMood(k, slot, m); draw(); return app.querySelector(`[data-mark="${m}"]`)?.focus({ preventScroll:true }); }
+    const [f, s] = t.dataset.w.split("/");
+    if (!fam) return screen("ruota", { k, slot, fam:f, sec:s });
+    if (!s) return back();                  // il centro riporta alla ruota intera
+    args.sec = s; draw(); $("#wp").scrollIntoView({ block:"nearest" });
+  });
 };
 
 /* ============ Quesiti ============ */
@@ -3120,36 +3287,7 @@ VIEWS.nota = (app, { id }) => {
   if (!n) setTimeout(() => $("#ntext")?.focus(), 50);
 };
 
-/* ============ Scelta di emozioni e pratiche (primo avvio e impostazioni) ============ */
-function emoPicker(root){
-  const draw = () => {
-    const chip = (k, n, own) => { const e = S.emo.find(x => x.k === k);
-      return `<span class="cw"><button class="emo${e ? " on" : ""}" style="--c:${emoCol(k)}" data-pickemo="${esc(k)}" aria-pressed="${!!e}">${e ? shapeIcon(k) : ""}${esc(n)}</button>${own ? `<button class="cx" data-delemo="${esc(k)}" aria-label="${T("Togli")} ${esc(n)}">×</button>` : ""}</span>`; };
-    root.innerHTML = `<div class="label pickn" aria-live="polite">${T("{0} di {1}", S.emo.length, EMO_MAX)}</div>
-      ${EMO_LIB.map(([g, l]) => `<h3>${T(g)}</h3><div class="emos">${l.map(e => chip(e[0], T(e[1]))).join("")}</div>`).join("")}
-      ${S.emoCustom.some(c => !c.off) ? `<h3>${T("Le mie")}</h3><div class="emos">${S.emoCustom.filter(c => !c.off).map(c => chip(c.k, c.n, true)).join("")}</div>` : ""}
-      <h3>${T("Aggiungi un'emozione tua")}</h3>
-      <div class="inrow"><input class="input" id="emonew" maxlength="24" aria-label="${T("Aggiungi un'emozione tua")}" placeholder="${T("Es. Tenerezza")}"><button class="btn ghost" data-addemo>${T("Aggiungi")}</button></div>`;
-  };
-  draw();
-  root.addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.pickemo){ if (toggleEmo(b.dataset.pickemo)) draw(); }
-    else if (b.dataset.delemo){
-      const c = S.emoCustom.find(x => x.k === b.dataset.delemo);
-      const on = S.emo.some(x => x.k === c.k);
-      if (!confirm(T('Eliminare "{0}" dalla lista?', c.n)) || (on && !toggleEmo(c.k))) return;
-      const used = Object.values(S.days).some(d => ["m","p","s"].some(s => d.mood?.[s]?.includes(c.k)));
-      if (used) c.off = true; else S.emoCustom.splice(S.emoCustom.indexOf(c), 1);   // se è già nel diario il nome serve ancora
-      save(); draw();
-    }
-    else if (b.hasAttribute("data-addemo")){
-      const i = $("#emonew"), n = i.value.trim(); if (!n) return i.focus();
-      if (S.emo.length >= EMO_MAX) return alert(T("Ne puoi scegliere al massimo 8: togline una per fare posto."));
-      const k = "x-" + uid(); S.emoCustom.push({ k, n }); toggleEmo(k); draw();
-    }
-  });
-}
+/* ============ Scelta delle pratiche (primo avvio e impostazioni) ============ */
 function planPicker(root){
   const chip = x => `<button class="emo pch${S.plan.includes(x.id) ? " on" : ""}" style="--c:var(--accent)" data-plan="${x.id}" aria-pressed="${S.plan.includes(x.id)}">${esc(T(x.name))}</button>`;
   root.innerHTML = LIBRARY.map(([, g, l]) => `<h3>${T(g)}</h3><div class="emos">${l.map(chip).join("")}</div>`).join("");
@@ -3161,15 +3299,7 @@ function planPicker(root){
   });
 }
 const langSeg = () => `<div class="langs">${Object.entries(LANGS).map(([k, v]) => `<button data-lang="${k}" lang="${v[1]}" class="${S.lang === k ? "on" : ""}" aria-pressed="${S.lang === k}">${v[0]}</button>`).join("")}</div>`;
-function setLang(l){ S.lang = l; save(); syncEmo(); document.documentElement.lang = LOC(); }
-VIEWS.emozioni = app => {
-  app.innerHTML = `${backBar(T("Indietro"))}
-    <header class="top"><h1>${T("Emozioni del diario")}</h1></header>
-    <p class="muted">${T("Scegli le emozioni che vuoi ritrovare ogni giorno, da 1 a 8. Con poche il diario resta veloce da compilare.")}</p>
-    <div class="card picker" id="ep"></div>
-    <p class="muted" style="font-size:15px;margin-top:12px">${T("Se togli un'emozione, i giorni in cui l'hai già segnata restano salvati.")}</p>`;
-  emoPicker($("#ep"));
-};
+function setLang(l){ S.lang = l; save(); document.documentElement.lang = LOC(); }
 VIEWS.scegli = app => {
   app.innerHTML = `${backBar(T("Indietro"))}<header class="top"><h1>${T("Le tue pratiche")}</h1></header>
     <p class="muted">${T("Scegli che cosa vuoi fare ogni giorno. Compariranno nella pagina Oggi. Se non sei sicuro, inizia con una o due.")}</p><div class="card picker" id="pp"></div>`;
@@ -3179,15 +3309,12 @@ let onbStep = 0;
 VIEWS.benvenuto = app => {
   const head = (l, h, p) => `<div class="label" style="margin-top:8px">${l}</div><h1 class="onbh">${h}</h1><p class="muted">${p}</p>`;
   const nav = (last) => `<div class="onbnav">${onbStep ? `<button class="btn quiet" data-step="-1">${T("Indietro")}</button>` : ""}<button class="btn" data-step="1">${last ? T("Inizia a usare PSYCO") : T("Continua")}</button></div>`;
-  const step = T("Passo {0} di {1}", onbStep + 1, 3);
+  const step = T("Passo {0} di {1}", onbStep + 1, 2);
   if (onbStep === 0) app.innerHTML = `<div class="onbm">${mascot("joy", 110)}</div>
-    ${head(step, T("Benvenuto in PSYCO"), T("Uno spazio piccolo e tranquillo per accompagnare il lavoro su di te. Bastano tre passi, e potrai cambiare tutto dalle impostazioni."))}
+    ${head(step, T("Benvenuto in PSYCO"), T("Uno spazio piccolo e tranquillo per accompagnare il lavoro su di te. Bastano due passi, e potrai cambiare tutto dalle impostazioni."))}
     <h2><span>${T("Lingua")}</span></h2>${langSeg()}
     <p class="muted" style="font-size:15px;margin-top:18px">${T("Ciò che scrivi resta solo su questo telefono: niente account. Fai un backup ogni tanto. L'app conta le visite in forma anonima, senza cookie.")} ${T("Hai già un backup? Lo importi dalle impostazioni.")}</p>${nav()}`;
-  else if (onbStep === 1){
-    app.innerHTML = `${head(step, T("Le tue emozioni"), T("Scegli le emozioni che vuoi ritrovare ogni giorno, da 1 a 8. Con poche il diario resta veloce da compilare."))}<div class="card picker" id="ep"></div>${nav()}`;
-    emoPicker($("#ep"));
-  } else {
+  else {
     app.innerHTML = `${head(step, T("Le tue pratiche"), T("Scegli che cosa vuoi fare ogni giorno. Compariranno nella pagina Oggi. Se non sei sicuro, inizia con una o due."))}<div class="card picker" id="pp"></div>${nav(true)}`;
     planPicker($("#pp"));
   }
@@ -3195,7 +3322,7 @@ VIEWS.benvenuto = app => {
     const b = e.target.closest("[data-lang],[data-step]"); if (!b) return;
     if (b.dataset.lang){ setLang(b.dataset.lang); return render(); }
     onbStep += +b.dataset.step;
-    if (onbStep > 2){ onbStep = 0; S.onb = true; save(); if (stack.length > 1) return history.go(-(stack.length - 1)); }
+    if (onbStep > 1){ onbStep = 0; S.onb = true; save(); if (stack.length > 1) return history.go(-(stack.length - 1)); }
     render();
   });
 };
@@ -3213,7 +3340,6 @@ VIEWS.impostazioni = app => {
     <h2><span>${T("Lingua")}</span></h2>${langSeg()}
     <h2><span>${T("Personalizza")}</span></h2>
     <div class="card plist">
-      <button class="prow" data-open="emozioni"><span class="ptxt"><b>${T("Emozioni del diario")}</b><small>${T("Scegli quali compaiono nel diario")}</small></span><span class="pst">${S.emo.length}</span></button>
       <button class="prow" data-open="scegli"><span class="ptxt"><b>${T("Le tue pratiche")}</b><small>${T("Scegli che cosa fare ogni giorno")}</small></span><span class="pst">${S.plan.length}</span></button>
     </div>
     <h2><span>${T("Palette")}</span></h2>
@@ -3229,6 +3355,7 @@ VIEWS.impostazioni = app => {
       <label class="btn ghost" style="cursor:pointer">${T("Importa backup")}<input type="file" id="imp" accept="application/json,.json" hidden></label>
       <button class="btn quiet" id="wipe">${T("Cancella tutti i dati")}</button>
     </div>
+    <h2><span>${T("Feedback")}</span></h2>${feedbackCard()}
     <p class="muted" style="font-size:14px;text-align:center;margin-top:28px">${T("PSYCO · uno strumento di supporto, non sostituisce la terapia.")}</p>`;
   app.addEventListener("click", e => {
     const o = e.target.closest("[data-open],[data-lang]");
@@ -3244,7 +3371,7 @@ VIEWS.impostazioni = app => {
     }
     if (e.target.closest("#wipe")){
       if (confirm(T("Cancellare davvero diario, pratiche e risposte?")) && confirm(T("Ultima conferma: non si può annullare."))){
-        S = fresh(S.lang); syncEmo(); save(); applyPalette(); render();
+        S = fresh(S.lang); save(); applyPalette(); render();
       }
     }
   });
@@ -3261,7 +3388,7 @@ VIEWS.impostazioni = app => {
 };
 
 /* ============ Avvio ============ */
-syncEmo(); document.documentElement.lang = LOC();
+document.documentElement.lang = LOC();
 applyPalette();
 history.replaceState({ d:0 }, "");
 render();
